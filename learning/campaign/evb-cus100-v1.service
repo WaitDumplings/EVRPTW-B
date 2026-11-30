@@ -1,0 +1,18 @@
+[Unit]
+Description=EVRPTW-B Cus100 three-GPU training campaign
+ConditionPathExists=/data/Maojie/EVRPTW_DB/EVRPTW-B-cus100-2080ti/outputs/campaign-v1/cus500/REPORT.md
+ConditionPathExists=!/data/Maojie/EVRPTW_DB/EVRPTW-B-cus100-2080ti/outputs/campaign-v1/complete.json
+StartLimitIntervalSec=600
+StartLimitBurst=6
+
+[Service]
+Type=simple
+WorkingDirectory=/data/Maojie/EVRPTW_DB/EVRPTW-B-cus100-2080ti
+ExecStart=/home/npg/miniconda3/envs/maojie/bin/python -u -m learning.campaign.supervisor
+Restart=on-failure
+RestartSec=20
+KillMode=control-group
+TimeoutStopSec=60
+
+[Install]
+WantedBy=default.target
