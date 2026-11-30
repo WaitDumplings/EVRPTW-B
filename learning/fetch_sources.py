@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 
 # Empty paths select the full checkout. The legacy benchmark also contains datasets.
 SOURCES = {
-    "EVRPTW-D-HF": ("WaitDumplings/EVRPTW-D-HF", "e2cf4825dd6a7c4ecd2cf88bef6cb206908ae50e", ("stage2",)),
+    "EVRPTW-D-HF": ("WaitDumplings/EVRPTW-D-HF", "f8fffc4e5d202c15a4e705656174e821eb4dfe74", ("stage2",)),
     "POMO": ("yd-kwon/POMO", "d7c3d6ea580499a53e874fe9e065f69e799a8551", ("NEW_py_ver/CVRP", "NEW_py_ver/utils")),
     "routefinder": ("ai4co/routefinder", "cc3ab078650e8db62c0562a60f421defe38d5ae3", ()),
     "real-routing-nco": ("ai4co/real-routing-nco", "823d510dadf4dd711730ec4fbf337c356a0de6ae", ()),
@@ -36,7 +36,8 @@ def fetch(root, name):
         work = Path(tmp) / "checkout"
         subprocess.run(["git", "init", "--quiet", work], check=True)
         git = ["git", "-C", work]
-        subprocess.run([*git, "remote", "add", "origin", f"https://github.com/{repo}.git"], check=True)
+        url = f"git@github.com:{repo}.git" if repo.startswith("WaitDumplings/") else f"https://github.com/{repo}.git"
+        subprocess.run([*git, "remote", "add", "origin", url], check=True)
         if paths:
             subprocess.run([*git, "sparse-checkout", "set", "--cone", *paths], check=True)
         subprocess.run([*git, "fetch", "--filter=blob:none", "--depth=1", "origin", commit], check=True)

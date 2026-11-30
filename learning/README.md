@@ -13,7 +13,7 @@ export EVRPTWD_READER="$PWD/.deps/learning/EVRPTW-D-HF"
 
 ## POMO CVRP
 
-使用作者 CVRP100 checkpoint。经纬度转为局部平面坐标后，两轴共用一个尺度；需求除以实例车辆容量。全部客户各作为一次首访，按原有向道路里程选择可行路线。训练测试从同一权重采样，使用组内平均道路成本作为 REINFORCE baseline，以本例最大 OD 距离缩放优势值，并执行一次 Adam 更新。输出路线取自更新前的 rollout。
+使用作者 CVRP100 checkpoint。经纬度转为局部平面坐标后，两轴共用一个尺度；需求除以实例车辆容量。全部客户各作为一次首访，按原有向道路里程选择可行路线。训练测试从同一权重采样，使用组内平均道路成本作为 REINFORCE baseline，按投影坐标使用的同一长度尺度缩放优势值，并执行一次 Adam 更新。输出路线取自更新前的 rollout。
 
 ```bash
 python learning/pomo_cvrp_smoke.py "$INSTANCE" --reader "$EVRPTWD_READER" --pomo .deps/learning/POMO --out outputs/pomo.json
@@ -22,3 +22,17 @@ python replay.py --input "$INSTANCE" --routes outputs/pomo.json
 ```
 
 本地 Chicago 回执见 [examples/learning-chicago](../examples/learning-chicago)。论文配置、来源和训练权重的身份须与各自运行记录配套使用。
+
+## 其他模型
+
+| 方法和问题 | 接入说明 |
+|---|---|
+| RouteFinder RF-TE，CVRP、VRPTW | [作者模型和时间尺度](rf/README.md) |
+| RRNCO、RRNCO+RADAR，CVRP、VRPTW；MatNet+RADAR，CVRP | [有向道路模型](road/README.md) |
+| Lin EVRPTW-RL、Chen DRL-TS、TERRAN，EVRPTW | [团队实现、权重和训练测试](ev/README.md) |
+
+EV 接入包括保留电量边界测试。它检查到站恰好剩余 10 kWh、少 0.001 kWh，以及相同补电量在 10 kW 和 40 kW 两个站的充电时间。可用以下命令验证。
+
+```bash
+PYTHONPATH="$PWD:$PWD/.deps/learning/EVRPTW_DB_ICLR:$PWD/.deps/learning/EVRPTW_DB_ICLR/EVRPTW_Core" python -m pytest -q learning/ev/test_reserve.py
+```

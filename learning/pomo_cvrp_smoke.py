@@ -20,7 +20,7 @@ def scaled_coordinates(nodes):
     xy = np.column_stack(((lon - lon[0]) * np.cos(np.deg2rad(lat.mean())), lat - lat[0]))
     xy -= xy.min(axis=0)
     span = xy.max()
-    return xy / span if span > 0 else xy
+    return (xy / span if span > 0 else xy), max(math.radians(span) * 6371008.8, 1.0)
 
 
 def replay(actions, demand, capacity, distance):
@@ -81,7 +81,8 @@ def main():
         torch.cuda.synchronize()
     start = time.monotonic()
     with (contextlib.nullcontext() if args.train_step else torch.inference_mode()), torch.device(args.device):
-        xy = torch.tensor(scaled_coordinates(task.nodes), dtype=torch.float32)[None]
+        coordinates, scale_m = scaled_coordinates(task.nodes)
+        xy = torch.tensor(coordinates, dtype=torch.float32)[None]
         env = CVRPEnv(problem_size=n, pomo_size=n)
         env.FLAG__use_saved_problems = True
         env.saved_index = 0
@@ -102,8 +103,8 @@ def main():
         if args.train_step:
             roads = torch.tensor(task.matrices["shortest_distance_m"], dtype=torch.float64)
             costs = roads[seq[:, :-1], seq[:, 1:]].sum(dim=1)
-            # Scale policy gradients by one positive OD length for this debugging instance.
-            advantage = (costs.mean() - costs) / roads.max().clamp_min(1)
+            # One instance, one row of rollouts, one common linear distance scale.
+            advantage = (costs.mean() - costs) / scale_m
             loss = -(advantage * torch.stack(log_probs).sum(dim=0)).mean()
             optimizer = torch.optim.Adam(model.parameters(), lr=1e-4)
             optimizer.zero_grad()
@@ -112,7 +113,7 @@ def main():
             if norm.item() == 0:
                 raise RuntimeError("zero policy gradient")
             optimizer.step()
-            training = {"updates": 1, "loss": loss.item(), "gradient_norm": norm.item()}
+            training = {"updates": 1, "loss": loss.item(), "gradient_norm": norm.item(), "reward_scale_m": scale_m}
     decode_seconds = time.monotonic() - start
 
     feasible = []

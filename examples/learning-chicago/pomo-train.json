@@ -10,12 +10,13 @@
   "sha256": "93b3344800a6c6ed37cdf736e18cff3b693efbb52f94a31ef480e77ce63f5f40",
   "training": {
     "updates": 1,
-    "loss": -44.85181669913294,
-    "gradient_norm": 42053.296875
+    "loss": -72.1020278787578,
+    "gradient_norm": 67603.7265625,
+    "reward_scale_m": 8832.756170921833
   },
   "decoding": "sampling",
-  "input_and_decode_s": 0.5281275839661248,
-  "input_decode_and_replay_s": 0.5537473339936696,
+  "input_and_decode_s": 0.5134946669568308,
+  "input_decode_and_replay_s": 0.5416197080048732,
   "candidate_count": 100,
   "feasible_count": 100,
   "distance_m": 110648.75739909484,
