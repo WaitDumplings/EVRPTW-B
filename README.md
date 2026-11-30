@@ -8,6 +8,8 @@ EVRPTW-B 在同一份 EVRPTW-D Parquet 上运行 CVRP、VRPTW 和 EVRPTW 求解�
 | VRPTW | OR-Tools GLS、PyVRP-ILS、PyVRP-HGS、Gurobi、LKH-3（独立时间矩阵） |
 | EVRPTW | VNS/TS、RoutingBlocks ALNS、HMA、Gurobi |
 
+学习型求解器的模型来源、单例训练测试和逐项接入命令见 [Learning baselines](learning/README.md)。
+
 ## 代码入口
 
 - [求解器实现](adapters/non_learning/)包含经典车辆路径方法、电动车启发式和 Gurobi 模型。环境准备、原生编译和充电探针位于 [adapters/](adapters/)。
