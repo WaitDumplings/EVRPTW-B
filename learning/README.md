@@ -58,3 +58,5 @@ python learning/verify_examples.py "$INSTANCE"
 | Lin EVRPTW-RL | [论文](https://arxiv.org/abs/2010.02068)；本轮使用团队实现及论文中的求和聚合 |
 | Chen DRL-TS | [论文](https://doi.org/10.1007/978-3-031-14714-2_25)；本轮使用团队带能耗边的硬约束阶段实现 |
 | TERRAN | [论文](https://intra.engr.ucr.edu/~nyu/papers/2025-TERRAN.pdf) · [作者仓库](https://github.com/NanpengYu/TERRAN)；本轮使用团队更新后的 EVRPTW_DB_ICLR 实现 |
+
+Chicago Cus100 本地共验证 11 个模型与视图组合，覆盖 8 个模型配置。CVRP 五项和 VRPTW 三项均严格加载发布权重，分别产生推理与单步训练回执。EVRPTW 三项使用随机初始化，产生梯度测试及更新后解码回执。19 份回执均通过原始实例独立回放。每份路线覆盖全部 100 位客户。这些结果用于接入调试。
