@@ -20,3 +20,10 @@ python learning/road/run.py --model rrnco-radar --view vrptw \
 RRNCO 和其 RADAR 版采用作者生成器的纬度、经度顺序和逐轴 min-max 坐标缩放。距离交给原环境逐例 min-max 归一化。以真实车辆容量统一缩放需求。VRPTW 将时刻平移至班次起点，再用实例最长有向弧行驶时间同时缩放时间窗、服务时间和弧行驶时间。MatNet 环境以实例最大弧长缩放真实道路距离，原模型保留矩阵标准化与 SVD 编码。真实距离和可行性始终由独立回放器检查。
 
 RRNCO 使用原作者 Lightning checkpoint 格式，含序列化 Python 对象，仅加载可信作者文件。加载策略时严格匹配全部参数。调试固定单例、单种子、无增广。
+
+Chicago 验证用 Python 3.11、RL4CO 0.6.0、Torch 2.15.0、TorchRL 0.15.0、TensorDict 0.15.6。用于推理的 RRNCO 权重经发布库的 Git LFS OID 与本地 SHA-256 逐文件核对。
+
+| 问题 | 文件与发布版本 | SHA-256 |
+|---|---|---|
+| rCVRP | [epoch_199.ckpt](https://huggingface.co/ai4co/rrnco/blob/82fdd8bf721bcb5c77ada3ef439922f3446c839f/checkpoints/rcvrp/epoch_199.ckpt) | e4e3ce1356ee8cfc6d30f4c0c7780a215a81851c5849b067c2f5c569d4dcf5d0 |
+| rCVRPTW | [epoch_199.ckpt](https://huggingface.co/ai4co/rrnco/blob/adaf653c459fd3fa71fee762f1c3ad6d7c6c05e2/checkpoints/rcvrptw/epoch_199.ckpt) | b1ff3191ee2f28c19e4807748b3c1b83522e1e96c6fb7bf9238442cf859464b3 |

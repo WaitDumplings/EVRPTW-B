@@ -36,3 +36,25 @@ EV 接入包括保留电量边界测试。它检查到站恰好剩余 10 kWh、�
 ```bash
 PYTHONPATH="$PWD:$PWD/.deps/learning/EVRPTW_DB_ICLR:$PWD/.deps/learning/EVRPTW_DB_ICLR/EVRPTW_Core" python -m pytest -q learning/ev/test_reserve.py
 ```
+
+## 在服务器复核
+
+将 INSTANCE 指向 Chicago train/Cus100 的 7e21cd8cd93f6dfcd657ca02.parquet（SHA-256 为 93b3344800a6c6ed37cdf736e18cff3b693efbb52f94a31ef480e77ce63f5f40）。在已设置 EVRPTWD_READER 的环境中执行：
+
+```bash
+python learning/verify_examples.py "$INSTANCE"
+```
+
+此命令逐份读取提交的路线，在原始 float64 道路矩阵上重新计算距离、可行性和客户覆盖。运行该检查只需要数据读取器、NumPy 和 PyArrow。RF-TE 和 RRNCO 的上游依赖不同，本地分别使用 rl4co 0.7.0 和 0.6.0 的 Python 3.11 环境。
+
+## 论文与实现归属
+
+| 配置 | 参考论文与作者来源 |
+|---|---|
+| POMO | [POMO](https://arxiv.org/abs/2010.16011) · [作者仓库](https://github.com/yd-kwon/POMO) |
+| RF-TE | [RouteFinder](https://arxiv.org/abs/2406.15007) · [作者仓库](https://github.com/ai4co/routefinder) |
+| RRNCO | [RRNCO](https://proceedings.iclr.cc/paper_files/paper/2026/file/9446c291a8744a125a0bda5b18f4d5a1-Paper-Conference.pdf) · [作者仓库](https://github.com/ai4co/real-routing-nco) |
+| RRNCO+RADAR、MatNet+RADAR | [RADAR](https://proceedings.iclr.cc/paper_files/paper/2026/file/d28077e5ff52034cd35b4aa15320caea-Paper-Conference.pdf) · [作者仓库](https://github.com/yihang0410/RADAR) |
+| Lin EVRPTW-RL | [论文](https://arxiv.org/abs/2010.02068)；本轮使用团队实现及论文中的求和聚合 |
+| Chen DRL-TS | [论文](https://doi.org/10.1007/978-3-031-14714-2_25)；本轮使用团队带能耗边的硬约束阶段实现 |
+| TERRAN | [论文](https://intra.engr.ucr.edu/~nyu/papers/2025-TERRAN.pdf) · [作者仓库](https://github.com/NanpengYu/TERRAN)；本轮使用团队更新后的 EVRPTW_DB_ICLR 实现 |
