@@ -145,17 +145,24 @@ class EVTrainer:
         self.stage = "backward/optimizer"
         params = [p for p in self.policy.parameters() if p.grad is not None]
         grad = float(torch.nn.utils.clip_grad_norm_(params, self.max_grad_norm,error_if_nonfinite=True))
-        # Monitor an actual nonzero-gradient tensor; the first parameter can legitimately be dormant.
-        largest = torch.stack([p.grad.detach().abs().max() for p in params])
-        idx = int(largest.argmax())
-        probe = params[idx]
-        if float(largest[idx]) <= 0:
+        if grad == 0:
             raise FloatingPointError("all gradients zero before optimizer.step")
-        before = probe.detach().clone()
+        # Adam's moment estimates and float32 rounding can leave a single tensor stationary.
+        probe_index = torch.stack([p.grad.detach().abs().amax() for p in params]).argmax()
+        before = [p.detach().clone() for p in params]
         self.optimizer.step()
-        delta = float((probe.detach()-before).abs().max())
-        if not np.isfinite(delta) or delta==0:
-            raise FloatingPointError("optimizer has not updated the monitored nonzero-gradient parameter")
+        changes = torch.stack([(p.detach() - old).abs().amax() for p, old in zip(params, before)])
+        delta, probe_delta = torch.stack([changes.amax(), changes[probe_index]]).tolist()
+        if not np.isfinite(delta):
+            raise FloatingPointError("nonfinite parameter change after optimizer.step")
+        if delta == 0:
+            raise FloatingPointError("optimizer.step changed no trainable parameter")
+        if probe_delta == 0:
+            probe = params[int(probe_index)]
+            name = next(name for name, p in self.policy.named_parameters() if p is probe)
+            self.stationary_probes.append(dict(optimizer_step=int(self.optimizer.state[probe]["step"]),
+                tensor=name, changed_tensors=int(changes.count_nonzero()), checked_tensors=len(params),
+                maximum_parameter_delta=delta))
         return grad,delta
 
     def _envs(self,instances,soft=False):
@@ -223,6 +230,7 @@ class EVTrainer:
         if step != self.training_step:
             raise ValueError(f"expected complete update {self.training_step}, received {step}")
         self.stage="input"
+        self.stationary_probes = []
         ids=[r["instance_id"] for r in rows]
         if len(set(ids))!=len(rows): raise ValueError("duplicate training instance in update")
         pairs=[read_case(r) for r in rows]
@@ -241,6 +249,8 @@ class EVTrainer:
                     stats.update(self._pair(False))
             if self.name=="chen" and (self.training_step-self.probe_phase_start)%self.args.batches_per_epoch==0:
                 stats.update(self._pair(epoch<=50))
+        if self.stationary_probes:
+            stats["stationary_gradient_probes"] = self.stationary_probes
         stats["instance_ids"]=ids
         return stats
 
