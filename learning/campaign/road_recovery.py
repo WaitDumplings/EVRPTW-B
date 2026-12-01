@@ -6,7 +6,7 @@ from learning.resources import road
 from .worker import rng_state, set_rng
 
 
-def train_batch(adapter, rows, micro, acc):
+def train_batch(adapter, rows, micro, acc, *, record_actions=False):
     runner = adapter.runner
     rng = rng_state()
     buffers = [(b, b.detach().clone()) for b in runner.policy.buffers()]
@@ -20,7 +20,8 @@ def train_batch(adapter, rows, micro, acc):
             precision = "float32" if runner.fp32_train else "float16 mixed"
             decoder = "logaddexp" if adapter.stable_training else "author"
             try:
-                rec = road.one_update(runner, rows, micro, acc, True, False, record_actions=bool(attempts))
+                rec = road.one_update(runner, rows, micro, acc, True, False,
+                                      record_actions=record_actions or bool(attempts))
             except road.GradientOverflow as exc:
                 attempts.append(dict(**exc.evidence, precision=precision, loss_scale=scale, decoder=decoder))
                 if runner.fp32_train:

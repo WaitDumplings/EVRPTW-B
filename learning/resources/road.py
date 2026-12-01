@@ -279,13 +279,39 @@ def action_digest(logs):
     return h.hexdigest()
 
 
+def verified_adam_step(runner, grad_norm):
+    params=[p for group in runner.optimizer.param_groups for p in group["params"] if p.grad is not None]
+    if not params:
+        raise FloatingPointError("no trainable parameter received an autograd gradient")
+    before=[p.detach().clone() for p in params]
+    norm=float(grad_norm)
+    if norm==0:
+        # Distinguish an exactly zero objective gradient from a float32 norm underflow.
+        norm=float(torch.stack([torch.linalg.vector_norm(p.grad.double()) for p in params]).norm())
+    steps_before = ([int(runner.optimizer.state[p].get("step",0)) for p in params] if norm==0 else [])
+    runner.scaler.step(runner.optimizer)
+    runner.scaler.update()
+    differences=torch.stack([(p.detach()-old).abs().amax() for p,old in zip(params,before)])
+    maximum=float(differences.amax())
+    if not math.isfinite(maximum) or maximum==0:
+        raise FloatingPointError("Adam did not produce a finite change to the policy")
+    stats=dict(grad_norm=norm,sample_parameter_delta=maximum)
+    if norm==0:
+        advanced=all(int(runner.optimizer.state[p]["step"])==s+1 for p,s in zip(params,steps_before))
+        if not advanced:
+            raise FloatingPointError("Adam counters failed to advance on the finite zero-gradient batch")
+        stats["finite_zero_gradient_update"]=dict(checked_tensors=len(params),
+            changed_tensors=int(differences.count_nonzero()),max_parameter_change=maximum,
+            adam_counters_advanced=True)
+    return stats
+
+
 def one_update(runner, entries, microbatch, acc, train, all_replays, *, record_actions=False):
     logs=[]
     torch.cuda.reset_peak_memory_stats()
     started=clock()
     data_seconds=0.
     rollout_seconds=0.
-    old_param=None
     if train:
         runner.optimizer.zero_grad(set_to_none=True)
     for a in range(acc):
@@ -315,15 +341,12 @@ def one_update(runner, entries, microbatch, acc, train, all_replays, *, record_a
                  if p.grad is not None and not torch.isfinite(p.grad).all()]
             raise GradientOverflow(dict(nonfinite_gradient_tensors=bad,actions_sha256=action_digest(logs),
                                         source_instances=len(entries),trajectories=len(entries)*runner.starts)) from exc
-        p=next(p for p in runner.policy.parameters() if p.grad is not None and p.grad.detach().abs().max().item()>0)
-        old_param=p.detach().clone()
-        runner.scaler.step(runner.optimizer)
-        runner.scaler.update()
-        delta=float((old_param-p.detach()).abs().max())
-        if not delta>0:
-            raise ValueError("optimizer did not change tracked parameter")
-        stats.update(grad_norm=float(grad),sample_parameter_delta=delta,loss=float(loss.detach()))
-        if record_actions:
+        stats.update(verified_adam_step(runner,grad),loss=float(loss.detach()))
+        if "finite_zero_gradient_update" in stats:
+            ranges=torch.cat([cost.amax(-1)-cost.amin(-1) for _,_,_,cost in logs])
+            stats["finite_zero_gradient_update"].update(instances=len(entries),equal_road_reward_instances=int((ranges==0).sum()),
+                                                       max_within_instance_road_range_m=float(ranges.max()))
+        if record_actions or "finite_zero_gradient_update" in stats:
             stats["actions_sha256"]=action_digest(logs)
     end=clock()
     peaks=memory()

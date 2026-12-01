@@ -162,9 +162,14 @@ class Worker:
             elapsed=time.perf_counter()-begin
             if info["instance_ids"]!=self.active_ids or info["optimizer_steps"]<=0:
                 raise ValueError("optimizer update or instance exposure order disagrees with the manifest")
-            for field in ("grad_norm","parameter_delta"):
-                if not math.isfinite(info[field]) or info[field]<=0:
-                    raise FloatingPointError(f"{field}={info[field]}")
+            norm, delta = info["grad_norm"], info["parameter_delta"]
+            zero = info.get("finite_zero_gradient_update", {})
+            verified_zero = (family(self.job)=="road" and zero.get("adam_counters_advanced")
+                             and zero["changed_tensors"]>0 and zero["max_parameter_change"]==delta)
+            if not math.isfinite(norm) or norm<0 or (norm==0 and not verified_zero):
+                raise FloatingPointError(f"unverified gradient norm {norm}")
+            if not math.isfinite(delta) or delta<=0:
+                raise FloatingPointError(f"parameter_delta={delta}")
             expected_starts=100 if self.job=="terran-evrptw" else 1 if family(self.job)=="ev" else 101 if self.job in ("rrnco-cvrp","rrnco-radar-cvrp") else 100
             expected_steps=12 if self.job=="terran-evrptw" else 1
             if info["trajectories"]!=len(part)*expected_starts or info["optimizer_steps"]!=expected_steps:
@@ -192,6 +197,7 @@ class Worker:
                  order_sha256=checksum,updates=len(log),optimizer_steps=sum(u["optimizer_steps"] for u in log),
                  extra_precision_retry_visits=sum(a["source_instances"] for u in log for a in u.get("precision_retries",[])),
                  extra_precision_retry_trajectories=sum(a["trajectories"] for u in log for a in u.get("precision_retries",[])),
+                 finite_zero_gradient_updates=sum("finite_zero_gradient_update" in u for u in log),
                  trajectories=sum(u["trajectories"] for u in log),truncated=sum(u["truncated"] for u in log),
                  truncation_rate=sum(u["truncated"] for u in log)/sum(u["trajectories"] for u in log),
                  truncation_overlap=sum(u.get("truncation_overlap",0) for u in log),

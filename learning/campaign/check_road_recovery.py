@@ -52,5 +52,29 @@ def trial(failed_attempts):
                 identical_random_streams=True,final_amp_loss_scale=amp.get_scale())
 
 
+def zero_gradient_trial():
+    policies=[torch.nn.Parameter(torch.tensor([1.,-2.])) for _ in range(2)]
+    optimizers=[torch.optim.Adam([p],lr=4e-4,weight_decay=1e-6) for p in policies]
+    for p,opt in zip(policies,optimizers):
+        p.grad=torch.tensor([.3,-.2])
+        opt.step()
+        p.grad.zero_()
+    runner=SimpleNamespace(optimizer=optimizers[0],scaler=torch.amp.GradScaler("cpu",enabled=False))
+    out=road_recovery.road.verified_adam_step(runner,0.)
+    optimizers[1].step()
+    torch.testing.assert_close(policies[0],policies[1],atol=0,rtol=0)
+    assert out["grad_norm"]==0 and out["finite_zero_gradient_update"]["changed_tensors"]==1
+    stale=torch.nn.Parameter(torch.tensor([1.]))
+    stale.grad=torch.zeros_like(stale)
+    runner.optimizer=torch.optim.Adam([stale],lr=.01,weight_decay=0.)
+    try:
+        road_recovery.road.verified_adam_step(runner,0.)
+    except FloatingPointError as exc:
+        assert "finite change" in str(exc)
+    else:
+        raise AssertionError("accepted a zero-change optimizer step")
+    return out
+
+
 if __name__=="__main__":
-    print(json.dumps([trial(n) for n in range(5)]))
+    print(json.dumps(dict(overflow_paths=[trial(n) for n in range(5)],zero_gradient=zero_gradient_trial())))

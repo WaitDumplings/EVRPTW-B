@@ -26,7 +26,8 @@ def reproducible_cuda():
 
 
 class Adapter:
-    def __init__(self, model, view, size=100, starts=None, batch=None, amp_scale=.5, fp32_train=False):
+    def __init__(self, model, view, size=100, starts=None, batch=None, amp_scale=.5, fp32_train=False,
+                 fp32_from_step=None):
         self.model, self.view, self.size = model, view, size
         self.microbatch = batch or (16 if model == "rrnco" else 32)
         self.runner = measured.RoadModel(model, view, amp_scale, None, fp32_train, stable=model=="rrnco-radar")
@@ -65,6 +66,10 @@ class Adapter:
         self.training_forward = self.decoder.forward
         self.evaluation_forward = type(self.decoder).forward.__get__(self.decoder,type(self.decoder))
         self.stable_training = model=="rrnco-radar"
+        self.fp32_from_step = fp32_from_step
+        if fp32_from_step is not None:
+            self.config["float32_from_global_step"] = fp32_from_step
+            self.config["float32_reason"] = "recurrent FP16 overflows; original zero-based update 896 on Cus100 RRNCO CVRP"
         if not self.runner.mat:
             self.config["nonfinite_recovery"] = "restore whole effective batch and RNG; lower AMP loss scale to .03125; pinned logaddexp training decoder if needed; FP32 for this batch if needed"
         self.runner.policy.encoder.register_forward_pre_hook(lambda *_: self._set_stage("encoding"))
@@ -86,9 +91,15 @@ class Adapter:
         self.training_forward = self.decoder.forward
         self.stable_training = True
 
+    def enable_fp32_training(self):
+        self.runner.fp32_train = True
+        self.runner.scaler = torch.amp.GradScaler("cuda",enabled=False)
+
     def update(self, rows, epoch, step):
         if not rows:
             raise ValueError("empty effective batch")
+        if self.fp32_from_step is not None and step>=self.fp32_from_step and not self.runner.fp32_train:
+            self.enable_fp32_training()
         self.stage = "input"
         self.decoder.forward = self.training_forward
         # Typical tail is 16. For arbitrary smaller tails, use equally sized
@@ -100,11 +111,11 @@ class Adapter:
         if self.runner.mat:
             rec=original_update(self.runner,rows,micro,acc,True,False)
         else:
-            rec=train_batch(self,rows,micro,acc)
+            rec=train_batch(self,rows,micro,acc,record_actions=step==self.fp32_from_step)
         if not np.isfinite(rec["grad_norm"]) or rec["sample_parameter_delta"]<=0:
             raise ValueError("optimizer update failed its gradient/parameter checks")
         details=rec["instances_detail"]
-        return dict(**{k:rec[k] for k in ("precision_retries","actions_sha256","decoder_diagnostic",
+        return dict(**{k:rec[k] for k in ("precision_retries","actions_sha256","decoder_diagnostic","finite_zero_gradient_update",
                     "training_precision","loss_scale","training_decoder") if k in rec},
                     instance_ids=[r["instance_id"] for r in details],optimizer_steps=1,
                     grad_norm=rec["grad_norm"],parameter_delta=rec["sample_parameter_delta"],
@@ -140,7 +151,8 @@ class Adapter:
         return dict(policy=self.runner.policy.state_dict(),optimizer=self.runner.optimizer.state_dict(),
                     scheduler=self.scheduler.state_dict(),scaler=self.runner.scaler.state_dict(),
                     model=self.model,view=self.view,size=self.size,starts=self.starts,
-                    microbatch=self.microbatch,milestones=self.milestones,stable_training=self.stable_training)
+                    microbatch=self.microbatch,milestones=self.milestones,stable_training=self.stable_training,
+                    fp32_training=self.runner.fp32_train)
 
     def load_state_dict(self,state):
         expected=(self.model,self.view,self.size,self.starts,self.microbatch,self.milestones)
@@ -150,6 +162,8 @@ class Adapter:
         self.runner.policy.load_state_dict(state["policy"],strict=True)
         self.runner.optimizer.load_state_dict(state["optimizer"])
         self.scheduler.load_state_dict(state["scheduler"])
+        if state.get("fp32_training",False) and not self.runner.fp32_train:
+            self.enable_fp32_training()
         self.runner.scaler.load_state_dict(state["scaler"])
         if state.get("stable_training") and not self.stable_training:
             self.enable_stable_training()
@@ -164,4 +178,4 @@ def build(job,seed,train_rows):
     reproducible_cuda()
     torch.set_num_threads(1)
     torch.set_float32_matmul_precision("medium")
-    return Adapter(model,view)
+    return Adapter(model,view,fp32_from_step=896 if job=="rrnco-cvrp" else None)
