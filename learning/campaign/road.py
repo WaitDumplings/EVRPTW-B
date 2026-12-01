@@ -14,6 +14,7 @@ sys.path.insert(0, str(ROOT))
 
 from learning.resources import road as measured
 from learning.resources.road_matnet import original_update
+from learning.campaign.road_recovery import train_batch
 
 
 def reproducible_cuda():
@@ -63,6 +64,9 @@ class Adapter:
         self.decoder = self.runner.policy.decoder
         self.training_forward = self.decoder.forward
         self.evaluation_forward = type(self.decoder).forward.__get__(self.decoder,type(self.decoder))
+        self.stable_training = model=="rrnco-radar"
+        if not self.runner.mat:
+            self.config["nonfinite_recovery"] = "restore whole effective batch and RNG; lower AMP loss scale to .03125; pinned logaddexp training decoder if needed; FP32 for this batch if needed"
         self.runner.policy.encoder.register_forward_pre_hook(lambda *_: self._set_stage("encoding"))
         self.decoder.register_forward_pre_hook(lambda *_: self._set_stage("decoding"))
         # The first gradient on a trainable decoder parameter marks real backward work.
@@ -77,6 +81,11 @@ class Adapter:
         self.stage = "backward"
         return grad
 
+    def enable_stable_training(self, compare_logits=False):
+        self.runner.enable_stable_decoder(compare_logits)
+        self.training_forward = self.decoder.forward
+        self.stable_training = True
+
     def update(self, rows, epoch, step):
         if not rows:
             raise ValueError("empty effective batch")
@@ -88,12 +97,16 @@ class Adapter:
         if len(rows)%micro:
             micro=gcd(len(rows),micro)
         acc = len(rows)//micro
-        func = original_update if self.runner.mat else measured.one_update
-        rec=func(self.runner,rows,micro,acc,True,False)
+        if self.runner.mat:
+            rec=original_update(self.runner,rows,micro,acc,True,False)
+        else:
+            rec=train_batch(self,rows,micro,acc)
         if not np.isfinite(rec["grad_norm"]) or rec["sample_parameter_delta"]<=0:
             raise ValueError("optimizer update failed its gradient/parameter checks")
         details=rec["instances_detail"]
-        return dict(instance_ids=[r["instance_id"] for r in details],optimizer_steps=1,
+        return dict(**{k:rec[k] for k in ("precision_retries","actions_sha256","decoder_diagnostic",
+                    "training_precision","loss_scale","training_decoder") if k in rec},
+                    instance_ids=[r["instance_id"] for r in details],optimizer_steps=1,
                     grad_norm=rec["grad_norm"],parameter_delta=rec["sample_parameter_delta"],
                     truncated=0,trajectories=len(rows)*self.starts,starts=self.starts,
                     microbatch=micro,accumulation=acc,effective_batch=len(rows),
@@ -127,7 +140,7 @@ class Adapter:
         return dict(policy=self.runner.policy.state_dict(),optimizer=self.runner.optimizer.state_dict(),
                     scheduler=self.scheduler.state_dict(),scaler=self.runner.scaler.state_dict(),
                     model=self.model,view=self.view,size=self.size,starts=self.starts,
-                    microbatch=self.microbatch,milestones=self.milestones)
+                    microbatch=self.microbatch,milestones=self.milestones,stable_training=self.stable_training)
 
     def load_state_dict(self,state):
         expected=(self.model,self.view,self.size,self.starts,self.microbatch,self.milestones)
@@ -138,6 +151,8 @@ class Adapter:
         self.runner.optimizer.load_state_dict(state["optimizer"])
         self.scheduler.load_state_dict(state["scheduler"])
         self.runner.scaler.load_state_dict(state["scaler"])
+        if state.get("stable_training") and not self.stable_training:
+            self.enable_stable_training()
 
     def end_epoch(self,epoch):
         self.scheduler.step()

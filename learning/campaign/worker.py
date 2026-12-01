@@ -171,6 +171,12 @@ class Worker:
                 raise ValueError(f"trajectory or optimizer step count mismatch: {info['trajectories']}, {info['optimizer_steps']}")
             if not 0<=info["truncated"]<=info["trajectories"]:
                 raise ValueError("invalid trajectory counters")
+            if info.get("precision_retries"):
+                dest=self.folder/"precision-recovery"/f"step-{step:06d}-{time.time_ns()}.json"
+                dump(dest,dict(code=self.actual,epoch=epoch,step=step,instance_ids=self.active_ids,
+                               retry_attempts=info["precision_retries"],accepted_actions_sha256=info["actions_sha256"],
+                               precision=info["training_precision"],loss_scale=info["loss_scale"],
+                               decoder=info["training_decoder"],decoder_diagnostic=info.get("decoder_diagnostic")))
             self.db.execute("INSERT INTO updates VALUES(?,?,?,?,?)",(step,epoch,len(part),elapsed,json.dumps(info,allow_nan=False)))
             self.state.update(offset=start+len(part),step=step+1)
             self.status("training",last_update_seconds=elapsed,last_grad_norm=info['grad_norm'])
@@ -184,6 +190,8 @@ class Worker:
         seconds=math.fsum(x for x,_ in records)
         dump(self.folder/"epochs"/f"{epoch:03d}.json",dict(epoch=epoch,exposures=len(exposed),unique=len(set(exposed)),
                  order_sha256=checksum,updates=len(log),optimizer_steps=sum(u["optimizer_steps"] for u in log),
+                 extra_precision_retry_visits=sum(a["source_instances"] for u in log for a in u.get("precision_retries",[])),
+                 extra_precision_retry_trajectories=sum(a["trajectories"] for u in log for a in u.get("precision_retries",[])),
                  trajectories=sum(u["trajectories"] for u in log),truncated=sum(u["truncated"] for u in log),
                  truncation_rate=sum(u["truncated"] for u in log)/sum(u["trajectories"] for u in log),
                  truncation_overlap=sum(u.get("truncation_overlap",0) for u in log),
@@ -291,6 +299,8 @@ def main():
     except BaseException as ex:
         fault=dict(error=repr(ex),traceback=traceback.format_exc(),instance_ids=getattr(w,"active_ids",[]),
                    state=w.state,code=w.actual,time=time.time())
+        if getattr(w.adapter,"recovery_evidence",None):
+            fault["precision_retries"] = w.adapter.recovery_evidence
         tag=str(time.time_ns())
         dump(w.folder/"faults"/(tag+".json"),fault)
         if w.adapter is not None:

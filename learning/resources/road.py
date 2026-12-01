@@ -101,24 +101,26 @@ class RoadModel:
             state = torch.load(ckpt,map_location="cpu",weights_only=False)["state_dict"]
             self.policy.load_state_dict({k.removeprefix("policy."):v for k,v in state.items() if k.startswith("policy.")},strict=True)
             self.policy.cuda()
+            self.decoder_source = src/"rrnco/models/decoder.py"
             if stable:
-                from types import MethodType
-                from road_stable import stable_forward
-                if name!="rrnco-radar":
-                    raise ValueError("stable decoder diagnostic is for RADAR RRNCO only")
-                if file_hash(src/"rrnco/models/decoder.py")!="78dcae722a2620296a60afb0cd36e067bf3f8707c0e870ec855a6d4e2e17ae06":
-                    raise ValueError("numerical variant requires the pinned upstream RADAR decoder")
-                dec=self.policy.decoder
-                dec.audit_stability=compare_logits
-                dec.stability_stats=dict(values=0,native_nonfinite=0,stable_nonfinite=0,
-                                         largest_actual_logit_minus_bias=-1e10,max_abs_vs_fp64=0.,max_abs_vs_finite_native=0.)
-                dec.forward=MethodType(stable_forward,dec)
+                self.enable_stable_decoder(compare_logits)
             optim = self.learner.configure_optimizers()
             self.optimizer = optim[0][0] if isinstance(optim,tuple) else optim
         if lr:
             for group in self.optimizer.param_groups:
                 group["lr"] = lr
         self.scaler = torch.amp.GradScaler("cuda",enabled=not self.mat and not fp32_train,init_scale=amp_scale)
+
+    def enable_stable_decoder(self, compare_logits=False):
+        from types import MethodType
+        from road_stable import stable_forward
+        if file_hash(self.decoder_source)!="78dcae722a2620296a60afb0cd36e067bf3f8707c0e870ec855a6d4e2e17ae06":
+            raise ValueError("logaddexp requires the pinned author decoder")
+        dec=self.policy.decoder
+        dec.audit_stability=compare_logits
+        dec.stability_stats=dict(values=0,native_nonfinite=0,stable_nonfinite=0,
+                                 largest_actual_logit_minus_bias=-1e10,max_abs_vs_fp64=0.,max_abs_vs_finite_native=0.)
+        dec.forward=MethodType(stable_forward,dec)
 
     def rollout(self, tasks, train):
         fields = [prepare(t,self.name,self.view) for t in tasks]
@@ -263,7 +265,21 @@ def audit(tasks,entries,actions,metres,all_replays):
     return result
 
 
-def one_update(runner, entries, microbatch, acc, train, all_replays):
+class GradientOverflow(FloatingPointError):
+    def __init__(self, evidence):
+        super().__init__("nonfinite road-policy gradients before optimizer.step")
+        self.evidence = evidence
+
+
+def action_digest(logs):
+    h = hashlib.sha256()
+    for _, _, actions, _ in logs:
+        h.update(np.asarray(actions.shape, dtype="<i8").tobytes())
+        h.update(actions.contiguous().numpy().tobytes())
+    return h.hexdigest()
+
+
+def one_update(runner, entries, microbatch, acc, train, all_replays, *, record_actions=False):
     logs=[]
     torch.cuda.reset_peak_memory_stats()
     started=clock()
@@ -289,8 +305,16 @@ def one_update(runner, entries, microbatch, acc, train, all_replays):
     stats={}
     if train:
         runner.scaler.unscale_(runner.optimizer)
-        grad=torch.nn.utils.clip_grad_norm_(runner.policy.parameters(),float("inf") if runner.mat else 1.,
-                                            error_if_nonfinite=True)
+        try:
+            grad=torch.nn.utils.clip_grad_norm_(runner.policy.parameters(),float("inf") if runner.mat else 1.,
+                                                error_if_nonfinite=True)
+        except RuntimeError as exc:
+            if "non-finite" not in str(exc):
+                raise
+            bad=[name for name,p in runner.policy.named_parameters()
+                 if p.grad is not None and not torch.isfinite(p.grad).all()]
+            raise GradientOverflow(dict(nonfinite_gradient_tensors=bad,actions_sha256=action_digest(logs),
+                                        source_instances=len(entries),trajectories=len(entries)*runner.starts)) from exc
         p=next(p for p in runner.policy.parameters() if p.grad is not None and p.grad.detach().abs().max().item()>0)
         old_param=p.detach().clone()
         runner.scaler.step(runner.optimizer)
@@ -299,6 +323,8 @@ def one_update(runner, entries, microbatch, acc, train, all_replays):
         if not delta>0:
             raise ValueError("optimizer did not change tracked parameter")
         stats.update(grad_norm=float(grad),sample_parameter_delta=delta,loss=float(loss.detach()))
+        if record_actions:
+            stats["actions_sha256"]=action_digest(logs)
     end=clock()
     peaks=memory()
     details=[]

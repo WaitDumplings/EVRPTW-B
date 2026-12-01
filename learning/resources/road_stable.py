@@ -28,14 +28,15 @@ def stable_forward(self, td, cached, num_starts=0):
         with torch.no_grad():
             native = (x.exp() + 1e-6).log()
             finite = torch.isfinite(native)
-            ref = (x.double().exp() + 1e-6).log()
+            ref = torch.logaddexp(x.double(), x.new_tensor(math.log(1e-6), dtype=torch.float64))
             stats = self.stability_stats
             stats["values"] += x.numel()
             stats["native_nonfinite"] += int((~finite).sum())
             stats["stable_nonfinite"] += int((~torch.isfinite(logits)).sum())
             stats["largest_actual_logit_minus_bias"] = max(stats["largest_actual_logit_minus_bias"], float(x.max()))
             stats["max_abs_vs_fp64"] = max(stats["max_abs_vs_fp64"],float((logits-ref).abs().max()))
-            stats["max_abs_vs_finite_native"] = max(stats["max_abs_vs_finite_native"],float((logits[finite]-native[finite]).abs().max()))
+            if finite.any():
+                stats["max_abs_vs_finite_native"] = max(stats["max_abs_vs_finite_native"],float((logits[finite]-native[finite]).abs().max()))
     if num_starts > 1 and not dynamic_multistart:
         logits = rearrange(logits, "b s l -> (s b) l", s=num_starts)
         mask = rearrange(mask, "b s l -> (s b) l", s=num_starts)
