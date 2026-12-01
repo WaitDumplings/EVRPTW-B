@@ -1,4 +1,5 @@
 """Replay an entire failed effective batch before committing its Adam update."""
+import numpy as np
 import torch
 
 from learning.resources import road
@@ -41,6 +42,13 @@ def train_batch(adapter, rows, micro, acc):
             amp.load_state_dict(scaler_state)
             runner.optimizer.zero_grad(set_to_none=True)
             set_rng(rng)
+            py, array, cpu, cuda = rng_state()
+            restored = (py == rng[0] and array[0] == rng[1][0] and np.array_equal(array[1], rng[1][1])
+                        and array[2:] == rng[1][2:] and torch.equal(cpu, rng[2])
+                        and len(cuda) == len(rng[3]) and all(torch.equal(a,b) for a,b in zip(cuda,rng[3])))
+            attempts[-1]["all_rng_states_restored"] = restored
+            if not restored:
+                raise RuntimeError("failed to restore the RNG streams for the effective batch")
             with torch.no_grad():
                 for b, before in buffers:
                     b.copy_(before)
