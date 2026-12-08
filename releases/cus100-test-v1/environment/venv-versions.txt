@@ -1,0 +1,4 @@
+pip==24.0
+setuptools==65.5.0
+tensordict==0.8.3
+torchrl==0.8.1

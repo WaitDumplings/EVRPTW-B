@@ -1,0 +1,37 @@
+{
+  "EVRPTW-D-HF": {
+    "repository": "WaitDumplings/EVRPTW-D-HF",
+    "commit": "f8fffc4e5d202c15a4e705656174e821eb4dfe74",
+    "modified_tracked_files": []
+  },
+  "POMO": {
+    "repository": "yd-kwon/POMO",
+    "commit": "d7c3d6ea580499a53e874fe9e065f69e799a8551",
+    "modified_tracked_files": []
+  },
+  "routefinder": {
+    "repository": "ai4co/routefinder",
+    "commit": "cc3ab078650e8db62c0562a60f421defe38d5ae3",
+    "modified_tracked_files": []
+  },
+  "real-routing-nco": {
+    "repository": "ai4co/real-routing-nco",
+    "commit": "823d510dadf4dd711730ec4fbf337c356a0de6ae",
+    "modified_tracked_files": []
+  },
+  "RADAR": {
+    "repository": "yihang0410/RADAR",
+    "commit": "a259579cd1cb34c786942defd24a36004aa301a6",
+    "modified_tracked_files": []
+  },
+  "TERRAN": {
+    "repository": "NanpengYu/TERRAN",
+    "commit": "926665870d08e24b1acea33a57f1412c96376758",
+    "modified_tracked_files": []
+  },
+  "EVRPTW_DB_ICLR": {
+    "repository": "WaitDumplings/EVRPTW_DB_ICLR",
+    "commit": "09ffe9dba09f9c21c70be3590e721b0a605ffec4",
+    "modified_tracked_files": []
+  }
+}

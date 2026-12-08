@@ -1,0 +1,302 @@
+{
+  "tag": "cus100-test-v1",
+  "protocol": "cus100-test-v1",
+  "customers": 100,
+  "seed_base": 5678,
+  "seed_rule": "5678 + zero-based manifest ordinal within split; EV sample chunk adds first trajectory offset",
+  "tie_rule": "first in native ordered candidates",
+  "jobs": {
+    "chen-evrptw": {
+      "method": "Chen",
+      "view": "evrptw",
+      "revision": "a6a6a66b1fda2003e2b1b738ad54fb77988aa777",
+      "training_completion_revision": "a6a6a66b1fda2003e2b1b738ad54fb77988aa777",
+      "family": "ev",
+      "runtime": "maojie",
+      "decode": "sampling",
+      "starts": 1,
+      "augmentations": 1,
+      "trajectories_per_start": 1280,
+      "attempts": 1280,
+      "candidate_batch": 1280,
+      "instance_batch": 1,
+      "max_steps": "native environment limit"
+    },
+    "lin-evrptw": {
+      "method": "Lin",
+      "view": "evrptw",
+      "revision": "a6a6a66b1fda2003e2b1b738ad54fb77988aa777",
+      "training_completion_revision": "a6a6a66b1fda2003e2b1b738ad54fb77988aa777",
+      "family": "ev",
+      "runtime": "maojie",
+      "decode": "sampling",
+      "starts": 1,
+      "augmentations": 1,
+      "trajectories_per_start": 100,
+      "attempts": 100,
+      "candidate_batch": 100,
+      "instance_batch": 1,
+      "max_steps": "native environment limit"
+    },
+    "matnet-radar-cvrp": {
+      "method": "MatNet+RADAR",
+      "view": "cvrp",
+      "revision": "7b2bea47f0c8d4eac4c7ec234d33ba5144cfd802",
+      "training_completion_revision": "7b2bea47f0c8d4eac4c7ec234d33ba5144cfd802",
+      "family": "cv",
+      "runtime": "road",
+      "decode": "greedy",
+      "starts": 100,
+      "augmentations": 1,
+      "trajectories_per_start": 1,
+      "attempts": 100,
+      "candidate_batch": 100,
+      "instance_batch": 1,
+      "max_steps": "native termination"
+    },
+    "pomo-cvrp": {
+      "method": "POMO",
+      "view": "cvrp",
+      "revision": "eaf57ee472d4de41b060d427b98de796e8c9b491",
+      "training_completion_revision": "eaf57ee472d4de41b060d427b98de796e8c9b491",
+      "family": "cv",
+      "runtime": "maojie",
+      "decode": "greedy",
+      "starts": 100,
+      "augmentations": 8,
+      "trajectories_per_start": 1,
+      "attempts": 800,
+      "candidate_batch": 800,
+      "instance_batch": 1,
+      "max_steps": "native termination"
+    },
+    "rf-cvrp": {
+      "method": "RF-TE",
+      "view": "cvrp",
+      "revision": "7b2bea47f0c8d4eac4c7ec234d33ba5144cfd802",
+      "training_completion_revision": "7b2bea47f0c8d4eac4c7ec234d33ba5144cfd802",
+      "family": "cv",
+      "runtime": "rf",
+      "decode": "greedy",
+      "starts": 100,
+      "augmentations": 8,
+      "trajectories_per_start": 1,
+      "attempts": 800,
+      "candidate_batch": 800,
+      "instance_batch": 1,
+      "max_steps": "native termination"
+    },
+    "rf-vrptw": {
+      "method": "RF-TE",
+      "view": "vrptw",
+      "revision": "7b2bea47f0c8d4eac4c7ec234d33ba5144cfd802",
+      "training_completion_revision": "7b2bea47f0c8d4eac4c7ec234d33ba5144cfd802",
+      "family": "cv",
+      "runtime": "rf",
+      "decode": "greedy",
+      "starts": 100,
+      "augmentations": 8,
+      "trajectories_per_start": 1,
+      "attempts": 800,
+      "candidate_batch": 800,
+      "instance_batch": 1,
+      "max_steps": "native termination"
+    },
+    "rrnco-cvrp": {
+      "method": "RRNCO",
+      "view": "cvrp",
+      "revision": "eaf57ee472d4de41b060d427b98de796e8c9b491",
+      "training_completion_revision": "7b2bea47f0c8d4eac4c7ec234d33ba5144cfd802",
+      "family": "cv",
+      "runtime": "road",
+      "decode": "greedy",
+      "starts": 101,
+      "augmentations": 8,
+      "trajectories_per_start": 1,
+      "attempts": 808,
+      "candidate_batch": 808,
+      "instance_batch": 1,
+      "max_steps": "native termination"
+    },
+    "rrnco-radar-cvrp": {
+      "method": "RRNCO+RADAR",
+      "view": "cvrp",
+      "revision": "7b2bea47f0c8d4eac4c7ec234d33ba5144cfd802",
+      "training_completion_revision": "7b2bea47f0c8d4eac4c7ec234d33ba5144cfd802",
+      "family": "cv",
+      "runtime": "road",
+      "decode": "greedy",
+      "starts": 101,
+      "augmentations": 8,
+      "trajectories_per_start": 1,
+      "attempts": 808,
+      "candidate_batch": 808,
+      "instance_batch": 1,
+      "max_steps": "native termination"
+    },
+    "rrnco-radar-vrptw": {
+      "method": "RRNCO+RADAR",
+      "view": "vrptw",
+      "revision": "6174d57108b1e7f66d2d5b50c7542f4ab97cedb6",
+      "training_completion_revision": "6174d57108b1e7f66d2d5b50c7542f4ab97cedb6",
+      "family": "cv",
+      "runtime": "road",
+      "decode": "greedy",
+      "starts": 100,
+      "augmentations": 8,
+      "trajectories_per_start": 1,
+      "attempts": 800,
+      "candidate_batch": 800,
+      "instance_batch": 1,
+      "max_steps": "native termination"
+    },
+    "rrnco-vrptw": {
+      "method": "RRNCO",
+      "view": "vrptw",
+      "revision": "eaf57ee472d4de41b060d427b98de796e8c9b491",
+      "training_completion_revision": "eaf57ee472d4de41b060d427b98de796e8c9b491",
+      "family": "cv",
+      "runtime": "road",
+      "decode": "greedy",
+      "starts": 100,
+      "augmentations": 8,
+      "trajectories_per_start": 1,
+      "attempts": 800,
+      "candidate_batch": 800,
+      "instance_batch": 1,
+      "max_steps": "native termination"
+    },
+    "terran-evrptw": {
+      "method": "TERRAN",
+      "view": "evrptw",
+      "revision": "6174d57108b1e7f66d2d5b50c7542f4ab97cedb6",
+      "training_completion_revision": "6174d57108b1e7f66d2d5b50c7542f4ab97cedb6",
+      "family": "ev",
+      "runtime": "maojie",
+      "decode": "sampling",
+      "starts": 1,
+      "augmentations": 1,
+      "trajectories_per_start": 100,
+      "attempts": 100,
+      "candidate_batch": 100,
+      "instance_batch": 1,
+      "max_steps": 444
+    }
+  },
+  "hosts": {
+    "NPG6": [
+      [
+        {
+          "job": "chen-evrptw",
+          "splits": [
+            "test1"
+          ]
+        }
+      ],
+      [
+        {
+          "job": "chen-evrptw",
+          "splits": [
+            "test2"
+          ]
+        }
+      ],
+      [
+        {
+          "job": "terran-evrptw",
+          "splits": [
+            "test1",
+            "test2"
+          ]
+        }
+      ]
+    ],
+    "downstream-1": [
+      [
+        {
+          "job": "pomo-cvrp",
+          "splits": [
+            "test1",
+            "test2"
+          ]
+        }
+      ],
+      [
+        {
+          "job": "rf-cvrp",
+          "splits": [
+            "test1",
+            "test2"
+          ]
+        }
+      ],
+      [
+        {
+          "job": "rrnco-cvrp",
+          "splits": [
+            "test1",
+            "test2"
+          ]
+        }
+      ]
+    ],
+    "downstream-2": [
+      [
+        {
+          "job": "rrnco-radar-cvrp",
+          "splits": [
+            "test1",
+            "test2"
+          ]
+        }
+      ],
+      [
+        {
+          "job": "matnet-radar-cvrp",
+          "splits": [
+            "test1",
+            "test2"
+          ]
+        }
+      ],
+      [
+        {
+          "job": "lin-evrptw",
+          "splits": [
+            "test1",
+            "test2"
+          ]
+        }
+      ]
+    ],
+    "downstream-3": [
+      [
+        {
+          "job": "rf-vrptw",
+          "splits": [
+            "test1",
+            "test2"
+          ]
+        }
+      ],
+      [
+        {
+          "job": "rrnco-vrptw",
+          "splits": [
+            "test1",
+            "test2"
+          ]
+        }
+      ],
+      [
+        {
+          "job": "rrnco-radar-vrptw",
+          "splits": [
+            "test1",
+            "test2"
+          ]
+        }
+      ]
+    ]
+  }
+}

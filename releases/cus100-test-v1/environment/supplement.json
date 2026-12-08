@@ -1,0 +1,67 @@
+{
+  "unique_weights": 7,
+  "verified_job_entries": 8,
+  "missing_after_clean_author_checkout": [
+    ".deps/learning/RADAR/Matnet_radar/acvrp/result/radar_official_checkpoint/checkpoint-2100.pt",
+    ".deps/learning/checkpoints/routefinder/100/rf-transformer.ckpt",
+    ".deps/learning/checkpoints/rrnco/rcvrp/epoch_199.ckpt",
+    ".deps/learning/checkpoints/rrnco/rcvrptw/epoch_199.ckpt"
+  ],
+  "files": {
+    "pomo-cvrp": {
+      "file": ".deps/learning/POMO/NEW_py_ver/CVRP/POMO/result/saved_CVRP100_model/checkpoint-30500.pt",
+      "sha256": "d7a08f6115623eba15cf789db85c0356107178927724815f456188aa075d5ce8"
+    },
+    "rf-cvrp": {
+      "file": ".deps/learning/checkpoints/routefinder/100/rf-transformer.ckpt",
+      "sha256": "eb09cee46108bac04012c2702f7cd4aac64341064167363255f02f2e63167f90"
+    },
+    "rf-vrptw": {
+      "file": ".deps/learning/checkpoints/routefinder/100/rf-transformer.ckpt",
+      "sha256": "eb09cee46108bac04012c2702f7cd4aac64341064167363255f02f2e63167f90"
+    },
+    "rrnco-cvrp": {
+      "file": ".deps/learning/checkpoints/rrnco/rcvrp/epoch_199.ckpt",
+      "sha256": "e4e3ce1356ee8cfc6d30f4c0c7780a215a81851c5849b067c2f5c569d4dcf5d0"
+    },
+    "rrnco-radar-cvrp": {
+      "file": ".deps/learning/RADAR/RRNCO_radar/checkpoints/radar/rcvrp/epoch_199.ckpt",
+      "sha256": "c349cbf6507b91e73bf5d18d765399a91640b79cbbbe66ae35d04dc31b38c08c"
+    },
+    "rrnco-vrptw": {
+      "file": ".deps/learning/checkpoints/rrnco/rcvrptw/epoch_199.ckpt",
+      "sha256": "b1ff3191ee2f28c19e4807748b3c1b83522e1e96c6fb7bf9238442cf859464b3"
+    },
+    "rrnco-radar-vrptw": {
+      "file": ".deps/learning/RADAR/RRNCO_radar/checkpoints/radar/rcvrptw/epoch_199.ckpt",
+      "sha256": "062a31161c22852e9461d850fbd9457ec961d06c06326281a9a1d5355ea8d149"
+    },
+    "matnet-radar-cvrp": {
+      "file": ".deps/learning/RADAR/Matnet_radar/acvrp/result/radar_official_checkpoint/checkpoint-2100.pt",
+      "sha256": "26f96135e73aadb3975f3f0c6d2fa19345005915f2d532251869dcb967b99245"
+    }
+  },
+  "extra_weight_archive": {
+    "name": "external-weights.tar",
+    "bytes": 150456320,
+    "sha256": "84f105c4ded0d19100de63a239fbd44bf400b0c09ade770d1342657595ba5579"
+  },
+  "ev_additional_sparse_directory": "EVRPTW_Benchmark/Exact/Gurobi_Solver",
+  "extra_ev_files": {
+    "EVRPTW_Benchmark/Exact/Gurobi_Solver/gurobi_solver.py": "5926b846d172798e17380f536a8332b2e0ed5432d66d449710155ec473bf901c",
+    "EVRPTW_Benchmark/Exact/Gurobi_Solver/requirements.txt": "1d1f88bd28da5f283a431400c02db531ef6cec941962e5092a953c2fb8d82daf",
+    "EVRPTW_Benchmark/Exact/Gurobi_Solver/route_validator.py": "9e2a1688ac8d22814d6eeb427b24e784ff174ac2b217ab02e6fff3ad6c5751f8",
+    "EVRPTW_Benchmark/Exact/Gurobi_Solver/run_gurobi.py": "b3bb11db6dac3c1ef5688013fb0f433a10a091a47f4967ed3b8ee58d30d3a86b",
+    "EVRPTW_Benchmark/Exact/Gurobi_Solver/run_single_cus500.py": "850f275284c7b06c27a4a7ed540cc29ed4e82c1d10b256f72e4328ce2884bb40",
+    "EVRPTW_Benchmark/Exact/Gurobi_Solver/stage2_adapter.py": "5aa771cb093102def39682a5e825b91d1f5e83579e80de147004c43640729c37",
+    "EVRPTW_Benchmark/Exact/Gurobi_Solver/tests/test_callback_incumbent.py": "e6a9cec620f98f79cb81d43f379915fffc003696c90fe6fe6e3bf8d54206eb71",
+    "EVRPTW_Benchmark/Exact/Gurobi_Solver/tests/test_checkpoint_contract.py": "cca50e0111f2795cad5572c561515b6cadc9af4b42ad3e3ce30d1b4a80a5dbcf",
+    "EVRPTW_Benchmark/Exact/Gurobi_Solver/tests/test_single_background.py": "5e237a129008ce4fb5a4032474c42d292f57eec5680e0a6c61f18a76940c3a69",
+    "EVRPTW_Benchmark/Exact/Gurobi_Solver/tests/test_single_cost_logging.py": "56bf461b6d7004cb1c960b78c71f52ea518423f59ca4313aea6a9a57720d8aa2",
+    "EVRPTW_Benchmark/Exact/Gurobi_Solver/tests/test_stage2_gurobi.py": "994b07b24733848d9dcace4939974006823efe094e7a84ea89a12ba02ddd16fa"
+  },
+  "ev_archive": {
+    "name": "ev-sparse-tracked-files.tar.gz",
+    "sha256": "95078ab1aeac67bee6aa7e99da6f04269d664f9a068b71120402ca31e3618547"
+  }
+}

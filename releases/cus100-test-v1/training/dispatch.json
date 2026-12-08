@@ -1,0 +1,339 @@
+{
+  "pomo-cvrp": [
+    {
+      "card": "B",
+      "gpu": "GPU-1bd5dcf4-92cf-fc56-28f8-5b10c52af9e5",
+      "started": 1796142735.5614212,
+      "pid": 1090368,
+      "starttime": "188095966",
+      "boot_id": "13c9ce7f-1cd1-48dd-9819-12c20c21305a",
+      "commit": "eaf57ee472d4de41b060d427b98de796e8c9b491",
+      "command": [
+        "flock",
+        "-n",
+        "/tmp/evb-reserve-GPU-1bd5dcf4-92cf-fc56-28f8-5b10c52af9e5.lock",
+        "/home/npg/miniconda3/envs/maojie/bin/python",
+        "-u",
+        "-m",
+        "learning.campaign.worker",
+        "pomo-cvrp"
+      ],
+      "returncode": 0,
+      "ended": 1796147791.4623458
+    }
+  ],
+  "rf-cvrp": [
+    {
+      "card": "C",
+      "gpu": "GPU-90987749-43d4-9e85-7ac5-1ab6e4586554",
+      "started": 1796163020.0614352,
+      "pid": 1105666,
+      "starttime": "190124416",
+      "boot_id": "13c9ce7f-1cd1-48dd-9819-12c20c21305a",
+      "commit": "7b2bea47f0c8d4eac4c7ec234d33ba5144cfd802",
+      "command": [
+        "flock",
+        "-n",
+        "/tmp/evb-reserve-GPU-90987749-43d4-9e85-7ac5-1ab6e4586554.lock",
+        "/data/Maojie/EVRPTW_DB/cus100-resource-env/native-gpu27/bin/python",
+        "-u",
+        "-m",
+        "learning.campaign.worker",
+        "rf-cvrp"
+      ],
+      "returncode": 0,
+      "ended": 1796166784.7618194
+    }
+  ],
+  "rf-vrptw": [
+    {
+      "card": "C",
+      "gpu": "GPU-90987749-43d4-9e85-7ac5-1ab6e4586554",
+      "started": 1796158394.3370545,
+      "pid": 1104483,
+      "starttime": "189661843",
+      "boot_id": "13c9ce7f-1cd1-48dd-9819-12c20c21305a",
+      "commit": "7b2bea47f0c8d4eac4c7ec234d33ba5144cfd802",
+      "command": [
+        "flock",
+        "-n",
+        "/tmp/evb-reserve-GPU-90987749-43d4-9e85-7ac5-1ab6e4586554.lock",
+        "/data/Maojie/EVRPTW_DB/cus100-resource-env/native-gpu27/bin/python",
+        "-u",
+        "-m",
+        "learning.campaign.worker",
+        "rf-vrptw"
+      ],
+      "returncode": 0,
+      "ended": 1796163020.0079734
+    }
+  ],
+  "rrnco-cvrp": [
+    {
+      "card": "B",
+      "gpu": "GPU-1bd5dcf4-92cf-fc56-28f8-5b10c52af9e5",
+      "started": 1796139171.0793808,
+      "pid": 1086528,
+      "starttime": "187739517",
+      "boot_id": "13c9ce7f-1cd1-48dd-9819-12c20c21305a",
+      "commit": "eaf57ee472d4de41b060d427b98de796e8c9b491",
+      "command": [
+        "flock",
+        "-n",
+        "/tmp/evb-reserve-GPU-1bd5dcf4-92cf-fc56-28f8-5b10c52af9e5.lock",
+        "/data/Maojie/EVRPTW_DB/cus100-resource-env/native-gpu27/bin/python",
+        "-u",
+        "-m",
+        "learning.campaign.worker",
+        "rrnco-cvrp"
+      ],
+      "returncode": 1,
+      "ended": 1796142735.5094109
+    },
+    {
+      "card": "C",
+      "gpu": "GPU-90987749-43d4-9e85-7ac5-1ab6e4586554",
+      "started": 1796147010.5421898,
+      "pid": 1093127,
+      "starttime": "188523464",
+      "boot_id": "13c9ce7f-1cd1-48dd-9819-12c20c21305a",
+      "commit": "7b2bea47f0c8d4eac4c7ec234d33ba5144cfd802",
+      "command": [
+        "flock",
+        "-n",
+        "/tmp/evb-reserve-GPU-90987749-43d4-9e85-7ac5-1ab6e4586554.lock",
+        "/data/Maojie/EVRPTW_DB/cus100-resource-env/native-gpu27/bin/python",
+        "-u",
+        "-m",
+        "learning.campaign.worker",
+        "rrnco-cvrp"
+      ],
+      "returncode": 0,
+      "ended": 1796158394.2836816
+    }
+  ],
+  "rrnco-vrptw": [
+    {
+      "card": "C",
+      "gpu": "GPU-90987749-43d4-9e85-7ac5-1ab6e4586554",
+      "started": 1796118616.5926213,
+      "pid": 1063911,
+      "starttime": "185684069",
+      "boot_id": "13c9ce7f-1cd1-48dd-9819-12c20c21305a",
+      "commit": "6174d57108b1e7f66d2d5b50c7542f4ab97cedb6",
+      "command": [
+        "flock",
+        "-n",
+        "/tmp/evb-reserve-GPU-90987749-43d4-9e85-7ac5-1ab6e4586554.lock",
+        "/data/Maojie/EVRPTW_DB/cus100-resource-env/native-gpu27/bin/python",
+        "-u",
+        "-m",
+        "learning.campaign.worker",
+        "rrnco-vrptw"
+      ],
+      "returncode": 1,
+      "ended": 1796118816.821479
+    },
+    {
+      "card": "C",
+      "gpu": "GPU-90987749-43d4-9e85-7ac5-1ab6e4586554",
+      "started": 1796129199.1798613,
+      "pid": 1075702,
+      "starttime": "186742328",
+      "boot_id": "13c9ce7f-1cd1-48dd-9819-12c20c21305a",
+      "commit": "eaf57ee472d4de41b060d427b98de796e8c9b491",
+      "command": [
+        "flock",
+        "-n",
+        "/tmp/evb-reserve-GPU-90987749-43d4-9e85-7ac5-1ab6e4586554.lock",
+        "/data/Maojie/EVRPTW_DB/cus100-resource-env/native-gpu27/bin/python",
+        "-u",
+        "-m",
+        "learning.campaign.worker",
+        "rrnco-vrptw"
+      ],
+      "returncode": 0,
+      "ended": 1796147010.490206
+    }
+  ],
+  "rrnco-radar-cvrp": [
+    {
+      "card": "B",
+      "gpu": "GPU-1bd5dcf4-92cf-fc56-28f8-5b10c52af9e5",
+      "started": 1796155100.1500542,
+      "pid": 1100938,
+      "starttime": "189332425",
+      "boot_id": "13c9ce7f-1cd1-48dd-9819-12c20c21305a",
+      "commit": "7b2bea47f0c8d4eac4c7ec234d33ba5144cfd802",
+      "command": [
+        "flock",
+        "-n",
+        "/tmp/evb-reserve-GPU-1bd5dcf4-92cf-fc56-28f8-5b10c52af9e5.lock",
+        "/data/Maojie/EVRPTW_DB/cus100-resource-env/native-gpu27/bin/python",
+        "-u",
+        "-m",
+        "learning.campaign.worker",
+        "rrnco-radar-cvrp"
+      ],
+      "returncode": 0,
+      "ended": 1796168496.9328258
+    }
+  ],
+  "rrnco-radar-vrptw": [
+    {
+      "card": "C",
+      "gpu": "GPU-90987749-43d4-9e85-7ac5-1ab6e4586554",
+      "started": 1796118816.8732345,
+      "pid": 1064156,
+      "starttime": "185704097",
+      "boot_id": "13c9ce7f-1cd1-48dd-9819-12c20c21305a",
+      "commit": "6174d57108b1e7f66d2d5b50c7542f4ab97cedb6",
+      "command": [
+        "flock",
+        "-n",
+        "/tmp/evb-reserve-GPU-90987749-43d4-9e85-7ac5-1ab6e4586554.lock",
+        "/data/Maojie/EVRPTW_DB/cus100-resource-env/native-gpu27/bin/python",
+        "-u",
+        "-m",
+        "learning.campaign.worker",
+        "rrnco-radar-vrptw"
+      ],
+      "returncode": 0,
+      "ended": 1796129199.128164
+    }
+  ],
+  "matnet-radar-cvrp": [
+    {
+      "card": "B",
+      "gpu": "GPU-1bd5dcf4-92cf-fc56-28f8-5b10c52af9e5",
+      "started": 1796147791.5168965,
+      "pid": 1093538,
+      "starttime": "188601561",
+      "boot_id": "13c9ce7f-1cd1-48dd-9819-12c20c21305a",
+      "commit": "7b2bea47f0c8d4eac4c7ec234d33ba5144cfd802",
+      "command": [
+        "flock",
+        "-n",
+        "/tmp/evb-reserve-GPU-1bd5dcf4-92cf-fc56-28f8-5b10c52af9e5.lock",
+        "/data/Maojie/EVRPTW_DB/cus100-resource-env/native-gpu27/bin/python",
+        "-u",
+        "-m",
+        "learning.campaign.worker",
+        "matnet-radar-cvrp"
+      ],
+      "returncode": 0,
+      "ended": 1796155100.0975094
+    }
+  ],
+  "lin-evrptw": [
+    {
+      "card": "B",
+      "gpu": "GPU-1bd5dcf4-92cf-fc56-28f8-5b10c52af9e5",
+      "started": 1796056124.162519,
+      "pid": 997272,
+      "starttime": "179434826",
+      "boot_id": "13c9ce7f-1cd1-48dd-9819-12c20c21305a",
+      "commit": "a6a6a66b1fda2003e2b1b738ad54fb77988aa777",
+      "command": [
+        "flock",
+        "-n",
+        "/tmp/evb-reserve-GPU-1bd5dcf4-92cf-fc56-28f8-5b10c52af9e5.lock",
+        "/home/npg/miniconda3/envs/maojie/bin/python",
+        "-u",
+        "-m",
+        "learning.campaign.worker",
+        "lin-evrptw"
+      ],
+      "returncode": 0,
+      "ended": 1796139171.0266664
+    }
+  ],
+  "chen-evrptw": [
+    {
+      "card": "C",
+      "gpu": "GPU-90987749-43d4-9e85-7ac5-1ab6e4586554",
+      "started": 1796056124.2021694,
+      "pid": 997275,
+      "starttime": "179434830",
+      "boot_id": "13c9ce7f-1cd1-48dd-9819-12c20c21305a",
+      "commit": "a6a6a66b1fda2003e2b1b738ad54fb77988aa777",
+      "command": [
+        "flock",
+        "-n",
+        "/tmp/evb-reserve-GPU-90987749-43d4-9e85-7ac5-1ab6e4586554.lock",
+        "/home/npg/miniconda3/envs/maojie/bin/python",
+        "-u",
+        "-m",
+        "learning.campaign.worker",
+        "chen-evrptw"
+      ],
+      "returncode": 0,
+      "ended": 1796118616.5408022
+    }
+  ],
+  "terran-evrptw": [
+    {
+      "card": "A",
+      "gpu": "GPU-2b152219-8d5f-2a1c-c230-df45655d433a",
+      "started": 1796056124.124009,
+      "pid": 997269,
+      "starttime": "179434822",
+      "boot_id": "13c9ce7f-1cd1-48dd-9819-12c20c21305a",
+      "commit": "a6a6a66b1fda2003e2b1b738ad54fb77988aa777",
+      "command": [
+        "flock",
+        "-n",
+        "/tmp/evb-reserve-GPU-2b152219-8d5f-2a1c-c230-df45655d433a.lock",
+        "/home/npg/miniconda3/envs/maojie/bin/python",
+        "-u",
+        "-m",
+        "learning.campaign.worker",
+        "terran-evrptw"
+      ],
+      "returncode": 1,
+      "ended": 1796071592.196356
+    },
+    {
+      "card": "A",
+      "gpu": "GPU-2b152219-8d5f-2a1c-c230-df45655d433a",
+      "started": 1796071652.313121,
+      "pid": 1015616,
+      "starttime": "180987641",
+      "boot_id": "13c9ce7f-1cd1-48dd-9819-12c20c21305a",
+      "commit": "a6a6a66b1fda2003e2b1b738ad54fb77988aa777",
+      "command": [
+        "flock",
+        "-n",
+        "/tmp/evb-reserve-GPU-2b152219-8d5f-2a1c-c230-df45655d433a.lock",
+        "/home/npg/miniconda3/envs/maojie/bin/python",
+        "-u",
+        "-m",
+        "learning.campaign.worker",
+        "terran-evrptw"
+      ],
+      "returncode": 1,
+      "ended": 1796071702.359375
+    },
+    {
+      "card": "A",
+      "gpu": "GPU-2b152219-8d5f-2a1c-c230-df45655d433a",
+      "started": 1796071702.411237,
+      "pid": 1015988,
+      "starttime": "180992651",
+      "boot_id": "13c9ce7f-1cd1-48dd-9819-12c20c21305a",
+      "commit": "6174d57108b1e7f66d2d5b50c7542f4ab97cedb6",
+      "command": [
+        "flock",
+        "-n",
+        "/tmp/evb-reserve-GPU-2b152219-8d5f-2a1c-c230-df45655d433a.lock",
+        "/home/npg/miniconda3/envs/maojie/bin/python",
+        "-u",
+        "-m",
+        "learning.campaign.worker",
+        "terran-evrptw"
+      ],
+      "returncode": 0,
+      "ended": 1796518297.9163232
+    }
+  ]
+}

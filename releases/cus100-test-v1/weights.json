@@ -1,0 +1,90 @@
+{
+  "chen-evrptw": {
+    "file": "chen-evrptw/best.pt",
+    "sha256": "a53133eee1c7ce8805c52ddf65bd54907d572b3949cf1cfd4617442db085b338",
+    "bytes": 12320018,
+    "epoch": 88,
+    "best_validation_code": "a6a6a66b1fda2003e2b1b738ad54fb77988aa777",
+    "completion_code": "a6a6a66b1fda2003e2b1b738ad54fb77988aa777"
+  },
+  "lin-evrptw": {
+    "file": "lin-evrptw/best.pt",
+    "sha256": "7c65f27633daf45f0c711fbdf0131b57026bb09f635ee2539ee691b65075360e",
+    "bytes": 3764143,
+    "epoch": 1,
+    "best_validation_code": "a6a6a66b1fda2003e2b1b738ad54fb77988aa777",
+    "completion_code": "a6a6a66b1fda2003e2b1b738ad54fb77988aa777"
+  },
+  "matnet-radar-cvrp": {
+    "file": "matnet-radar-cvrp/best.pt",
+    "sha256": "9efbd560330c1b04fedca574fe862c39ce93641b7062dd9f2ab7aa8c07828c9d",
+    "bytes": 36589237,
+    "epoch": 30,
+    "best_validation_code": "7b2bea47f0c8d4eac4c7ec234d33ba5144cfd802",
+    "completion_code": "7b2bea47f0c8d4eac4c7ec234d33ba5144cfd802"
+  },
+  "pomo-cvrp": {
+    "file": "pomo-cvrp/best.pt",
+    "sha256": "f500dd379a214d30a6dcea0667a81964e340fa13621bcc69fb8b4f4967509c66",
+    "bytes": 15169270,
+    "epoch": 30,
+    "best_validation_code": "eaf57ee472d4de41b060d427b98de796e8c9b491",
+    "completion_code": "eaf57ee472d4de41b060d427b98de796e8c9b491"
+  },
+  "rf-cvrp": {
+    "file": "rf-cvrp/best.pt",
+    "sha256": "1bbc731d6f5323f0a39c17a1c388a875bdd47a75c056dc7aaadb3c14e1ef1213",
+    "bytes": 20093593,
+    "epoch": 30,
+    "best_validation_code": "7b2bea47f0c8d4eac4c7ec234d33ba5144cfd802",
+    "completion_code": "7b2bea47f0c8d4eac4c7ec234d33ba5144cfd802"
+  },
+  "rf-vrptw": {
+    "file": "rf-vrptw/best.pt",
+    "sha256": "01df5c2f2d60179d87a69ab62f6a3e93fbd29f6feda7029fe834742e9b1cbe3e",
+    "bytes": 20093593,
+    "epoch": 30,
+    "best_validation_code": "7b2bea47f0c8d4eac4c7ec234d33ba5144cfd802",
+    "completion_code": "7b2bea47f0c8d4eac4c7ec234d33ba5144cfd802"
+  },
+  "rrnco-cvrp": {
+    "file": "rrnco-cvrp/best.pt",
+    "sha256": "d756eca88dd36c20ef430efa1c7748f4f3673b2361d3ce427d50839bbbcc91d4",
+    "bytes": 14206077,
+    "epoch": 0,
+    "best_validation_code": "eaf57ee472d4de41b060d427b98de796e8c9b491",
+    "completion_code": "7b2bea47f0c8d4eac4c7ec234d33ba5144cfd802"
+  },
+  "rrnco-radar-cvrp": {
+    "file": "rrnco-radar-cvrp/best.pt",
+    "sha256": "176f915f9453d42f2d1599cdb2a9a790163ce5304b15c67ffedde32120e1b024",
+    "bytes": 18220991,
+    "epoch": 2,
+    "best_validation_code": "7b2bea47f0c8d4eac4c7ec234d33ba5144cfd802",
+    "completion_code": "7b2bea47f0c8d4eac4c7ec234d33ba5144cfd802"
+  },
+  "rrnco-radar-vrptw": {
+    "file": "rrnco-radar-vrptw/best.pt",
+    "sha256": "cc5a52e55647c31c0c0784d4722cb6a35335f2cbc837130330b9171aaa73ef60",
+    "bytes": 18231287,
+    "epoch": 30,
+    "best_validation_code": "6174d57108b1e7f66d2d5b50c7542f4ab97cedb6",
+    "completion_code": "6174d57108b1e7f66d2d5b50c7542f4ab97cedb6"
+  },
+  "rrnco-vrptw": {
+    "file": "rrnco-vrptw/best.pt",
+    "sha256": "8e987407263dc44688113dfa29dfc2757c5f99016f08579d85e3a138fd1bcce4",
+    "bytes": 51421527,
+    "epoch": 30,
+    "best_validation_code": "eaf57ee472d4de41b060d427b98de796e8c9b491",
+    "completion_code": "eaf57ee472d4de41b060d427b98de796e8c9b491"
+  },
+  "terran-evrptw": {
+    "file": "terran-evrptw/best.pt",
+    "sha256": "6b850657c842f7a3a2befc23b564905618a48548205b4ec9a9cf202eec876da3",
+    "bytes": 25012724,
+    "epoch": 92,
+    "best_validation_code": "6174d57108b1e7f66d2d5b50c7542f4ab97cedb6",
+    "completion_code": "6174d57108b1e7f66d2d5b50c7542f4ab97cedb6"
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "data": {
+    "source_on_npg6": "/data/Maojie/EVRPTW_DB/EVRPTW-D-HF-public-release-v2",
+    "dataset": "MJayTang/EVRPTW-D",
+    "dataset_revision": "4f76cb71fc8f922ee60809424663e0a9ffe0b664",
+    "index_sha256": "ed068dc130dd3cee92215e621c4c137c307ce66dda204b0d4cc248b8dcea9c37"
+  },
+  "weights_root_on_npg6": "/data/Maojie/EVRPTW_DB/EVRPTW-B-cus100-2080ti/outputs/campaign-v1/jobs",
+  "host_roles": {
+    "NPG6": {
+      "default_jobs": [
+        "chen-evrptw",
+        "terran-evrptw"
+      ],
+      "archive_jobs": [
+        "chen-evrptw",
+        "terran-evrptw"
+      ],
+      "source_on_npg6": "/data/Maojie/EVRPTW_DB/delivery/cus100-test-v1/NPG6-best.tar",
+      "sha256": "6e25ff48f9c93b1059fe8b42026cbc62dbcb47d60e7ff004f14c6e8e3f1ea829",
+      "bytes": 37335040
+    },
+    "downstream-1": {
+      "default_jobs": [
+        "pomo-cvrp",
+        "rf-cvrp",
+        "rrnco-cvrp"
+      ],
+      "archive_jobs": [
+        "chen-evrptw",
+        "lin-evrptw",
+        "matnet-radar-cvrp",
+        "pomo-cvrp",
+        "rf-cvrp",
+        "rf-vrptw",
+        "rrnco-cvrp",
+        "rrnco-radar-cvrp",
+        "rrnco-radar-vrptw",
+        "rrnco-vrptw",
+        "terran-evrptw"
+      ],
+      "source_on_npg6": "/data/Maojie/EVRPTW_DB/delivery/cus100-test-v1/downstream-1-best.tar",
+      "sha256": "4a1a368bcd8e4a47e65257b0a253097736cc7d556ec1b45c4a06ebb07d882688",
+      "bytes": 235141120
+    },
+    "downstream-2": {
+      "default_jobs": [
+        "rrnco-radar-cvrp",
+        "matnet-radar-cvrp",
+        "lin-evrptw"
+      ],
+      "archive_jobs": [
+        "chen-evrptw",
+        "lin-evrptw",
+        "matnet-radar-cvrp",
+        "pomo-cvrp",
+        "rf-cvrp",
+        "rf-vrptw",
+        "rrnco-cvrp",
+        "rrnco-radar-cvrp",
+        "rrnco-radar-vrptw",
+        "rrnco-vrptw",
+        "terran-evrptw"
+      ],
+      "source_on_npg6": "/data/Maojie/EVRPTW_DB/delivery/cus100-test-v1/downstream-2-best.tar",
+      "sha256": "4a1a368bcd8e4a47e65257b0a253097736cc7d556ec1b45c4a06ebb07d882688",
+      "bytes": 235141120
+    },
+    "downstream-3": {
+      "default_jobs": [
+        "rf-vrptw",
+        "rrnco-vrptw",
+        "rrnco-radar-vrptw"
+      ],
+      "archive_jobs": [
+        "chen-evrptw",
+        "lin-evrptw",
+        "matnet-radar-cvrp",
+        "pomo-cvrp",
+        "rf-cvrp",
+        "rf-vrptw",
+        "rrnco-cvrp",
+        "rrnco-radar-cvrp",
+        "rrnco-radar-vrptw",
+        "rrnco-vrptw",
+        "terran-evrptw"
+      ],
+      "source_on_npg6": "/data/Maojie/EVRPTW_DB/delivery/cus100-test-v1/downstream-3-best.tar",
+      "sha256": "4a1a368bcd8e4a47e65257b0a253097736cc7d556ec1b45c4a06ebb07d882688",
+      "bytes": 235141120
+    }
+  },
+  "common_supplements": {
+    "external-weights.tar": {
+      "source_on_npg6": "/data/Maojie/EVRPTW_DB/delivery/cus100-test-v1/external-weights.tar",
+      "sha256": "84f105c4ded0d19100de63a239fbd44bf400b0c09ade770d1342657595ba5579",
+      "bytes": 150456320
+    },
+    "ev-sparse-tracked-files.tar.gz": {
+      "source_on_npg6": "/data/Maojie/EVRPTW_DB/delivery/cus100-test-v1/ev-sparse-tracked-files.tar.gz",
+      "sha256": "95078ab1aeac67bee6aa7e99da6f04269d664f9a068b71120402ca31e3618547",
+      "bytes": 38391
+    }
+  },
+  "transport": "NPG6 /data is host-local ext4. Archive paths are transfer sources on NPG6. Each downstream role receives its archive through the existing delivery channel and unpacks into its chosen weights root."
+}

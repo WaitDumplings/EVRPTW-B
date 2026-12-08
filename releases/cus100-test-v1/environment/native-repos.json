@@ -1,0 +1,89 @@
+{
+  "EVRPTW-D-HF": {
+    "commit": "f8fffc4e5d202c15a4e705656174e821eb4dfe74",
+    "fetch_sources_sparse": [
+      "stage2"
+    ],
+    "actual_sparse": [
+      "stage2"
+    ],
+    "original_tracked_changes": [],
+    "untracked_non_cache": [],
+    "ignored_non_cache": []
+  },
+  "POMO": {
+    "commit": "d7c3d6ea580499a53e874fe9e065f69e799a8551",
+    "fetch_sources_sparse": [
+      "NEW_py_ver/CVRP",
+      "NEW_py_ver/utils"
+    ],
+    "actual_sparse": [
+      "NEW_py_ver/CVRP",
+      "NEW_py_ver/utils"
+    ],
+    "original_tracked_changes": [],
+    "untracked_non_cache": [],
+    "ignored_non_cache": []
+  },
+  "routefinder": {
+    "commit": "cc3ab078650e8db62c0562a60f421defe38d5ae3",
+    "fetch_sources_sparse": [],
+    "actual_sparse": [],
+    "original_tracked_changes": [],
+    "untracked_non_cache": [],
+    "ignored_non_cache": []
+  },
+  "real-routing-nco": {
+    "commit": "823d510dadf4dd711730ec4fbf337c356a0de6ae",
+    "fetch_sources_sparse": [],
+    "actual_sparse": [],
+    "original_tracked_changes": [],
+    "untracked_non_cache": [],
+    "ignored_non_cache": []
+  },
+  "RADAR": {
+    "commit": "a259579cd1cb34c786942defd24a36004aa301a6",
+    "fetch_sources_sparse": [
+      "RRNCO_radar",
+      "Matnet_radar/acvrp",
+      "Matnet_radar/utils"
+    ],
+    "actual_sparse": [
+      "Matnet_radar/acvrp",
+      "Matnet_radar/utils",
+      "RRNCO_radar"
+    ],
+    "original_tracked_changes": [],
+    "untracked_non_cache": [],
+    "ignored_non_cache": [
+      "Matnet_radar/acvrp/result/radar_official_checkpoint/checkpoint-2100.pt"
+    ]
+  },
+  "TERRAN": {
+    "commit": "926665870d08e24b1acea33a57f1412c96376758",
+    "fetch_sources_sparse": [],
+    "actual_sparse": [],
+    "original_tracked_changes": [],
+    "untracked_non_cache": [],
+    "ignored_non_cache": []
+  },
+  "EVRPTW_DB_ICLR": {
+    "commit": "09ffe9dba09f9c21c70be3590e721b0a605ffec4",
+    "fetch_sources_sparse": [
+      "EVRPTW_Benchmark/Reinforcement_Learning",
+      "EVRPTW_Benchmark/MetaHeuristics",
+      "EVRPTW_Core",
+      "EVRPTW_Dataset_Generator/src"
+    ],
+    "actual_sparse": [
+      "EVRPTW_Benchmark/Exact/Gurobi_Solver",
+      "EVRPTW_Benchmark/MetaHeuristics",
+      "EVRPTW_Benchmark/Reinforcement_Learning",
+      "EVRPTW_Core",
+      "EVRPTW_Dataset_Generator/src"
+    ],
+    "original_tracked_changes": [],
+    "untracked_non_cache": [],
+    "ignored_non_cache": []
+  }
+}

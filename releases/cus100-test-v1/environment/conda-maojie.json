@@ -1,0 +1,2609 @@
+[
+  {
+    "name": "_libgcc_mutex",
+    "version": "0.1",
+    "build": "main",
+    "subdir": "linux-64",
+    "sha256": "476626712f60e5ef0fe04c354727152b1ee5285d57ccd3575c7be930122bd051",
+    "md5": "c3473ff8bdb3d124ed5ff11ec380d6f9",
+    "fn": "_libgcc_mutex-0.1-main.conda",
+    "depends": []
+  },
+  {
+    "name": "_openmp_mutex",
+    "version": "5.1",
+    "build": "1_gnu",
+    "subdir": "linux-64",
+    "sha256": "576011048d23f2e03372263493c5529f802286ff53e8426df99a5b11cc2572f3",
+    "md5": "71d281e9c2192cb3fa425655a8defb85",
+    "fn": "_openmp_mutex-5.1-1_gnu.conda",
+    "depends": [
+      "_libgcc_mutex 0.1 main",
+      "libgomp >=7.5.0"
+    ]
+  },
+  {
+    "name": "asttokens",
+    "version": "3.0.0",
+    "build": "pyhd8ed1ab_1",
+    "subdir": "noarch",
+    "sha256": "93b14414b3b3ed91e286e1cbe4e7a60c4e1b1c730b0814d1e452a8ac4b9af593",
+    "md5": "8f587de4bcf981e26228f268df374a9b",
+    "fn": "asttokens-3.0.0-pyhd8ed1ab_1.conda",
+    "depends": [
+      "python >=3.9"
+    ]
+  },
+  {
+    "name": "attrs",
+    "version": "26.1.0",
+    "build": "pyhcf101f3_0",
+    "subdir": "noarch",
+    "sha256": "1b6124230bb4e571b1b9401537ecff575b7b109cc3a21ee019f65e083b8399ab",
+    "md5": "c6b0543676ecb1fb2d7643941fe375f2",
+    "fn": "attrs-26.1.0-pyhcf101f3_0.conda",
+    "depends": [
+      "python >=3.10",
+      "python"
+    ]
+  },
+  {
+    "name": "backports.zstd",
+    "version": "1.6.0",
+    "build": "py311h6b1f9c4_0",
+    "subdir": "linux-64",
+    "sha256": "bb42ea7eee74a6ade6be8ad94239f2dcc54d5939577a3488ee25a5f534bf0d4c",
+    "md5": "434f289a3aea1a1f5ace0f2226a53fe6",
+    "fn": "backports.zstd-1.6.0-py311h6b1f9c4_0.conda",
+    "depends": [
+      "python",
+      "__glibc >=2.17,<3.0.a0",
+      "libgcc >=14",
+      "zstd >=1.5.7,<1.6.0a0",
+      "python_abi 3.11.* *_cp311"
+    ]
+  },
+  {
+    "name": "blosc",
+    "version": "1.21.6",
+    "build": "he440d0b_1",
+    "subdir": "linux-64",
+    "sha256": "e7af5d1183b06a206192ff440e08db1c4e8b2ca1f8376ee45fb2f3a85d4ee45d",
+    "md5": "2c2fae981fd2afd00812c92ac47d023d",
+    "fn": "blosc-1.21.6-he440d0b_1.conda",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "libgcc >=13",
+      "libstdcxx >=13",
+      "libzlib >=1.3.1,<2.0a0",
+      "lz4-c >=1.10.0,<1.11.0a0",
+      "snappy >=1.2.1,<1.3.0a0",
+      "zstd >=1.5.6,<1.6.0a0"
+    ]
+  },
+  {
+    "name": "branca",
+    "version": "0.8.2",
+    "build": "pyhd8ed1ab_0",
+    "subdir": "noarch",
+    "sha256": "1acf87c77d920edd098ddc91fa785efc10de871465dee0f463815b176e019e8b",
+    "md5": "1fcdf88e7a8c296d3df8409bf0690db4",
+    "fn": "branca-0.8.2-pyhd8ed1ab_0.conda",
+    "depends": [
+      "jinja2 >=3",
+      "python >=3.10"
+    ]
+  },
+  {
+    "name": "brotli",
+    "version": "1.2.0",
+    "build": "hed03a55_1",
+    "subdir": "linux-64",
+    "sha256": "e511644d691f05eb12ebe1e971fd6dc3ae55a4df5c253b4e1788b789bdf2dfa6",
+    "md5": "8ccf913aaba749a5496c17629d859ed1",
+    "fn": "brotli-1.2.0-hed03a55_1.conda",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "brotli-bin 1.2.0 hb03c661_1",
+      "libbrotlidec 1.2.0 hb03c661_1",
+      "libbrotlienc 1.2.0 hb03c661_1",
+      "libgcc >=14"
+    ]
+  },
+  {
+    "name": "brotli-bin",
+    "version": "1.2.0",
+    "build": "hb03c661_1",
+    "subdir": "linux-64",
+    "sha256": "64b137f30b83b1dd61db6c946ae7511657eead59fdf74e84ef0ded219605aa94",
+    "md5": "af39b9a8711d4a8d437b52c1d78eb6a1",
+    "fn": "brotli-bin-1.2.0-hb03c661_1.conda",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "libbrotlidec 1.2.0 hb03c661_1",
+      "libbrotlienc 1.2.0 hb03c661_1",
+      "libgcc >=14"
+    ]
+  },
+  {
+    "name": "brotli-python",
+    "version": "1.2.0",
+    "build": "py311h66f275b_1",
+    "subdir": "linux-64",
+    "sha256": "c36eb061d9ead85f97644cfb740d485dba9b8823357f35c17851078e95e975c1",
+    "md5": "86daecb8e4ed1042d5dc6efbe0152590",
+    "fn": "brotli-python-1.2.0-py311h66f275b_1.conda",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "libgcc >=14",
+      "libstdcxx >=14",
+      "python >=3.11,<3.12.0a0",
+      "python_abi 3.11.* *_cp311"
+    ]
+  },
+  {
+    "name": "bzip2",
+    "version": "1.0.8",
+    "build": "h5eee18b_6",
+    "subdir": "linux-64",
+    "sha256": "235f266d5f9c3c61748bb1af0eff21bc7ed2a2a356b97ff28d9c1135039b08b0",
+    "md5": "f21a3ff51c1b271977f53ce956a69297",
+    "fn": "bzip2-1.0.8-h5eee18b_6.conda",
+    "depends": [
+      "libgcc-ng >=11.2.0"
+    ]
+  },
+  {
+    "name": "c-ares",
+    "version": "1.34.8",
+    "build": "hb03c661_0",
+    "subdir": "linux-64",
+    "sha256": "dee93a82d045f9aa8277829aa465224afa3c7a6ac18388de66099b2be7f705e7",
+    "md5": "6130ad6705adc993b5d8482b7f66e01f",
+    "fn": "c-ares-1.34.8-hb03c661_0.conda",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "libgcc >=14"
+    ]
+  },
+  {
+    "name": "ca-certificates",
+    "version": "2026.7.22",
+    "build": "hbd8a1cb_0",
+    "subdir": "noarch",
+    "sha256": "0a0544cf95f64394fe4959286f5c71f5444ad58feb0602e53becb27448d24da6",
+    "md5": "0f51e2391ade309db462a55611263e9c",
+    "fn": "ca-certificates-2026.7.22-hbd8a1cb_0.conda",
+    "depends": [
+      "__unix"
+    ]
+  },
+  {
+    "name": "certifi",
+    "version": "2026.7.22",
+    "build": "pyhd8ed1ab_0",
+    "subdir": "noarch",
+    "sha256": "fb167de4388e64e52aa3907ed099afab944c1fa6e5f74b281a312dae1bcf7f3b",
+    "md5": "37e13edbe3b48f1095a9d085ef9cd83b",
+    "fn": "certifi-2026.7.22-pyhd8ed1ab_0.conda",
+    "depends": [
+      "python >=3.10"
+    ]
+  },
+  {
+    "name": "click",
+    "version": "8.4.2",
+    "build": "pyhc90fa1f_0",
+    "subdir": "noarch",
+    "sha256": "ccc4787f511964f9a1f2d2d2859c91c5d571fb60f7f09d4c4e092c9b7a94e671",
+    "md5": "2c4bd6aeb90bb157456841c3270a0d92",
+    "fn": "click-8.4.2-pyhc90fa1f_0.conda",
+    "depends": [
+      "__unix",
+      "python",
+      "python >=3.10"
+    ]
+  },
+  {
+    "name": "click-plugins",
+    "version": "1.1.1.2",
+    "build": "pyhd8ed1ab_0",
+    "subdir": "noarch",
+    "sha256": "ba1ee6e2b2be3da41d70d0d51d1159010de900aa3f33fceaea8c52e9bd30a26e",
+    "md5": "e9b05deb91c013e5224672a4ba9cf8d1",
+    "fn": "click-plugins-1.1.1.2-pyhd8ed1ab_0.conda",
+    "depends": [
+      "click >=4.0",
+      "python >=3.9"
+    ]
+  },
+  {
+    "name": "cligj",
+    "version": "0.7.2",
+    "build": "pyhd8ed1ab_2",
+    "subdir": "noarch",
+    "sha256": "1a52ae1febfcfb8f56211d1483a1ac4419b0028b7c3e9e61960a298978a42396",
+    "md5": "55c7804f428719241a90b152016085a1",
+    "fn": "cligj-0.7.2-pyhd8ed1ab_2.conda",
+    "depends": [
+      "click >=4.0",
+      "python >=3.9,<4.0"
+    ]
+  },
+  {
+    "name": "comm",
+    "version": "0.2.2",
+    "build": "pyhd8ed1ab_1",
+    "subdir": "noarch",
+    "sha256": "7e87ef7c91574d9fac19faedaaee328a70f718c9b4ddadfdc0ba9ac021bd64af",
+    "md5": "74673132601ec2b7fc592755605f4c1b",
+    "fn": "comm-0.2.2-pyhd8ed1ab_1.conda",
+    "depends": [
+      "python >=3.9",
+      "traitlets >=5.3"
+    ]
+  },
+  {
+    "name": "contourpy",
+    "version": "1.3.3",
+    "build": "py311h724c32c_4",
+    "subdir": "linux-64",
+    "sha256": "fd7aca059253cff3d8b0aec71f0c1bf2904823b13f1997bf222aea00a76f3cce",
+    "md5": "d04e508f5a03162c8bab4586a65d00bf",
+    "fn": "contourpy-1.3.3-py311h724c32c_4.conda",
+    "depends": [
+      "numpy >=1.25",
+      "python",
+      "libstdcxx >=14",
+      "libgcc >=14",
+      "__glibc >=2.17,<3.0.a0",
+      "python_abi 3.11.* *_cp311"
+    ]
+  },
+  {
+    "name": "cycler",
+    "version": "0.12.1",
+    "build": "pyhcf101f3_2",
+    "subdir": "noarch",
+    "sha256": "bb47aec5338695ff8efbddbc669064a3b10fe34ad881fb8ad5d64fbfa6910ed1",
+    "md5": "4c2a8fef270f6c69591889b93f9f55c1",
+    "fn": "cycler-0.12.1-pyhcf101f3_2.conda",
+    "depends": [
+      "python >=3.10",
+      "python"
+    ]
+  },
+  {
+    "name": "debugpy",
+    "version": "1.8.14",
+    "build": "py311hfdbb021_0",
+    "subdir": "linux-64",
+    "sha256": "2f6d43724f60828fa226a71f519248ecd1dd456f0d4fc5f887936c763ea726e4",
+    "md5": "1c229452e28e2c4607457c7b6c839bc7",
+    "fn": "debugpy-1.8.14-py311hfdbb021_0.conda",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "libgcc >=13",
+      "libstdcxx >=13",
+      "python >=3.11,<3.12.0a0",
+      "python_abi 3.11.* *_cp311"
+    ]
+  },
+  {
+    "name": "decorator",
+    "version": "5.2.1",
+    "build": "pyhd8ed1ab_0",
+    "subdir": "noarch",
+    "sha256": "c17c6b9937c08ad63cb20a26f403a3234088e57d4455600974a0ce865cb14017",
+    "md5": "9ce473d1d1be1cc3810856a48b3fab32",
+    "fn": "decorator-5.2.1-pyhd8ed1ab_0.conda",
+    "depends": [
+      "python >=3.9"
+    ]
+  },
+  {
+    "name": "exceptiongroup",
+    "version": "1.2.2",
+    "build": "pyhd8ed1ab_1",
+    "subdir": "noarch",
+    "sha256": "cbde2c64ec317118fc06b223c5fd87c8a680255e7348dd60e7b292d2e103e701",
+    "md5": "a16662747cdeb9abbac74d0057cc976e",
+    "fn": "exceptiongroup-1.2.2-pyhd8ed1ab_1.conda",
+    "depends": [
+      "python >=3.9"
+    ]
+  },
+  {
+    "name": "executing",
+    "version": "2.1.0",
+    "build": "pyhd8ed1ab_1",
+    "subdir": "noarch",
+    "sha256": "28d25ea375ebab4bf7479228f8430db20986187b04999136ff5c722ebd32eb60",
+    "md5": "ef8b5fca76806159fc25b4f48d8737eb",
+    "fn": "executing-2.1.0-pyhd8ed1ab_1.conda",
+    "depends": [
+      "python >=3.9"
+    ]
+  },
+  {
+    "name": "expat",
+    "version": "2.8.1",
+    "build": "hecca717_1",
+    "subdir": "linux-64",
+    "sha256": "bc1e8177a4ebbbfcda98b6f4a1575f3337e69f0d2f1025a84570533ca27b89eb",
+    "md5": "e211a78613b9d50a096644b97cede8f7",
+    "fn": "expat-2.8.1-hecca717_1.conda",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "libexpat 2.8.1 hecca717_1",
+      "libgcc >=14"
+    ]
+  },
+  {
+    "name": "fiona",
+    "version": "1.10.1",
+    "build": "py311h7354ed3_3",
+    "subdir": "linux-64",
+    "sha256": "0549acc78719bf0574bff3f4673cd3102d61fd8c3c18aeeb6feb1d12715e0dd2",
+    "md5": "943712f668a0cffa0e5190d44d3f58e5",
+    "fn": "fiona-1.10.1-py311h7354ed3_3.conda",
+    "depends": [
+      "__glibc >=2.28,<3.0.a0",
+      "attrs >=19.2.0",
+      "certifi",
+      "click >=8.0,<9.a0",
+      "click-plugins >=1.0",
+      "cligj >=0.5",
+      "libgcc >=14",
+      "libgdal-core >=3.13.0,<3.14.0a0",
+      "libstdcxx >=14",
+      "pyparsing",
+      "python >=3.11,<3.12.0a0",
+      "shapely"
+    ]
+  },
+  {
+    "name": "folium",
+    "version": "0.20.0",
+    "build": "pyhd8ed1ab_0",
+    "subdir": "noarch",
+    "sha256": "782fa186d7677fd3bc1ff7adb4cc3585f7d2c7177c30bcbce21f8c177135c520",
+    "md5": "a6997a7dcd6673c0692c61dfeaea14ab",
+    "fn": "folium-0.20.0-pyhd8ed1ab_0.conda",
+    "depends": [
+      "branca >=0.6.0",
+      "jinja2 >=2.9",
+      "numpy",
+      "python >=3.9",
+      "requests",
+      "xyzservices"
+    ]
+  },
+  {
+    "name": "fonttools",
+    "version": "4.63.0",
+    "build": "py311h3778330_0",
+    "subdir": "linux-64",
+    "sha256": "ce5004df66a6bf4e3d634850ab43471b98700291065281eb1982eb54b7bf7d85",
+    "md5": "498ede447c05b203be980ae1dceb06f3",
+    "fn": "fonttools-4.63.0-py311h3778330_0.conda",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "brotli",
+      "libgcc >=14",
+      "munkres",
+      "python >=3.11,<3.12.0a0",
+      "python_abi 3.11.* *_cp311",
+      "unicodedata2 >=15.1.0"
+    ]
+  },
+  {
+    "name": "freetype",
+    "version": "2.14.3",
+    "build": "ha770c72_0",
+    "subdir": "linux-64",
+    "sha256": "c934c385889c7836f034039b43b05ccfa98f53c900db03d8411189892ced090b",
+    "md5": "8462b5322567212beeb025f3519fb3e2",
+    "fn": "freetype-2.14.3-ha770c72_0.conda",
+    "depends": [
+      "libfreetype 2.14.3 ha770c72_0",
+      "libfreetype6 2.14.3 h73754d4_0"
+    ]
+  },
+  {
+    "name": "freexl",
+    "version": "2.0.0",
+    "build": "h9dce30a_2",
+    "subdir": "linux-64",
+    "sha256": "c8960e00a6db69b85c16c693ce05484facf20f1a80430552145f652a880e0d2a",
+    "md5": "ecb5d11305b8ba1801543002e69d2f2f",
+    "fn": "freexl-2.0.0-h9dce30a_2.conda",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "libexpat >=2.6.4,<3.0a0",
+      "libgcc >=13",
+      "libiconv >=1.17,<2.0a0",
+      "minizip >=4.0.7,<5.0a0"
+    ]
+  },
+  {
+    "name": "geopandas",
+    "version": "1.1.4",
+    "build": "pyhd8ed1ab_0",
+    "subdir": "noarch",
+    "sha256": "cd478c0835106afce2478d6dcc525854219c4e710c7b446e2dd5042bfc9da082",
+    "md5": "99d77e0f92f7b0b977f77cfb49c7eaf6",
+    "fn": "geopandas-1.1.4-pyhd8ed1ab_0.conda",
+    "depends": [
+      "folium",
+      "geopandas-base 1.1.4 pyha770c72_0",
+      "mapclassify >=2.5.0",
+      "matplotlib-base",
+      "pyogrio >=0.7.2",
+      "pyproj >=3.5.0",
+      "python >=3.10",
+      "xyzservices"
+    ]
+  },
+  {
+    "name": "geos",
+    "version": "3.14.1",
+    "build": "h480dda7_0",
+    "subdir": "linux-64",
+    "sha256": "08896dcd94e14a83f247e91748444e610f344ab42d80cbf2b6082b481c3f8f4b",
+    "md5": "4d4efd0645cd556fab54617c4ad477ef",
+    "fn": "geos-3.14.1-h480dda7_0.conda",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "libgcc >=14",
+      "libstdcxx >=14"
+    ]
+  },
+  {
+    "name": "giflib",
+    "version": "5.2.2",
+    "build": "ha257d8a_1",
+    "subdir": "linux-64",
+    "sha256": "3611c5d605cd56017704e6c01c7bd849e74a656a546d4c49d655fde49ddfeecc",
+    "md5": "bd7c3a8586ed0101f094962100d30a63",
+    "fn": "giflib-5.2.2-ha257d8a_1.conda",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "libgcc >=14"
+    ]
+  },
+  {
+    "name": "gurobi",
+    "version": "13.0.2",
+    "build": "py311_0",
+    "subdir": "linux-64",
+    "sha256": "5f98f4f0a9d8957c2d2f985a220779f8d2b42bb62f42d7aa180585c0829861cc",
+    "md5": "310eaed423fc5d96dd7259ae1df41a9f",
+    "fn": "gurobi-13.0.2-py311_0.conda",
+    "depends": [
+      "python >=3.11,<3.12.0a0",
+      "python_abi 3.11.* *_cp311"
+    ]
+  },
+  {
+    "name": "h2",
+    "version": "4.4.0",
+    "build": "pyhcf101f3_0",
+    "subdir": "noarch",
+    "sha256": "1bdffcb701cf1f4429733fc2e194995bab5ecc71073d84a434dcfb57049a4265",
+    "md5": "aae3214aab65ae635fbb3cc455596a86",
+    "fn": "h2-4.4.0-pyhcf101f3_0.conda",
+    "depends": [
+      "python >=3.10",
+      "hyperframe >=6.1,<7",
+      "hpack >=4.2,<5",
+      "python"
+    ]
+  },
+  {
+    "name": "hpack",
+    "version": "4.2.0",
+    "build": "pyhd8ed1ab_0",
+    "subdir": "noarch",
+    "sha256": "fdcea5d7cb314485d3907192ef024c704311548c5b0cbeb390cd1951051e29d2",
+    "md5": "b395909221b9bd1df066e5930e18855b",
+    "fn": "hpack-4.2.0-pyhd8ed1ab_0.conda",
+    "depends": [
+      "python >=3.10"
+    ]
+  },
+  {
+    "name": "hyperframe",
+    "version": "6.1.0",
+    "build": "pyhd8ed1ab_0",
+    "subdir": "noarch",
+    "sha256": "77af6f5fe8b62ca07d09ac60127a30d9069fdc3c68d6b256754d0ffb1f7779f8",
+    "md5": "8e6923fc12f1fe8f8c4e5c9f343256ac",
+    "fn": "hyperframe-6.1.0-pyhd8ed1ab_0.conda",
+    "depends": [
+      "python >=3.9"
+    ]
+  },
+  {
+    "name": "icu",
+    "version": "78.3",
+    "build": "h54a6638_2",
+    "subdir": "linux-64",
+    "sha256": "d7c260b7e1cf22ce04d6ba8a86eabf4e6c50bc96a5c27fe2ecb32298af3e88eb",
+    "md5": "4ef4b977bb216a3001a3334696a80850",
+    "fn": "icu-78.3-h54a6638_2.conda",
+    "depends": [
+      "libstdcxx >=14",
+      "libgcc >=14",
+      "__glibc >=2.17,<3.0.a0"
+    ]
+  },
+  {
+    "name": "idna",
+    "version": "3.18",
+    "build": "pyhcf101f3_0",
+    "subdir": "noarch",
+    "sha256": "c75632ea624aa450a394f570749420c5a2e0997d0216bc29d5d45b0f39df0426",
+    "md5": "577b04680ae422adb86fc60d7b940659",
+    "fn": "idna-3.18-pyhcf101f3_0.conda",
+    "depends": [
+      "python >=3.10",
+      "python"
+    ]
+  },
+  {
+    "name": "ipykernel",
+    "version": "6.29.5",
+    "build": "pyh3099207_0",
+    "subdir": "noarch",
+    "sha256": "33cfd339bb4efac56edf93474b37ddc049e08b1b4930cf036c893cc1f5a1f32a",
+    "md5": "b40131ab6a36ac2c09b7c57d4d3fbf99",
+    "fn": "ipykernel-6.29.5-pyh3099207_0.conda",
+    "depends": [
+      "__linux",
+      "comm >=0.1.1",
+      "debugpy >=1.6.5",
+      "ipython >=7.23.1",
+      "jupyter_client >=6.1.12",
+      "jupyter_core >=4.12,!=5.0.*",
+      "matplotlib-inline >=0.1",
+      "nest-asyncio",
+      "packaging",
+      "psutil",
+      "python >=3.8",
+      "pyzmq >=24",
+      "tornado >=6.1",
+      "traitlets >=5.4.0"
+    ]
+  },
+  {
+    "name": "ipython",
+    "version": "9.1.0",
+    "build": "pyhfb0248b_0",
+    "subdir": "noarch",
+    "sha256": "24cabcd711d03d2865a67ebc17941bc9bde949b3f0c9a34655c4153dce1c34c3",
+    "md5": "b6c7f97b71c0f670dd9e585d3f65e867",
+    "fn": "ipython-9.1.0-pyhfb0248b_0.conda",
+    "depends": [
+      "__unix",
+      "pexpect >4.3",
+      "decorator",
+      "exceptiongroup",
+      "ipython_pygments_lexers",
+      "jedi >=0.16",
+      "matplotlib-inline",
+      "pickleshare",
+      "prompt-toolkit >=3.0.41,<3.1.0",
+      "pygments >=2.4.0",
+      "python >=3.11",
+      "stack_data",
+      "traitlets >=5.13.0",
+      "typing_extensions >=4.6",
+      "python"
+    ]
+  },
+  {
+    "name": "ipython_pygments_lexers",
+    "version": "1.1.1",
+    "build": "pyhd8ed1ab_0",
+    "subdir": "noarch",
+    "sha256": "894682a42a7d659ae12878dbcb274516a7031bbea9104e92f8e88c1f2765a104",
+    "md5": "bd80ba060603cc228d9d81c257093119",
+    "fn": "ipython_pygments_lexers-1.1.1-pyhd8ed1ab_0.conda",
+    "depends": [
+      "pygments",
+      "python >=3.9"
+    ]
+  },
+  {
+    "name": "jansson",
+    "version": "2.15.1",
+    "build": "h280c20c_0",
+    "subdir": "linux-64",
+    "sha256": "e138c68824c8661e55f3184c489fe1db425c06ffae1a37edc780bcb92cde9058",
+    "md5": "3ddeaf8ad65dd9bc7ecc95f65ae1dff7",
+    "fn": "jansson-2.15.1-h280c20c_0.conda",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "libgcc >=14"
+    ]
+  },
+  {
+    "name": "jedi",
+    "version": "0.19.2",
+    "build": "pyhd8ed1ab_1",
+    "subdir": "noarch",
+    "sha256": "92c4d217e2dc68983f724aa983cca5464dcb929c566627b26a2511159667dba8",
+    "md5": "a4f4c5dc9b80bc50e0d3dc4e6e8f1bd9",
+    "fn": "jedi-0.19.2-pyhd8ed1ab_1.conda",
+    "depends": [
+      "parso >=0.8.3,<0.9.0",
+      "python >=3.9"
+    ]
+  },
+  {
+    "name": "jinja2",
+    "version": "3.1.6",
+    "build": "pyhcf101f3_1",
+    "subdir": "noarch",
+    "sha256": "fc9ca7348a4f25fed2079f2153ecdcf5f9cf2a0bc36c4172420ca09e1849df7b",
+    "md5": "04558c96691bed63104678757beb4f8d",
+    "fn": "jinja2-3.1.6-pyhcf101f3_1.conda",
+    "depends": [
+      "markupsafe >=2.0",
+      "python >=3.10",
+      "python"
+    ]
+  },
+  {
+    "name": "joblib",
+    "version": "1.5.3",
+    "build": "pyhd8ed1ab_0",
+    "subdir": "noarch",
+    "sha256": "301539229d7be6420c084490b8145583291123f0ce6b92f56be5948a2c83a379",
+    "md5": "615de2a4d97af50c350e5cf160149e77",
+    "fn": "joblib-1.5.3-pyhd8ed1ab_0.conda",
+    "depends": [
+      "python >=3.10",
+      "setuptools"
+    ]
+  },
+  {
+    "name": "json-c",
+    "version": "0.18",
+    "build": "h6688a6e_0",
+    "subdir": "linux-64",
+    "sha256": "09e706cb388d3ea977fabcee8e28384bdaad8ce1fc49340df5f868a2bd95a7da",
+    "md5": "38f5dbc9ac808e31c00650f7be1db93f",
+    "fn": "json-c-0.18-h6688a6e_0.conda",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "libgcc >=13"
+    ]
+  },
+  {
+    "name": "jupyter_client",
+    "version": "8.6.3",
+    "build": "pyhd8ed1ab_1",
+    "subdir": "noarch",
+    "sha256": "19d8bd5bb2fde910ec59e081eeb59529491995ce0d653a5209366611023a0b3a",
+    "md5": "4ebae00eae9705b0c3d6d1018a81d047",
+    "fn": "jupyter_client-8.6.3-pyhd8ed1ab_1.conda",
+    "depends": [
+      "importlib-metadata >=4.8.3",
+      "jupyter_core >=4.12,!=5.0.*",
+      "python >=3.9",
+      "python-dateutil >=2.8.2",
+      "pyzmq >=23.0",
+      "tornado >=6.2",
+      "traitlets >=5.3"
+    ]
+  },
+  {
+    "name": "jupyter_core",
+    "version": "5.7.2",
+    "build": "pyh31011fe_1",
+    "subdir": "noarch",
+    "sha256": "732b1e8536bc22a5a174baa79842d79db2f4956d90293dd82dc1b3f6099bcccd",
+    "md5": "0a2980dada0dd7fd0998f0342308b1b1",
+    "fn": "jupyter_core-5.7.2-pyh31011fe_1.conda",
+    "depends": [
+      "__unix",
+      "platformdirs >=2.5",
+      "python >=3.8",
+      "traitlets >=5.3"
+    ]
+  },
+  {
+    "name": "kiwisolver",
+    "version": "1.5.0",
+    "build": "py311h724c32c_0",
+    "subdir": "linux-64",
+    "sha256": "3ff7e51c88f53f05e22ca5549e935d1ccb398665f6ec080a9c6a5c9e9b186b79",
+    "md5": "3d82751e8d682068b58f049edc924ce4",
+    "fn": "kiwisolver-1.5.0-py311h724c32c_0.conda",
+    "depends": [
+      "python",
+      "libstdcxx >=14",
+      "libgcc >=14",
+      "__glibc >=2.17,<3.0.a0",
+      "python_abi 3.11.* *_cp311"
+    ]
+  },
+  {
+    "name": "krb5",
+    "version": "1.21.3",
+    "build": "h143b758_0",
+    "subdir": "linux-64",
+    "sha256": "e54fa52c28dce6d4be81dd86aef56774393a0e17481444dad5c559f1e5211b80",
+    "md5": "683d151e2759efbb51b5553c932664f7",
+    "fn": "krb5-1.21.3-h143b758_0.conda",
+    "depends": [
+      "libedit >=3.1.20221030,<3.2.0a0",
+      "libedit >=3.1.20221030,<4.0a0",
+      "libgcc-ng >=11.2.0",
+      "openssl >=3.0.15,<4.0a0"
+    ]
+  },
+  {
+    "name": "lcms2",
+    "version": "2.19.1",
+    "build": "h0c24ade_1",
+    "subdir": "linux-64",
+    "sha256": "112b5b9462572d970f4abd2912f76a25ee7db158b1e7260163d91dd8a630db84",
+    "md5": "8b3ce45e929cd8e8e5f4d18586b56d8b",
+    "fn": "lcms2-2.19.1-h0c24ade_1.conda",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "libgcc >=14",
+      "libjpeg-turbo >=3.1.4.1,<4.0a0",
+      "libtiff >=4.7.1,<4.8.0a0"
+    ]
+  },
+  {
+    "name": "ld_impl_linux-64",
+    "version": "2.40",
+    "build": "h12ee557_0",
+    "subdir": "linux-64",
+    "sha256": "07137855558e3749fc88812644ab30fc543bc31bcf274403e1a23764bed78127",
+    "md5": "ee672b5f635340734f58d618b7bca024",
+    "fn": "ld_impl_linux-64-2.40-h12ee557_0.conda",
+    "depends": []
+  },
+  {
+    "name": "lerc",
+    "version": "4.2.0",
+    "build": "hdb68285_0",
+    "subdir": "linux-64",
+    "sha256": "bf9fdebf55d8bc99d83531cdffda00703f4dc5f93a1a956768c147362c72feda",
+    "md5": "fb9d356b1a57d6d54768be7ebd5fce09",
+    "fn": "lerc-4.2.0-hdb68285_0.conda",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "libgcc >=14",
+      "libstdcxx >=14"
+    ]
+  },
+  {
+    "name": "libarchive",
+    "version": "3.8.9",
+    "build": "gpl_hc2c16d8_100",
+    "subdir": "linux-64",
+    "sha256": "000b4baa9ce849b5fb259af9256331d0c7872361ac63a2bba0d0c48eb35663d0",
+    "md5": "3988040b14a8083b1a5382d99f584e5f",
+    "fn": "libarchive-3.8.9-gpl_hc2c16d8_100.conda",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "bzip2 >=1.0.8,<2.0a0",
+      "libgcc >=14",
+      "liblzma >=5.8.3,<6.0a0",
+      "libxml2",
+      "libxml2-16 >=2.14.6",
+      "libzlib >=1.3.2,<2.0a0",
+      "lz4-c >=1.10.0,<1.11.0a0",
+      "lzo >=2.10,<3.0a0",
+      "openssl >=3.5.7,<4.0a0",
+      "zstd >=1.5.7,<1.6.0a0"
+    ]
+  },
+  {
+    "name": "libblas",
+    "version": "3.11.0",
+    "build": "8_h4a7cf45_openblas",
+    "subdir": "linux-64",
+    "sha256": "b2da6bfd72a1c9cb143ccf64bf5b28790cb4eb58bd1cb978f6537b2322f7d48b",
+    "md5": "00fc660ab1b2f5ca07e92b4900d10c79",
+    "fn": "libblas-3.11.0-8_h4a7cf45_openblas.conda",
+    "depends": [
+      "libopenblas >=0.3.33,<0.3.34.0a0",
+      "libopenblas >=0.3.33,<1.0a0"
+    ]
+  },
+  {
+    "name": "libboost",
+    "version": "1.90.0",
+    "build": "hd24cca6_1",
+    "subdir": "linux-64",
+    "sha256": "fef9f2977ac341fd0fd7802bccffff0f220e4896f6fef29040428071d0aa863b",
+    "md5": "4dfa9b413062a24e09938fb6f91af821",
+    "fn": "libboost-1.90.0-hd24cca6_1.conda",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "bzip2 >=1.0.8,<2.0a0",
+      "icu >=78.1,<79.0a0",
+      "libgcc >=14",
+      "liblzma >=5.8.1,<6.0a0",
+      "libstdcxx >=14",
+      "libzlib >=1.3.1,<2.0a0",
+      "zstd >=1.5.7,<1.6.0a0"
+    ]
+  },
+  {
+    "name": "libbrotlicommon",
+    "version": "1.2.0",
+    "build": "hb03c661_1",
+    "subdir": "linux-64",
+    "sha256": "318f36bd49ca8ad85e6478bd8506c88d82454cc008c1ac1c6bf00a3c42fa610e",
+    "md5": "72c8fd1af66bd67bf580645b426513ed",
+    "fn": "libbrotlicommon-1.2.0-hb03c661_1.conda",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "libgcc >=14"
+    ]
+  },
+  {
+    "name": "libbrotlidec",
+    "version": "1.2.0",
+    "build": "hb03c661_1",
+    "subdir": "linux-64",
+    "sha256": "12fff21d38f98bc446d82baa890e01fd82e3b750378fedc720ff93522ffb752b",
+    "md5": "366b40a69f0ad6072561c1d09301c886",
+    "fn": "libbrotlidec-1.2.0-hb03c661_1.conda",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "libbrotlicommon 1.2.0 hb03c661_1",
+      "libgcc >=14"
+    ]
+  },
+  {
+    "name": "libbrotlienc",
+    "version": "1.2.0",
+    "build": "hb03c661_1",
+    "subdir": "linux-64",
+    "sha256": "a0c15c79997820bbd3fbc8ecf146f4fe0eca36cc60b62b63ac6cf78857f1dd0d",
+    "md5": "4ffbb341c8b616aa2494b6afb26a0c5f",
+    "fn": "libbrotlienc-1.2.0-hb03c661_1.conda",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "libbrotlicommon 1.2.0 hb03c661_1",
+      "libgcc >=14"
+    ]
+  },
+  {
+    "name": "libcblas",
+    "version": "3.11.0",
+    "build": "8_h0358290_openblas",
+    "subdir": "linux-64",
+    "sha256": "1a2bc77bb26520255904a3d9b1f40e6bf0bf9d8d3405c7709dd162282820915a",
+    "md5": "33a413f1095f8325e5c30fde3b0d2445",
+    "fn": "libcblas-3.11.0-8_h0358290_openblas.conda",
+    "depends": [
+      "libblas 3.11.0 8_h4a7cf45_openblas"
+    ]
+  },
+  {
+    "name": "libcurl",
+    "version": "8.20.0",
+    "build": "hd8fa685_1",
+    "subdir": "linux-64",
+    "sha256": "558a029dd317c9610f257fd73a210917c76c6d6ec5de1471ae3d432d6f3fc277",
+    "md5": "0bce5ed9e5696f46b16b074cf643265e",
+    "fn": "libcurl-8.20.0-hd8fa685_1.conda",
+    "depends": [
+      "__glibc >=2.28,<3.0.a0",
+      "libbrotlicommon >=1.2.0,<1.3.0a0",
+      "libbrotlidec >=1.2.0,<1.3.0a0",
+      "libbrotlienc >=1.2.0,<1.3.0a0",
+      "libgcc >=14",
+      "libidn2 >=2,<3.0a0",
+      "libkrb5 >=1.22.1,<1.23.0a0",
+      "libnghttp2 >=1.57.0",
+      "libnghttp2 >=1.69.0,<1.70.0a0",
+      "libssh2 >=1.11.1",
+      "libssh2 >=1.11.1,<2.0a0",
+      "libzlib >=1.3.1,<2.0a0",
+      "openssl >=3.5.6,<4.0a0",
+      "zstd >=1.5.7,<1.6.0a0"
+    ]
+  },
+  {
+    "name": "libdeflate",
+    "version": "1.25",
+    "build": "h17f619e_0",
+    "subdir": "linux-64",
+    "sha256": "aa8e8c4be9a2e81610ddf574e05b64ee131fab5e0e3693210c9d6d2fba32c680",
+    "md5": "6c77a605a7a689d17d4819c0f8ac9a00",
+    "fn": "libdeflate-1.25-h17f619e_0.conda",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "libgcc >=14"
+    ]
+  },
+  {
+    "name": "libedit",
+    "version": "3.1.20230828",
+    "build": "h5eee18b_0",
+    "subdir": "linux-64",
+    "sha256": "73ade0165c148c617287f2d910c6aa4e4162f86cd1993b84a95fa6eb2ba72582",
+    "md5": "850eb5a9d2d7d3c66cce12e84406ca08",
+    "fn": "libedit-3.1.20230828-h5eee18b_0.conda",
+    "depends": [
+      "libgcc-ng >=11.2.0",
+      "ncurses >=6.4,<7.0a0"
+    ]
+  },
+  {
+    "name": "libev",
+    "version": "4.33",
+    "build": "hd590300_2",
+    "subdir": "linux-64",
+    "sha256": "1cd6048169fa0395af74ed5d8f1716e22c19a81a8a36f934c110ca3ad4dd27b4",
+    "md5": "172bf1cd1ff8629f2b1179945ed45055",
+    "fn": "libev-4.33-hd590300_2.conda",
+    "depends": [
+      "libgcc-ng >=12"
+    ]
+  },
+  {
+    "name": "libexpat",
+    "version": "2.8.1",
+    "build": "hecca717_1",
+    "subdir": "linux-64",
+    "sha256": "16feffd9ddbbe5b718515d38ee376c685ba95491cd901244e24671d20b952a77",
+    "md5": "b24d3c612f71e7aa74158d92106318b2",
+    "fn": "libexpat-2.8.1-hecca717_1.conda",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "libgcc >=14"
+    ]
+  },
+  {
+    "name": "libffi",
+    "version": "3.4.4",
+    "build": "h6a678d5_1",
+    "subdir": "linux-64",
+    "sha256": "b0e7fe2e5d498bc5a2c57cf942701bba8f22ec55de55e092ffbffc40b816df88",
+    "md5": "70646cc713f0c43926cfdcfe9b695fe0",
+    "fn": "libffi-3.4.4-h6a678d5_1.conda",
+    "depends": [
+      "libgcc-ng >=11.2.0",
+      "libstdcxx-ng >=11.2.0"
+    ]
+  },
+  {
+    "name": "libfreetype",
+    "version": "2.14.3",
+    "build": "ha770c72_0",
+    "subdir": "linux-64",
+    "sha256": "38f014a7129e644636e46064ecd6b1945e729c2140e21d75bb476af39e692db2",
+    "md5": "e289f3d17880e44b633ba911d57a321b",
+    "fn": "libfreetype-2.14.3-ha770c72_0.conda",
+    "depends": [
+      "libfreetype6 >=2.14.3"
+    ]
+  },
+  {
+    "name": "libfreetype6",
+    "version": "2.14.3",
+    "build": "h73754d4_0",
+    "subdir": "linux-64",
+    "sha256": "16f020f96da79db1863fcdd8f2b8f4f7d52f177dd4c58601e38e9182e91adf1d",
+    "md5": "fb16b4b69e3f1dcfe79d80db8fd0c55d",
+    "fn": "libfreetype6-2.14.3-h73754d4_0.conda",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "libgcc >=14",
+      "libpng >=1.6.55,<1.7.0a0",
+      "libzlib >=1.3.2,<2.0a0"
+    ]
+  },
+  {
+    "name": "libgcc",
+    "version": "16.1.0",
+    "build": "ha9f2e26_1",
+    "subdir": "linux-64",
+    "sha256": "d5cb8475131c31680f8fd30512c418f373064e272e452063276a8fb14c9fa42f",
+    "md5": "5a7d954665c707c93311657cd779c705",
+    "fn": "libgcc-16.1.0-ha9f2e26_1.conda",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "_openmp_mutex >=4.5"
+    ]
+  },
+  {
+    "name": "libgcc-ng",
+    "version": "16.1.0",
+    "build": "h69a702a_1",
+    "subdir": "linux-64",
+    "sha256": "225275c562337a1cd61705da0ee4235dde7bba7504de1c34b74c894adb2b0eee",
+    "md5": "7ed870c014a6f23c7dfafda53d2763a9",
+    "fn": "libgcc-ng-16.1.0-h69a702a_1.conda",
+    "depends": [
+      "libgcc 16.1.0 ha9f2e26_1"
+    ]
+  },
+  {
+    "name": "libgdal-core",
+    "version": "3.13.1",
+    "build": "h2c8e1a9_2",
+    "subdir": "linux-64",
+    "sha256": "173721581c18af41d7762db7a86ca29c373a08aa1f52aa436ee225ca1f566121",
+    "md5": "c55622ce7c6d453642fd3ad737f42bd7",
+    "fn": "libgdal-core-3.13.1-h2c8e1a9_2.conda",
+    "depends": [
+      "libstdcxx >=14",
+      "libgcc >=14",
+      "__glibc >=2.17,<3.0.a0",
+      "libzlib >=1.3.2,<2.0a0",
+      "libkml >=1.3.0,<1.4.0a0",
+      "libpng >=1.6.58,<1.7.0a0",
+      "blosc >=1.21.6,<2.0a0",
+      "geos >=3.14.1,<3.14.2.0a0",
+      "libjpeg-turbo >=3.1.4.1,<4.0a0",
+      "muparser >=2.3.5,<2.4.0a0",
+      "xerces-c >=3.3.0,<3.4.0a0",
+      "pcre2 >=10.47,<10.48.0a0",
+      "libxml2",
+      "libxml2-16 >=2.14.6",
+      "proj >=9.8.1,<9.9.0a0",
+      "zstd >=1.5.7,<1.6.0a0",
+      "libcurl >=8.20.0,<9.0a0",
+      "openssl >=3.5.7,<4.0a0",
+      "libsqlite >=3.53.2,<4.0a0",
+      "json-c >=0.18,<0.19.0a0",
+      "libwebp-base >=1.6.0,<2.0a0",
+      "libspatialite >=5.1.0,<5.2.0a0",
+      "libarchive >=3.8.7,<3.9.0a0",
+      "libjxl >=0.11,<0.12.0a0",
+      "liblzma >=5.8.3,<6.0a0",
+      "libiconv >=1.18,<2.0a0",
+      "giflib >=5.2.2,<5.3.0a0",
+      "libdeflate >=1.25,<1.26.0a0",
+      "libexpat >=2.8.1,<3.0a0",
+      "lerc >=4.1.0,<5.0a0",
+      "lz4-c >=1.10.0,<1.11.0a0"
+    ]
+  },
+  {
+    "name": "libgfortran",
+    "version": "16.1.0",
+    "build": "h69a702a_1",
+    "subdir": "linux-64",
+    "sha256": "9e82d410a50bd4e5e47cbbb026454c3eb543954baca4db23929575b571bf56a3",
+    "md5": "2fbed65cc90cf0724e1ec4de13696737",
+    "fn": "libgfortran-16.1.0-h69a702a_1.conda",
+    "depends": [
+      "libgfortran5 16.1.0 h79bb938_1"
+    ]
+  },
+  {
+    "name": "libgfortran5",
+    "version": "16.1.0",
+    "build": "h79bb938_1",
+    "subdir": "linux-64",
+    "sha256": "05078ab464d506dff971860cb1a553b35bc27c0b5ce8ec29b8bfaca5f2359652",
+    "md5": "dd51ed33e8c70995f8e33cc9dc537297",
+    "fn": "libgfortran5-16.1.0-h79bb938_1.conda",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "libgcc >=16.1.0"
+    ]
+  },
+  {
+    "name": "libgomp",
+    "version": "16.1.0",
+    "build": "he0feb66_1",
+    "subdir": "linux-64",
+    "sha256": "62cb599ad0539d99386515326d9d5e8f51f75a60c69c2131b21df76edf35bd89",
+    "md5": "88f2d91cb1533194c323534253094d23",
+    "fn": "libgomp-16.1.0-he0feb66_1.conda",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0"
+    ]
+  },
+  {
+    "name": "libhwy",
+    "version": "1.4.0",
+    "build": "h3a9caae_0",
+    "subdir": "linux-64",
+    "sha256": "02ab5e50c3921e88ad4dd0bc8f3fe282d2d7d03a20203d3281954b94641deb3d",
+    "md5": "9544a7225c8366ea2c397aad5fb53470",
+    "fn": "libhwy-1.4.0-h3a9caae_0.conda",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "libgcc >=14",
+      "libstdcxx >=14"
+    ]
+  },
+  {
+    "name": "libiconv",
+    "version": "1.18",
+    "build": "h3b78370_2",
+    "subdir": "linux-64",
+    "sha256": "c467851a7312765447155e071752d7bf9bf44d610a5687e32706f480aad2833f",
+    "md5": "915f5995e94f60e9a4826e0b0920ee88",
+    "fn": "libiconv-1.18-h3b78370_2.conda",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "libgcc >=14"
+    ]
+  },
+  {
+    "name": "libidn2",
+    "version": "2.3.8",
+    "build": "hfac485b_1",
+    "subdir": "linux-64",
+    "sha256": "cc38c900b9a20fe75e61cbb594e749c57a06d96510722f5ddfa309682062b065",
+    "md5": "842a81de672ddcf476337c8bde3cad33",
+    "fn": "libidn2-2.3.8-hfac485b_1.conda",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "libgcc >=14",
+      "libunistring >=0,<1.0a0"
+    ]
+  },
+  {
+    "name": "libjpeg-turbo",
+    "version": "3.2.0",
+    "build": "hb03c661_0",
+    "subdir": "linux-64",
+    "sha256": "716332fd31b3808da7a4235a05212a9e9da05e854864c3def2dea0b5d2bf7610",
+    "md5": "466badda5536d85ddc63ee9404f29735",
+    "fn": "libjpeg-turbo-3.2.0-hb03c661_0.conda",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "libgcc >=14"
+    ]
+  },
+  {
+    "name": "libjxl",
+    "version": "0.11.2",
+    "build": "h174a0a3_1",
+    "subdir": "linux-64",
+    "sha256": "0c8a78c6a42a6e4c6de3a5e82d692f60400d43f4cc80591745f28b37daad9c70",
+    "md5": "850f48943d6b4589800a303f0de6a816",
+    "fn": "libjxl-0.11.2-h174a0a3_1.conda",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "libgcc >=14",
+      "libstdcxx >=14",
+      "libhwy >=1.4.0,<1.5.0a0",
+      "libbrotlienc >=1.2.0,<1.3.0a0",
+      "libbrotlidec >=1.2.0,<1.3.0a0"
+    ]
+  },
+  {
+    "name": "libkml",
+    "version": "1.3.0",
+    "build": "haa4a5bd_1023",
+    "subdir": "linux-64",
+    "sha256": "f6348ac9cebbc03f765ea6d2da88d57d19531585c8f3a963b98635b208e8bef1",
+    "md5": "953b7cca897e21215302dbfe2af5cd0c",
+    "fn": "libkml-1.3.0-haa4a5bd_1023.conda",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "libexpat >=2.7.5,<3.0a0",
+      "libgcc >=14",
+      "libstdcxx >=14",
+      "libzlib >=1.3.2,<2.0a0",
+      "uriparser >=0.9.8,<1.0a0"
+    ]
+  },
+  {
+    "name": "libkrb5",
+    "version": "1.22.1",
+    "build": "h6d2bf13_0",
+    "subdir": "linux-64",
+    "sha256": "f1e8f3db4a01a7939d3eda83b632f7f9d3910ff4a03bcd124df099740509be97",
+    "md5": "82619ec95cc6d12cec07401b3722ce89",
+    "fn": "libkrb5-1.22.1-h6d2bf13_0.conda",
+    "depends": [
+      "__glibc >=2.28,<3.0.a0",
+      "libgcc >=14",
+      "libstdcxx >=14",
+      "lmdb",
+      "openssl >=3.0.18,<4.0a0"
+    ]
+  },
+  {
+    "name": "liblapack",
+    "version": "3.11.0",
+    "build": "8_h47877c9_openblas",
+    "subdir": "linux-64",
+    "sha256": "168e327d737059553e15cc6ec36d76b9bbb3931c2a7721555fd68b4c9348b247",
+    "md5": "809be8ba8712c77bc7d44c2d99390dc4",
+    "fn": "liblapack-3.11.0-8_h47877c9_openblas.conda",
+    "depends": [
+      "libblas 3.11.0 8_h4a7cf45_openblas"
+    ]
+  },
+  {
+    "name": "liblzma",
+    "version": "5.8.3",
+    "build": "hb03c661_0",
+    "subdir": "linux-64",
+    "sha256": "ec30e52a3c1bf7d0425380a189d209a52baa03f22fb66dd3eb587acaa765bd6d",
+    "md5": "b88d90cad08e6bc8ad540cb310a761fb",
+    "fn": "liblzma-5.8.3-hb03c661_0.conda",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "libgcc >=14"
+    ]
+  },
+  {
+    "name": "liblzma-devel",
+    "version": "5.8.3",
+    "build": "hb03c661_0",
+    "subdir": "linux-64",
+    "sha256": "7858f6a173206bc8a5bdc8e75690483bb66c0dcc3809ac1cb43c561a4723623a",
+    "md5": "55c20edec8e90c4703787acaade60808",
+    "fn": "liblzma-devel-5.8.3-hb03c661_0.conda",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "libgcc >=14",
+      "liblzma 5.8.3 hb03c661_0"
+    ]
+  },
+  {
+    "name": "libnghttp2",
+    "version": "1.69.0",
+    "build": "h8214106_1",
+    "subdir": "linux-64",
+    "sha256": "660ae4f08fea7fe8df4bd100e76711137c526a6bda66fa3c6ec3ae63b849b2e2",
+    "md5": "82698380e27d29d13d88bf4d1a729e0a",
+    "fn": "libnghttp2-1.69.0-h8214106_1.conda",
+    "depends": [
+      "__glibc >=2.28,<3.0.a0",
+      "c-ares >=1.34.7,<2.0a0",
+      "jansson >=2.15.0,<3.0a0",
+      "libev >=4.33,<4.34.0a0",
+      "libgcc >=15",
+      "libstdcxx >=15",
+      "libxml2 >=2.15.3,<2.16.0a0",
+      "libzlib >=1.3.2,<2.0a0",
+      "openssl >=3.5.7,<4.0a0",
+      "zlib"
+    ]
+  },
+  {
+    "name": "libnsl",
+    "version": "2.0.1",
+    "build": "hb9d3cd8_1",
+    "subdir": "linux-64",
+    "sha256": "927fe72b054277cde6cb82597d0fcf6baf127dcbce2e0a9d8925a68f1265eef5",
+    "md5": "d864d34357c3b65a4b731f78c0801dc4",
+    "fn": "libnsl-2.0.1-hb9d3cd8_1.conda",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "libgcc >=13"
+    ]
+  },
+  {
+    "name": "libopenblas",
+    "version": "0.3.33",
+    "build": "pthreads_h94d23a6_0",
+    "subdir": "linux-64",
+    "sha256": "3d9aa85648e5e18a6d66db98b8c4317cc426721ad7a220aa86330d1ccedc8903",
+    "md5": "2d3278b721e40468295ca755c3b84070",
+    "fn": "libopenblas-0.3.33-pthreads_h94d23a6_0.conda",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "libgcc >=14",
+      "libgfortran",
+      "libgfortran5 >=14.3.0"
+    ]
+  },
+  {
+    "name": "libpng",
+    "version": "1.6.58",
+    "build": "h421ea60_0",
+    "subdir": "linux-64",
+    "sha256": "377cfe037f3eeb3b1bf3ad333f724a64d32f315ee1958581fc671891d63d3f89",
+    "md5": "eba48a68a1a2b9d3c0d9511548db85db",
+    "fn": "libpng-1.6.58-h421ea60_0.conda",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "libgcc >=14",
+      "libzlib >=1.3.2,<2.0a0"
+    ]
+  },
+  {
+    "name": "librttopo",
+    "version": "1.1.0",
+    "build": "h46dd2a8_20",
+    "subdir": "linux-64",
+    "sha256": "eb4082a5135102f5ba9c302da13164d4ed1181d5f0db9d49e5e11a815a7b526f",
+    "md5": "df81fd57eacf341588d728c97920e86d",
+    "fn": "librttopo-1.1.0-h46dd2a8_20.conda",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "geos >=3.14.1,<3.14.2.0a0",
+      "libgcc >=14",
+      "libstdcxx >=14"
+    ]
+  },
+  {
+    "name": "libsodium",
+    "version": "1.0.20",
+    "build": "h4ab18f5_0",
+    "subdir": "linux-64",
+    "sha256": "0105bd108f19ea8e6a78d2d994a6d4a8db16d19a41212070d2d1d48a63c34161",
+    "md5": "a587892d3c13b6621a6091be690dbca2",
+    "fn": "libsodium-1.0.20-h4ab18f5_0.conda",
+    "depends": [
+      "libgcc-ng >=12"
+    ]
+  },
+  {
+    "name": "libspatialite",
+    "version": "5.1.0",
+    "build": "gpl_hab3fe16_120",
+    "subdir": "linux-64",
+    "sha256": "1226948565ea9fa4fbaefc8c5ff6bb4c66e3cb96a9db71d236dcc0be0bc319cb",
+    "md5": "5947bdda89ced07ab0d8a5d6503082c3",
+    "fn": "libspatialite-5.1.0-gpl_hab3fe16_120.conda",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "freexl >=2",
+      "freexl >=2.0.0,<3.0a0",
+      "geos >=3.14.1,<3.14.2.0a0",
+      "libgcc >=14",
+      "librttopo >=1.1.0,<1.2.0a0",
+      "libsqlite >=3.51.2,<4.0a0",
+      "libstdcxx >=14",
+      "libxml2",
+      "libxml2-16 >=2.14.6",
+      "libxml2-devel",
+      "libzlib >=1.3.1,<2.0a0",
+      "proj >=9.8.0,<9.9.0a0",
+      "sqlite",
+      "zlib"
+    ]
+  },
+  {
+    "name": "libsqlite",
+    "version": "3.53.4",
+    "build": "hf4e2dac_0",
+    "subdir": "linux-64",
+    "sha256": "72023efc207fe681e26b65fc9d668062cf0b4f0eacf3431e6eb099b95c1f2efd",
+    "md5": "df088a279cd5e6fd2790b4c196434da1",
+    "fn": "libsqlite-3.53.4-hf4e2dac_0.conda",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "icu >=78.3,<79.0a0",
+      "libgcc >=14",
+      "libzlib >=1.3.2,<2.0a0"
+    ]
+  },
+  {
+    "name": "libssh2",
+    "version": "1.11.1",
+    "build": "hcf80075_0",
+    "subdir": "linux-64",
+    "sha256": "fa39bfd69228a13e553bd24601332b7cfeb30ca11a3ca50bb028108fe90a7661",
+    "md5": "eecce068c7e4eddeb169591baac20ac4",
+    "fn": "libssh2-1.11.1-hcf80075_0.conda",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "libgcc >=13",
+      "libzlib >=1.3.1,<2.0a0",
+      "openssl >=3.5.0,<4.0a0"
+    ]
+  },
+  {
+    "name": "libstdcxx",
+    "version": "16.1.0",
+    "build": "h934c35e_1",
+    "subdir": "linux-64",
+    "sha256": "79721dd08aeb0ab9e773f1f9ef41cf4e6c17477e3d72319147619045bce05a09",
+    "md5": "aed6cf89adc1e9b846e4367ac538e434",
+    "fn": "libstdcxx-16.1.0-h934c35e_1.conda",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "libgcc 16.1.0 ha9f2e26_1"
+    ]
+  },
+  {
+    "name": "libstdcxx-ng",
+    "version": "16.1.0",
+    "build": "hdf11a46_1",
+    "subdir": "linux-64",
+    "sha256": "2876ca4463d1b394eb969ce4a84d1620aa63fb8202a6397837d1e45ec76c1208",
+    "md5": "c94f06123272d8e129d4acf3a25ffb35",
+    "fn": "libstdcxx-ng-16.1.0-hdf11a46_1.conda",
+    "depends": [
+      "libstdcxx 16.1.0 h934c35e_1"
+    ]
+  },
+  {
+    "name": "libtiff",
+    "version": "4.7.2",
+    "build": "h9d88235_0",
+    "subdir": "linux-64",
+    "sha256": "b31346e1c01ab40a170e91147092ee8fd92b1dee3c66ee47ef025571c879b159",
+    "md5": "c1fcb4a88bc15a9f77ad8d27d7af1df9",
+    "fn": "libtiff-4.7.2-h9d88235_0.conda",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "lerc >=4.1.0,<5.0a0",
+      "libdeflate >=1.25,<1.26.0a0",
+      "libgcc >=14",
+      "libjpeg-turbo >=3.1.4.1,<4.0a0",
+      "liblzma >=5.8.3,<6.0a0",
+      "libstdcxx >=14",
+      "libwebp-base >=1.6.0,<2.0a0",
+      "libzlib >=1.3.2,<2.0a0",
+      "zstd >=1.5.7,<1.6.0a0"
+    ]
+  },
+  {
+    "name": "libunistring",
+    "version": "0.9.10",
+    "build": "h7f98852_0",
+    "subdir": "linux-64",
+    "sha256": "e88c45505921db29c08df3439ddb7f771bbff35f95e7d3103bf365d5d6ce2a6d",
+    "md5": "7245a044b4a1980ed83196176b78b73a",
+    "fn": "libunistring-0.9.10-h7f98852_0.tar.bz2",
+    "depends": [
+      "libgcc-ng >=9.3.0"
+    ]
+  },
+  {
+    "name": "libuuid",
+    "version": "1.41.5",
+    "build": "h5eee18b_0",
+    "subdir": "linux-64",
+    "sha256": "2a401aafabac51b7736cfe12d2ab205d29052640ea8183253c9d0a8e7ed0d49a",
+    "md5": "4a6a2354414c9080327274aa514e5299",
+    "fn": "libuuid-1.41.5-h5eee18b_0.conda",
+    "depends": [
+      "libgcc-ng >=11.2.0"
+    ]
+  },
+  {
+    "name": "libwebp-base",
+    "version": "1.6.0",
+    "build": "hd42ef1d_0",
+    "subdir": "linux-64",
+    "sha256": "3aed21ab28eddffdaf7f804f49be7a7d701e8f0e46c856d801270b470820a37b",
+    "md5": "aea31d2e5b1091feca96fcfe945c3cf9",
+    "fn": "libwebp-base-1.6.0-hd42ef1d_0.conda",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "libgcc >=14"
+    ]
+  },
+  {
+    "name": "libxcb",
+    "version": "1.17.0",
+    "build": "h8a09558_0",
+    "subdir": "linux-64",
+    "sha256": "666c0c431b23c6cec6e492840b176dde533d48b7e6fb8883f5071223433776aa",
+    "md5": "92ed62436b625154323d40d5f2f11dd7",
+    "fn": "libxcb-1.17.0-h8a09558_0.conda",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "libgcc >=13",
+      "pthread-stubs",
+      "xorg-libxau >=1.0.11,<2.0a0",
+      "xorg-libxdmcp"
+    ]
+  },
+  {
+    "name": "libxml2-16",
+    "version": "2.15.3",
+    "build": "hca6bf5a_0",
+    "subdir": "linux-64",
+    "sha256": "3d44f737c5ae52d5af32682cc1530df433f401f8e58a7533926536244127572a",
+    "md5": "e79d2c2f24b027aa8d5ab1b1ba3061e7",
+    "fn": "libxml2-16-2.15.3-hca6bf5a_0.conda",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "icu >=78.3,<79.0a0",
+      "libgcc >=14",
+      "libiconv >=1.18,<2.0a0",
+      "liblzma >=5.8.3,<6.0a0",
+      "libzlib >=1.3.2,<2.0a0"
+    ]
+  },
+  {
+    "name": "libxml2",
+    "version": "2.15.3",
+    "build": "h49c6c72_0",
+    "subdir": "linux-64",
+    "sha256": "3bc5551720c58591f6ea1146f7d1539c734ed1c40e7b9f5cb8cb7e900c509aba",
+    "md5": "995d8c8bad2a3cc8db14675a153dec2b",
+    "fn": "libxml2-2.15.3-h49c6c72_0.conda",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "icu >=78.3,<79.0a0",
+      "libgcc >=14",
+      "libiconv >=1.18,<2.0a0",
+      "liblzma >=5.8.3,<6.0a0",
+      "libxml2-16 2.15.3 hca6bf5a_0",
+      "libzlib >=1.3.2,<2.0a0"
+    ]
+  },
+  {
+    "name": "libxml2-devel",
+    "version": "2.15.3",
+    "build": "h49c6c72_0",
+    "subdir": "linux-64",
+    "sha256": "adada9c781ea51faea3e3adcd6883dc294ff2fa044c7f4e199430a11862dfa40",
+    "md5": "be70cb50dd0ecc1531c58034d38f72e0",
+    "fn": "libxml2-devel-2.15.3-h49c6c72_0.conda",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "icu >=78.3,<79.0a0",
+      "libgcc >=14",
+      "libiconv >=1.18,<2.0a0",
+      "liblzma >=5.8.3,<6.0a0",
+      "libxml2 2.15.3 h49c6c72_0",
+      "libxml2-16 2.15.3 hca6bf5a_0",
+      "libzlib >=1.3.2,<2.0a0"
+    ]
+  },
+  {
+    "name": "libzlib",
+    "version": "1.3.2",
+    "build": "h25fd6f3_3",
+    "subdir": "linux-64",
+    "sha256": "eb8a0db0aa570124f7d2a93d7c7f596e3390df5e047818d873baad32985fc736",
+    "md5": "0de0122d9570a8ab637c6b73db268389",
+    "fn": "libzlib-1.3.2-h25fd6f3_3.conda",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0"
+    ]
+  },
+  {
+    "name": "lmdb",
+    "version": "0.9.35",
+    "build": "h25c0377_0",
+    "subdir": "linux-64",
+    "sha256": "88e8f0560407e3eb734f754663f0077cd25a76ac123137f4a297ccf7515e047e",
+    "md5": "425c06465f153be83d2b520a10bd1e1b",
+    "fn": "lmdb-0.9.35-h25c0377_0.conda",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "libgcc >=14"
+    ]
+  },
+  {
+    "name": "lz4-c",
+    "version": "1.10.0",
+    "build": "h5888daf_1",
+    "subdir": "linux-64",
+    "sha256": "47326f811392a5fd3055f0f773036c392d26fdb32e4d8e7a8197eed951489346",
+    "md5": "9de5350a85c4a20c685259b889aa6393",
+    "fn": "lz4-c-1.10.0-h5888daf_1.conda",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "libgcc >=13",
+      "libstdcxx >=13"
+    ]
+  },
+  {
+    "name": "lzo",
+    "version": "2.10",
+    "build": "h280c20c_1002",
+    "subdir": "linux-64",
+    "sha256": "5c6bbeec116e29f08e3dad3d0524e9bc5527098e12fc432c0e5ca53ea16337d4",
+    "md5": "45161d96307e3a447cc3eb5896cf6f8c",
+    "fn": "lzo-2.10-h280c20c_1002.conda",
+    "depends": [
+      "libgcc >=14",
+      "__glibc >=2.17,<3.0.a0"
+    ]
+  },
+  {
+    "name": "mapclassify",
+    "version": "2.10.0",
+    "build": "pyhd8ed1ab_1",
+    "subdir": "noarch",
+    "sha256": "967841d300598b17f76ba812e7dae642176692ed2a6735467b93c2b2debe35c1",
+    "md5": "cc293b4cad9909bf66ca117ea90d4631",
+    "fn": "mapclassify-2.10.0-pyhd8ed1ab_1.conda",
+    "depends": [
+      "networkx >=3.2",
+      "numpy >=1.26",
+      "pandas >=2.1",
+      "python >=3.11",
+      "scikit-learn >=1.4",
+      "scipy >=1.12"
+    ]
+  },
+  {
+    "name": "markupsafe",
+    "version": "3.0.3",
+    "build": "py311h3778330_1",
+    "subdir": "linux-64",
+    "sha256": "710e207b2e91308a34bcfe547c60ad86c1fa294827266ba18548c1fe1a9d8333",
+    "md5": "f9efdf9b0f3d0cc309d56af6edf2a6b0",
+    "fn": "markupsafe-3.0.3-py311h3778330_1.conda",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "libgcc >=14",
+      "python >=3.11,<3.12.0a0",
+      "python_abi 3.11.* *_cp311"
+    ]
+  },
+  {
+    "name": "matplotlib-base",
+    "version": "3.10.9",
+    "build": "py311h0f3be63_0",
+    "subdir": "linux-64",
+    "sha256": "3e122e4aacab6f07e046d87ddd2ad5896fb3bf344748ca784be3274891a4db8d",
+    "md5": "cc259645be458c9222ffcf321ff5fc1e",
+    "fn": "matplotlib-base-3.10.9-py311h0f3be63_0.conda",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "contourpy >=1.0.1",
+      "cycler >=0.10",
+      "fonttools >=4.22.0",
+      "freetype",
+      "kiwisolver >=1.3.1",
+      "libfreetype >=2.14.3",
+      "libfreetype6 >=2.14.3",
+      "libgcc >=14",
+      "libstdcxx >=14",
+      "numpy >=1.23",
+      "numpy >=1.23,<3",
+      "packaging >=20.0",
+      "pillow >=8",
+      "pyparsing >=2.3.1",
+      "python >=3.11,<3.12.0a0",
+      "python-dateutil >=2.7",
+      "python_abi 3.11.* *_cp311",
+      "qhull >=2020.2,<2020.3.0a0",
+      "tk >=8.6.13,<8.7.0a0"
+    ]
+  },
+  {
+    "name": "matplotlib-inline",
+    "version": "0.1.7",
+    "build": "pyhd8ed1ab_1",
+    "subdir": "noarch",
+    "sha256": "69b7dc7131703d3d60da9b0faa6dd8acbf6f6c396224cf6aef3e855b8c0c41c6",
+    "md5": "af6ab708897df59bd6e7283ceab1b56b",
+    "fn": "matplotlib-inline-0.1.7-pyhd8ed1ab_1.conda",
+    "depends": [
+      "python >=3.9",
+      "traitlets"
+    ]
+  },
+  {
+    "name": "minizip",
+    "version": "4.2.2",
+    "build": "hb71707f_0",
+    "subdir": "linux-64",
+    "sha256": "80398daac34dfe10d88c92ef64f6ff85f52950cab8b2bdfc2d00cc176ed7edff",
+    "md5": "88450ba743694055e218d03a2fdd561e",
+    "fn": "minizip-4.2.2-hb71707f_0.conda",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "bzip2 >=1.0.8,<2.0a0",
+      "libgcc >=14",
+      "libiconv >=1.18,<2.0a0",
+      "liblzma >=5.8.3,<6.0a0",
+      "libstdcxx >=14",
+      "libzlib >=1.3.2,<2.0a0",
+      "openssl >=3.5.7,<4.0a0",
+      "zstd >=1.5.7,<1.6.0a0"
+    ]
+  },
+  {
+    "name": "munkres",
+    "version": "1.1.4",
+    "build": "pyhd8ed1ab_1",
+    "subdir": "noarch",
+    "sha256": "d09c47c2cf456de5c09fa66d2c3c5035aa1fa228a1983a433c47b876aa16ce90",
+    "md5": "37293a85a0f4f77bbd9cf7aaefc62609",
+    "fn": "munkres-1.1.4-pyhd8ed1ab_1.conda",
+    "depends": [
+      "python >=3.9"
+    ]
+  },
+  {
+    "name": "muparser",
+    "version": "2.3.5",
+    "build": "h5888daf_0",
+    "subdir": "linux-64",
+    "sha256": "320dfc59a94cb9e3635bda71b9e62278b34aa2fdaea0caa6832ddb9b37e9ccd5",
+    "md5": "ab3e3db511033340e75e7002e80ce8c0",
+    "fn": "muparser-2.3.5-h5888daf_0.conda",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "libgcc >=13",
+      "libstdcxx >=13"
+    ]
+  },
+  {
+    "name": "narwhals",
+    "version": "2.24.0",
+    "build": "pyhcf101f3_0",
+    "subdir": "noarch",
+    "sha256": "57f525a1c55b08c3204fab05d2c74a3e9c2172d7f08f1ecaa07e19865cc1d7cf",
+    "md5": "42ef6cbb3e1d0e6689b9dd160f560eae",
+    "fn": "narwhals-2.24.0-pyhcf101f3_0.conda",
+    "depends": [
+      "python >=3.10",
+      "python"
+    ]
+  },
+  {
+    "name": "ncurses",
+    "version": "6.4",
+    "build": "h6a678d5_0",
+    "subdir": "linux-64",
+    "sha256": "a3150cb7655d3781b2ff2d8a7f1eea6103dbbd8835adc7429f7377e4886f6129",
+    "md5": "5558eec6e2191741a92f832ea826251c",
+    "fn": "ncurses-6.4-h6a678d5_0.conda",
+    "depends": [
+      "libgcc-ng >=11.2.0"
+    ]
+  },
+  {
+    "name": "nest-asyncio",
+    "version": "1.6.0",
+    "build": "pyhd8ed1ab_1",
+    "subdir": "noarch",
+    "sha256": "bb7b21d7fd0445ddc0631f64e66d91a179de4ba920b8381f29b9d006a42788c0",
+    "md5": "598fd7d4d0de2455fb74f56063969a97",
+    "fn": "nest-asyncio-1.6.0-pyhd8ed1ab_1.conda",
+    "depends": [
+      "python >=3.9"
+    ]
+  },
+  {
+    "name": "networkx",
+    "version": "3.6.1",
+    "build": "pyhcf101f3_0",
+    "subdir": "noarch",
+    "sha256": "f6a82172afc50e54741f6f84527ef10424326611503c64e359e25a19a8e4c1c6",
+    "md5": "a2c1eeadae7a309daed9d62c96012a2b",
+    "fn": "networkx-3.6.1-pyhcf101f3_0.conda",
+    "depends": [
+      "python >=3.11",
+      "python"
+    ]
+  },
+  {
+    "name": "numpy",
+    "version": "2.4.6",
+    "build": "py311h2e04523_0",
+    "subdir": "linux-64",
+    "sha256": "8e8fb64c1a51282e8940d57d116aec54a4d66da59594973ae9c0b35d419b9a81",
+    "md5": "5d4e35d7097b88c8b1455ef9f6ddf511",
+    "fn": "numpy-2.4.6-py311h2e04523_0.conda",
+    "depends": [
+      "python",
+      "libgcc >=14",
+      "__glibc >=2.17,<3.0.a0",
+      "libstdcxx >=14",
+      "libblas >=3.9.0,<4.0a0",
+      "python_abi 3.11.* *_cp311",
+      "liblapack >=3.9.0,<4.0a0",
+      "libcblas >=3.9.0,<4.0a0"
+    ]
+  },
+  {
+    "name": "openjpeg",
+    "version": "2.5.4",
+    "build": "h55fea9a_0",
+    "subdir": "linux-64",
+    "sha256": "3900f9f2dbbf4129cf3ad6acf4e4b6f7101390b53843591c53b00f034343bc4d",
+    "md5": "11b3379b191f63139e29c0d19dee24cd",
+    "fn": "openjpeg-2.5.4-h55fea9a_0.conda",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "libgcc >=14",
+      "libpng >=1.6.50,<1.7.0a0",
+      "libstdcxx >=14",
+      "libtiff >=4.7.1,<4.8.0a0",
+      "libzlib >=1.3.1,<2.0a0"
+    ]
+  },
+  {
+    "name": "openssl",
+    "version": "3.6.3",
+    "build": "h35e630c_0",
+    "subdir": "linux-64",
+    "sha256": "d48f5c22b9897c01e4dff3680f1f57ceb02711ab9c62f74339b080419dfad34b",
+    "md5": "79dd2074b5cd5c5c6b2930514a11e22d",
+    "fn": "openssl-3.6.3-h35e630c_0.conda",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "ca-certificates",
+      "libgcc >=14"
+    ]
+  },
+  {
+    "name": "osmium-tool",
+    "version": "1.19.1",
+    "build": "h7ac1ec8_0",
+    "subdir": "linux-64",
+    "sha256": "9438f1e809e7016d204f61a178cef63f82cfafe65f0f13e5f459b905770e5568",
+    "md5": "14de95da725f036b4b55d67cdc0b0256",
+    "fn": "osmium-tool-1.19.1-h7ac1ec8_0.conda",
+    "depends": [
+      "lz4-c",
+      "bzip2",
+      "libzlib",
+      "libstdcxx >=14",
+      "libgcc >=14",
+      "__glibc >=2.17,<3.0.a0",
+      "lz4-c >=1.10.0,<1.11.0a0",
+      "bzip2 >=1.0.8,<2.0a0",
+      "libboost >=1.90.0,<1.91.0a0",
+      "libexpat >=2.8.1,<3.0a0",
+      "libzlib >=1.3.2,<2.0a0"
+    ]
+  },
+  {
+    "name": "packaging",
+    "version": "26.2",
+    "build": "pyhc364b38_0",
+    "subdir": "noarch",
+    "sha256": "3906abfb6511a3bb309e39b9b1b7bc38f50a723971de2395489fd1f379255890",
+    "md5": "4c06a92e74452cfa53623a81592e8934",
+    "fn": "packaging-26.2-pyhc364b38_0.conda",
+    "depends": [
+      "python >=3.8",
+      "python"
+    ]
+  },
+  {
+    "name": "pandas",
+    "version": "3.0.5",
+    "build": "py311h8032f78_1",
+    "subdir": "linux-64",
+    "sha256": "a6023e417a9c4c517bba4e43a28a3c9b621677aaf59017e70c6a856cc22a4202",
+    "md5": "fb92751a76609c3e96ba31d1b18f6142",
+    "fn": "pandas-3.0.5-py311h8032f78_1.conda",
+    "depends": [
+      "python",
+      "numpy >=1.26.0",
+      "python-dateutil >=2.8.2",
+      "__glibc >=2.17,<3.0.a0",
+      "libgcc >=14",
+      "libstdcxx >=14",
+      "numpy >=1.23,<3",
+      "python_abi 3.11.* *_cp311"
+    ]
+  },
+  {
+    "name": "parso",
+    "version": "0.8.4",
+    "build": "pyhd8ed1ab_1",
+    "subdir": "noarch",
+    "sha256": "17131120c10401a99205fc6fe436e7903c0fa092f1b3e80452927ab377239bcc",
+    "md5": "5c092057b6badd30f75b06244ecd01c9",
+    "fn": "parso-0.8.4-pyhd8ed1ab_1.conda",
+    "depends": [
+      "python >=3.9"
+    ]
+  },
+  {
+    "name": "pcre2",
+    "version": "10.47",
+    "build": "haa7fec5_0",
+    "subdir": "linux-64",
+    "sha256": "5e6f7d161356fefd981948bea5139c5aa0436767751a6930cb1ca801ebb113ff",
+    "md5": "7a3bff861a6583f1889021facefc08b1",
+    "fn": "pcre2-10.47-haa7fec5_0.conda",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "bzip2 >=1.0.8,<2.0a0",
+      "libgcc >=14",
+      "libzlib >=1.3.1,<2.0a0"
+    ]
+  },
+  {
+    "name": "pexpect",
+    "version": "4.9.0",
+    "build": "pyhd8ed1ab_1",
+    "subdir": "noarch",
+    "sha256": "202af1de83b585d36445dc1fda94266697341994d1a3328fabde4989e1b3d07a",
+    "md5": "d0d408b1f18883a944376da5cf8101ea",
+    "fn": "pexpect-4.9.0-pyhd8ed1ab_1.conda",
+    "depends": [
+      "ptyprocess >=0.5",
+      "python >=3.9"
+    ]
+  },
+  {
+    "name": "pickleshare",
+    "version": "0.7.5",
+    "build": "pyhd8ed1ab_1004",
+    "subdir": "noarch",
+    "sha256": "e2ac3d66c367dada209fc6da43e645672364b9fd5f9d28b9f016e24b81af475b",
+    "md5": "11a9d1d09a3615fc07c3faf79bc0b943",
+    "fn": "pickleshare-0.7.5-pyhd8ed1ab_1004.conda",
+    "depends": [
+      "python >=3.9"
+    ]
+  },
+  {
+    "name": "pillow",
+    "version": "12.3.0",
+    "build": "py311hf88fc01_0",
+    "subdir": "linux-64",
+    "sha256": "fc8a6dbcf1f367cc33ae6d505370b8d9d51ca5eae9b53bf1517307f863300d27",
+    "md5": "9782d37ef50862d2c8a9ba58c1725754",
+    "fn": "pillow-12.3.0-py311hf88fc01_0.conda",
+    "depends": [
+      "python",
+      "libgcc >=14",
+      "__glibc >=2.17,<3.0.a0",
+      "openjpeg >=2.5.4,<3.0a0",
+      "lcms2 >=2.19.1,<3.0a0",
+      "libxcb >=1.17.0,<2.0a0",
+      "libfreetype >=2.14.3",
+      "libfreetype6 >=2.14.3",
+      "tk >=8.6.13,<8.7.0a0",
+      "libjpeg-turbo >=3.1.4.1,<4.0a0",
+      "libwebp-base >=1.6.0,<2.0a0",
+      "python_abi 3.11.* *_cp311",
+      "libtiff >=4.7.1,<4.8.0a0",
+      "zlib-ng >=2.3.3,<2.4.0a0"
+    ]
+  },
+  {
+    "name": "pip",
+    "version": "26.2",
+    "build": "pyh8b19718_0",
+    "subdir": "noarch",
+    "sha256": "bbbd59ac670c9d9882270cbd0744b2cc48e901af4b7067a509b2cb8c1552f175",
+    "md5": "2e8a3ed3e7935bd5e1729b6b27ed3f4e",
+    "fn": "pip-26.2-pyh8b19718_0.conda",
+    "depends": [
+      "python >=3.10,<3.13.0a0",
+      "setuptools",
+      "wheel"
+    ]
+  },
+  {
+    "name": "platformdirs",
+    "version": "4.3.7",
+    "build": "pyh29332c3_0",
+    "subdir": "noarch",
+    "sha256": "ae7d3e58224d53d6b59e1f5ac5809803bb1972f0ac4fb10cd9b8c87d4122d3e0",
+    "md5": "e57da6fe54bb3a5556cf36d199ff07d8",
+    "fn": "platformdirs-4.3.7-pyh29332c3_0.conda",
+    "depends": [
+      "python >=3.9",
+      "python"
+    ]
+  },
+  {
+    "name": "proj",
+    "version": "9.8.1",
+    "build": "he0df7b0_0",
+    "subdir": "linux-64",
+    "sha256": "dff6f355025b9a510d9093e29fd970fa1091e758b848c9dec814d96ae63a09ba",
+    "md5": "b23619e5e9009eaa070ead0342034027",
+    "fn": "proj-9.8.1-he0df7b0_0.conda",
+    "depends": [
+      "sqlite",
+      "libtiff",
+      "libcurl",
+      "__glibc >=2.17,<3.0.a0",
+      "libgcc >=14",
+      "libstdcxx >=14",
+      "libtiff >=4.7.1,<4.8.0a0",
+      "libsqlite >=3.53.0,<4.0a0",
+      "libcurl >=8.19.0,<9.0a0"
+    ]
+  },
+  {
+    "name": "prompt-toolkit",
+    "version": "3.0.51",
+    "build": "pyha770c72_0",
+    "subdir": "noarch",
+    "sha256": "ebc1bb62ac612af6d40667da266ff723662394c0ca78935340a5b5c14831227b",
+    "md5": "d17ae9db4dc594267181bd199bf9a551",
+    "fn": "prompt-toolkit-3.0.51-pyha770c72_0.conda",
+    "depends": [
+      "python >=3.9",
+      "wcwidth"
+    ]
+  },
+  {
+    "name": "pthread-stubs",
+    "version": "0.4",
+    "build": "hb9d3cd8_1002",
+    "subdir": "linux-64",
+    "sha256": "9c88f8c64590e9567c6c80823f0328e58d3b1efb0e1c539c0315ceca764e0973",
+    "md5": "b3c17d95b5a10c6e64a21fa17573e70e",
+    "fn": "pthread-stubs-0.4-hb9d3cd8_1002.conda",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "libgcc >=13"
+    ]
+  },
+  {
+    "name": "ptyprocess",
+    "version": "0.7.0",
+    "build": "pyhd8ed1ab_1",
+    "subdir": "noarch",
+    "sha256": "a7713dfe30faf17508ec359e0bc7e0983f5d94682492469bd462cdaae9c64d83",
+    "md5": "7d9daffbb8d8e0af0f769dbbcd173a54",
+    "fn": "ptyprocess-0.7.0-pyhd8ed1ab_1.conda",
+    "depends": [
+      "python >=3.9"
+    ]
+  },
+  {
+    "name": "pure_eval",
+    "version": "0.2.3",
+    "build": "pyhd8ed1ab_1",
+    "subdir": "noarch",
+    "sha256": "71bd24600d14bb171a6321d523486f6a06f855e75e547fa0cb2a0953b02047f0",
+    "md5": "3bfdfb8dbcdc4af1ae3f9a8eb3948f04",
+    "fn": "pure_eval-0.2.3-pyhd8ed1ab_1.conda",
+    "depends": [
+      "python >=3.9"
+    ]
+  },
+  {
+    "name": "pygments",
+    "version": "2.19.1",
+    "build": "pyhd8ed1ab_0",
+    "subdir": "noarch",
+    "sha256": "28a3e3161390a9d23bc02b4419448f8d27679d9e2c250e29849e37749c8de86b",
+    "md5": "232fb4577b6687b2d503ef8e254270c9",
+    "fn": "pygments-2.19.1-pyhd8ed1ab_0.conda",
+    "depends": [
+      "python >=3.9"
+    ]
+  },
+  {
+    "name": "pyparsing",
+    "version": "3.3.2",
+    "build": "pyhcf101f3_0",
+    "subdir": "noarch",
+    "sha256": "417fba4783e528ee732afa82999300859b065dc59927344b4859c64aae7182de",
+    "md5": "3687cc0b82a8b4c17e1f0eb7e47163d5",
+    "fn": "pyparsing-3.3.2-pyhcf101f3_0.conda",
+    "depends": [
+      "python >=3.10",
+      "python"
+    ]
+  },
+  {
+    "name": "pyproj",
+    "version": "3.7.2",
+    "build": "py311hc7c0204_4",
+    "subdir": "linux-64",
+    "sha256": "67997f26192133124b4a846f281e4b75d5b55fe9cf0ac80af8d3613176c5920d",
+    "md5": "17f22789a811c010b53542bd6b2aeb14",
+    "fn": "pyproj-3.7.2-py311hc7c0204_4.conda",
+    "depends": [
+      "python",
+      "proj",
+      "certifi",
+      "__glibc >=2.17,<3.0.a0",
+      "libgcc >=14",
+      "proj >=9.8.0,<9.9.0a0",
+      "python_abi 3.11.* *_cp311"
+    ]
+  },
+  {
+    "name": "pysocks",
+    "version": "1.7.1",
+    "build": "pyha55dd90_7",
+    "subdir": "noarch",
+    "sha256": "ba3b032fa52709ce0d9fd388f63d330a026754587a2f461117cac9ab73d8d0d8",
+    "md5": "461219d1a5bd61342293efa2c0c90eac",
+    "fn": "pysocks-1.7.1-pyha55dd90_7.conda",
+    "depends": [
+      "__unix",
+      "python >=3.9"
+    ]
+  },
+  {
+    "name": "python",
+    "version": "3.11.13",
+    "build": "h1a3bd86_0",
+    "subdir": "linux-64",
+    "sha256": "423c403b34fad1120b8089de966c1aef5c3d8d921d3883ba782d0ec6d5f9aff7",
+    "md5": "6b264afd7518790837a0d19c6853e4f1",
+    "fn": "python-3.11.13-h1a3bd86_0.conda",
+    "depends": [
+      "bzip2 >=1.0.8,<2.0a0",
+      "expat >=2.7.1,<3.0a0",
+      "ld_impl_linux-64 >=2.35.1",
+      "libffi >=3.4,<3.5",
+      "libffi >=3.4,<4.0a0",
+      "libgcc-ng >=11.2.0",
+      "libuuid >=1.41.5,<2.0a0",
+      "ncurses >=6.4,<7.0a0",
+      "openssl >=3.0.16,<4.0a0",
+      "readline >=8.2,<9.0a0",
+      "sqlite >=3.45.3,<4.0a0",
+      "tk >=8.6.14,<8.7.0a0",
+      "tzdata",
+      "xz >=5.6.4,<6.0a0",
+      "zlib >=1.2.13,<2.0.0a0",
+      "pip"
+    ]
+  },
+  {
+    "name": "python-dateutil",
+    "version": "2.9.0.post0",
+    "build": "pyhe01879c_2",
+    "subdir": "noarch",
+    "sha256": "d6a17ece93bbd5139e02d2bd7dbfa80bee1a4261dced63f65f679121686bf664",
+    "md5": "5b8d21249ff20967101ffa321cab24e8",
+    "fn": "python-dateutil-2.9.0.post0-pyhe01879c_2.conda",
+    "depends": [
+      "python >=3.9",
+      "six >=1.5",
+      "python"
+    ]
+  },
+  {
+    "name": "python_abi",
+    "version": "3.11",
+    "build": "2_cp311",
+    "subdir": "linux-64",
+    "sha256": "d37a42aeb5a752e1d49828f30942423486bb6e38bb1ed209e862c5215a054871",
+    "md5": "6048a94fd581e0570ebd72a63a577bf5",
+    "fn": "python_abi-3.11-2_cp311.tar.bz2",
+    "depends": [
+      "python 3.11.*"
+    ]
+  },
+  {
+    "name": "pyzmq",
+    "version": "26.4.0",
+    "build": "py311h7deb3e3_0",
+    "subdir": "linux-64",
+    "sha256": "e78fc8c500b96070359311082b4ebc5d66e52ddb2891861c728a247cf52892ba",
+    "md5": "eb719a63f26215bba3ee5b0227c6452b",
+    "fn": "pyzmq-26.4.0-py311h7deb3e3_0.conda",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "libgcc >=13",
+      "libsodium >=1.0.20,<1.0.21.0a0",
+      "libstdcxx >=13",
+      "python >=3.11,<3.12.0a0",
+      "python_abi 3.11.* *_cp311",
+      "zeromq >=4.3.5,<4.4.0a0"
+    ]
+  },
+  {
+    "name": "qhull",
+    "version": "2020.2",
+    "build": "h434a139_5",
+    "subdir": "linux-64",
+    "sha256": "776363493bad83308ba30bcb88c2552632581b143e8ee25b1982c8c743e73abc",
+    "md5": "353823361b1d27eb3960efb076dfcaf6",
+    "fn": "qhull-2020.2-h434a139_5.conda",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "libgcc-ng >=12",
+      "libstdcxx-ng >=12"
+    ]
+  },
+  {
+    "name": "readline",
+    "version": "8.2",
+    "build": "h5eee18b_0",
+    "subdir": "linux-64",
+    "sha256": "3bf83c138bf0843b2fdacc5fe6b0956813b11107540d0233c148b97682e894fb",
+    "md5": "be42180685cce6e6b0329201d9f48efb",
+    "fn": "readline-8.2-h5eee18b_0.conda",
+    "depends": [
+      "libgcc-ng >=11.2.0",
+      "ncurses >=6.3,<7.0a0"
+    ]
+  },
+  {
+    "name": "scikit-learn",
+    "version": "1.9.0",
+    "build": "np2py311ha15b03d_0",
+    "subdir": "linux-64",
+    "sha256": "8d9c2c1d676091fcbc04c8419d8d0b474c5019df07531e7fb4860c94466c4c1d",
+    "md5": "7f2415bac058bf107a28457fcc2989e7",
+    "fn": "scikit-learn-1.9.0-np2py311ha15b03d_0.conda",
+    "depends": [
+      "python",
+      "numpy >=1.24.1",
+      "scipy >=1.10.0",
+      "joblib >=1.4.0",
+      "threadpoolctl >=3.5.0",
+      "narwhals >=2.0.1",
+      "_openmp_mutex >=4.5",
+      "libstdcxx >=14",
+      "libgcc >=14",
+      "__glibc >=2.17,<3.0.a0",
+      "python_abi 3.11.* *_cp311",
+      "numpy >=1.23,<3"
+    ]
+  },
+  {
+    "name": "setuptools",
+    "version": "83.0.0",
+    "build": "pyh332efcf_0",
+    "subdir": "noarch",
+    "sha256": "48a9f96016505debadfc67f06de7ac548decbc38d327409b24b0432ef6f16335",
+    "md5": "6bf6acbab2499830180ec88c3aff2fa4",
+    "fn": "setuptools-83.0.0-pyh332efcf_0.conda",
+    "depends": [
+      "python >=3.10"
+    ]
+  },
+  {
+    "name": "shapely",
+    "version": "2.1.2",
+    "build": "py311h8a92878_2",
+    "subdir": "linux-64",
+    "sha256": "f94a6b098158f74c14452c9ab7d2f7bd16fdf74645c3b1cdc784df29031ce34c",
+    "md5": "b37c338ff0f69883188c9b3b127be059",
+    "fn": "shapely-2.1.2-py311h8a92878_2.conda",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "geos >=3.14.1,<3.14.2.0a0",
+      "libgcc >=14",
+      "numpy >=1.23,<3",
+      "python >=3.11,<3.12.0a0",
+      "python_abi 3.11.* *_cp311"
+    ]
+  },
+  {
+    "name": "six",
+    "version": "1.17.0",
+    "build": "pyhe01879c_1",
+    "subdir": "noarch",
+    "sha256": "458227f759d5e3fcec5d9b7acce54e10c9e1f4f4b7ec978f3bfd54ce4ee9853d",
+    "md5": "3339e3b65d58accf4ca4fb8748ab16b3",
+    "fn": "six-1.17.0-pyhe01879c_1.conda",
+    "depends": [
+      "python >=3.9",
+      "python"
+    ]
+  },
+  {
+    "name": "snappy",
+    "version": "1.2.2",
+    "build": "h03e3b7b_1",
+    "subdir": "linux-64",
+    "sha256": "48f3f6a76c34b2cfe80de9ce7f2283ecb55d5ed47367ba91e8bb8104e12b8f11",
+    "md5": "98b6c9dc80eb87b2519b97bcf7e578dd",
+    "fn": "snappy-1.2.2-h03e3b7b_1.conda",
+    "depends": [
+      "libgcc >=14",
+      "__glibc >=2.17,<3.0.a0",
+      "libstdcxx >=14"
+    ]
+  },
+  {
+    "name": "sqlite",
+    "version": "3.50.2",
+    "build": "hb25bd0a_1",
+    "subdir": "linux-64",
+    "sha256": "6d4069cc8f61eeacea7e018ceb27f23c44b40836da9e74965be91e3bc422ac98",
+    "md5": "6ac08aa6b5f14911039aa04b2b2c3350",
+    "fn": "sqlite-3.50.2-hb25bd0a_1.conda",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "libgcc-ng >=11.2.0",
+      "ncurses >=6.4,<7.0a0",
+      "readline >=8.0,<9.0a0",
+      "zlib >=1.2.13,<2.0.0a0",
+      "zlib >=1.2.13,<2.0a0"
+    ]
+  },
+  {
+    "name": "stack_data",
+    "version": "0.6.3",
+    "build": "pyhd8ed1ab_1",
+    "subdir": "noarch",
+    "sha256": "570da295d421661af487f1595045760526964f41471021056e993e73089e9c41",
+    "md5": "b1b505328da7a6b246787df4b5a49fbc",
+    "fn": "stack_data-0.6.3-pyhd8ed1ab_1.conda",
+    "depends": [
+      "asttokens",
+      "executing",
+      "pure_eval",
+      "python >=3.9"
+    ]
+  },
+  {
+    "name": "threadpoolctl",
+    "version": "3.6.0",
+    "build": "pyhecae5ae_0",
+    "subdir": "noarch",
+    "sha256": "6016672e0e72c4cf23c0cf7b1986283bd86a9c17e8d319212d78d8e9ae42fdfd",
+    "md5": "9d64911b31d57ca443e9f1e36b04385f",
+    "fn": "threadpoolctl-3.6.0-pyhecae5ae_0.conda",
+    "depends": [
+      "python >=3.9"
+    ]
+  },
+  {
+    "name": "tk",
+    "version": "8.6.15",
+    "build": "h54e0aa7_0",
+    "subdir": "linux-64",
+    "sha256": "a3bcd301ddd0bdb2f52f9bd3274fabe3c33d43ed61e58ee657efeac01b4be157",
+    "md5": "1fa91e0c4fc9c9435eda3f1a25a676fd",
+    "fn": "tk-8.6.15-h54e0aa7_0.conda",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "libgcc-ng >=11.2.0",
+      "xorg-libx11 >=1.8.12,<2.0a0",
+      "zlib >=1.2.13,<2.0.0a0"
+    ]
+  },
+  {
+    "name": "traitlets",
+    "version": "5.14.3",
+    "build": "pyhd8ed1ab_1",
+    "subdir": "noarch",
+    "sha256": "f39a5620c6e8e9e98357507262a7869de2ae8cc07da8b7f84e517c9fd6c2b959",
+    "md5": "019a7385be9af33791c989871317e1ed",
+    "fn": "traitlets-5.14.3-pyhd8ed1ab_1.conda",
+    "depends": [
+      "python >=3.9"
+    ]
+  },
+  {
+    "name": "tzdata",
+    "version": "2024b",
+    "build": "h04d1e81_0",
+    "subdir": "noarch",
+    "sha256": "9fdd287b55be4c475789a69d3b94cdb73f756583a6d7306da1706e43eee573da",
+    "md5": "9be694715c6a65f9631bb1b242125e9d",
+    "fn": "tzdata-2024b-h04d1e81_0.conda",
+    "depends": []
+  },
+  {
+    "name": "unicodedata2",
+    "version": "17.0.1",
+    "build": "py311h49ec1c0_0",
+    "subdir": "linux-64",
+    "sha256": "2bd8ee058dc98e614003591eb221a8b08449768b13aebe76dad8528bf0f5f88b",
+    "md5": "2889f0c0b6a6d7a37bd64ec60f4cc210",
+    "fn": "unicodedata2-17.0.1-py311h49ec1c0_0.conda",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "libgcc >=14",
+      "python >=3.11,<3.12.0a0",
+      "python_abi 3.11.* *_cp311"
+    ]
+  },
+  {
+    "name": "uriparser",
+    "version": "0.9.8",
+    "build": "hac33072_0",
+    "subdir": "linux-64",
+    "sha256": "2aad2aeff7c69a2d7eecd7b662eef756b27d6a6b96f3e2c2a7071340ce14543e",
+    "md5": "d71d3a66528853c0a1ac2c02d79a0284",
+    "fn": "uriparser-0.9.8-hac33072_0.conda",
+    "depends": [
+      "libgcc-ng >=12",
+      "libstdcxx-ng >=12"
+    ]
+  },
+  {
+    "name": "urllib3",
+    "version": "2.7.0",
+    "build": "pyhd8ed1ab_0",
+    "subdir": "noarch",
+    "sha256": "feff959a816f7988a0893201aa9727bbb7ee1e9cec2c4f0428269b489eb93fb4",
+    "md5": "cbb88288f74dbe6ada1c6c7d0a97223e",
+    "fn": "urllib3-2.7.0-pyhd8ed1ab_0.conda",
+    "depends": [
+      "backports.zstd >=1.0.0",
+      "brotli-python >=1.2.0",
+      "h2 >=4,<5",
+      "pysocks >=1.5.6,<2.0,!=1.5.7",
+      "python >=3.10"
+    ]
+  },
+  {
+    "name": "wcwidth",
+    "version": "0.2.13",
+    "build": "pyhd8ed1ab_1",
+    "subdir": "noarch",
+    "sha256": "f21e63e8f7346f9074fd00ca3b079bd3d2fa4d71f1f89d5b6934bf31446dc2a5",
+    "md5": "b68980f2495d096e71c7fd9d7ccf63e6",
+    "fn": "wcwidth-0.2.13-pyhd8ed1ab_1.conda",
+    "depends": [
+      "python >=3.9"
+    ]
+  },
+  {
+    "name": "wheel",
+    "version": "0.44.0",
+    "build": "py311h06a4308_0",
+    "subdir": "linux-64",
+    "sha256": "ac9085aa75c573c44fe50d152b6aa8fdeec0e3057db148fc068981e2916d17f7",
+    "md5": "1fb091aa98b4fc5ca036b2086dac1db5",
+    "fn": "wheel-0.44.0-py311h06a4308_0.conda",
+    "depends": [
+      "python >=3.11,<3.12.0a0"
+    ]
+  },
+  {
+    "name": "xerces-c",
+    "version": "3.3.0",
+    "build": "hd9031aa_1",
+    "subdir": "linux-64",
+    "sha256": "605980121ad3ee9393a9b53fb0996929c9732f8fc6b9f796d25244ca6fa23032",
+    "md5": "66a1db55ecdb7377d2b91f54cd56eafa",
+    "fn": "xerces-c-3.3.0-hd9031aa_1.conda",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "icu >=78.1,<79.0a0",
+      "libgcc >=14",
+      "libnsl >=2.0.1,<2.1.0a0",
+      "libstdcxx >=14"
+    ]
+  },
+  {
+    "name": "xorg-libx11",
+    "version": "1.8.13",
+    "build": "he1eb515_0",
+    "subdir": "linux-64",
+    "sha256": "516d4060139dbb4de49a4dcdc6317a9353fb39ebd47789c14e6fe52de0deee42",
+    "md5": "861fb6ccbc677bb9a9fb2468430b9c6a",
+    "fn": "xorg-libx11-1.8.13-he1eb515_0.conda",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "libgcc >=14",
+      "libxcb >=1.17.0,<2.0a0"
+    ]
+  },
+  {
+    "name": "xorg-libxau",
+    "version": "1.0.12",
+    "build": "hb03c661_1",
+    "subdir": "linux-64",
+    "sha256": "6bc6ab7a90a5d8ac94c7e300cc10beb0500eeba4b99822768ca2f2ef356f731b",
+    "md5": "b2895afaf55bf96a8c8282a2e47a5de0",
+    "fn": "xorg-libxau-1.0.12-hb03c661_1.conda",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "libgcc >=14"
+    ]
+  },
+  {
+    "name": "xorg-libxdmcp",
+    "version": "1.1.5",
+    "build": "hb03c661_1",
+    "subdir": "linux-64",
+    "sha256": "25d255fb2eef929d21ff660a0c687d38a6d2ccfbcbf0cc6aa738b12af6e9d142",
+    "md5": "1dafce8548e38671bea82e3f5c6ce22f",
+    "fn": "xorg-libxdmcp-1.1.5-hb03c661_1.conda",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "libgcc >=14"
+    ]
+  },
+  {
+    "name": "xyzservices",
+    "version": "2026.3.0",
+    "build": "pyhd8ed1ab_0",
+    "subdir": "noarch",
+    "sha256": "663ea9b00d68c2da309114923924686ab6d3f59ef1b196c5029ba16799e7bb07",
+    "md5": "4487b9c371d0161d54b5c7bbd890c0fc",
+    "fn": "xyzservices-2026.3.0-pyhd8ed1ab_0.conda",
+    "depends": [
+      "python >=3.9"
+    ]
+  },
+  {
+    "name": "xz",
+    "version": "5.8.3",
+    "build": "ha02ee65_0",
+    "subdir": "linux-64",
+    "sha256": "2553fd3ec0a1020b2ca05ca10b0036a596cb0d4bf3645922fcf69dacce0e6679",
+    "md5": "6a1b6af49a334e4e06b9f103367762bf",
+    "fn": "xz-5.8.3-ha02ee65_0.conda",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "libgcc >=14",
+      "liblzma 5.8.3 hb03c661_0",
+      "liblzma-devel 5.8.3 hb03c661_0",
+      "xz-gpl-tools 5.8.3 ha02ee65_0",
+      "xz-tools 5.8.3 hb03c661_0"
+    ]
+  },
+  {
+    "name": "xz-gpl-tools",
+    "version": "5.8.3",
+    "build": "ha02ee65_0",
+    "subdir": "linux-64",
+    "sha256": "8f139666ea18dc8340a44a54056627dd4e89e242e8cd136ab2467d6dc2c192ba",
+    "md5": "8f5e2c6726c1339287a3c76a2c138ac7",
+    "fn": "xz-gpl-tools-5.8.3-ha02ee65_0.conda",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "libgcc >=14",
+      "liblzma 5.8.3 hb03c661_0"
+    ]
+  },
+  {
+    "name": "xz-tools",
+    "version": "5.8.3",
+    "build": "hb03c661_0",
+    "subdir": "linux-64",
+    "sha256": "162ebd76803464b8c8ebc7d45df32edf0ec717b3bf369a437ae3b0254f22dc2e",
+    "md5": "b62b615caa60812640f24db3a8d0fc87",
+    "fn": "xz-tools-5.8.3-hb03c661_0.conda",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "libgcc >=14",
+      "liblzma 5.8.3 hb03c661_0"
+    ]
+  },
+  {
+    "name": "zeromq",
+    "version": "4.3.5",
+    "build": "h3b0a872_7",
+    "subdir": "linux-64",
+    "sha256": "a4dc72c96848f764bb5a5176aa93dd1e9b9e52804137b99daeebba277b31ea10",
+    "md5": "3947a35e916fcc6b9825449affbf4214",
+    "fn": "zeromq-4.3.5-h3b0a872_7.conda",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "krb5 >=1.21.3,<1.22.0a0",
+      "libgcc >=13",
+      "libsodium >=1.0.20,<1.0.21.0a0",
+      "libstdcxx >=13"
+    ]
+  },
+  {
+    "name": "zlib",
+    "version": "1.3.2",
+    "build": "h25fd6f3_3",
+    "subdir": "linux-64",
+    "sha256": "16080a1c7724f7d25727cdc23c7658e0cec2db52448c1dc0c33467ee2c6e1c62",
+    "md5": "6acb86426229f96f93e5468d1df3a5e8",
+    "fn": "zlib-1.3.2-h25fd6f3_3.conda",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "libzlib 1.3.2 h25fd6f3_3"
+    ]
+  },
+  {
+    "name": "zlib-ng",
+    "version": "2.3.3",
+    "build": "hceb46e0_1",
+    "subdir": "linux-64",
+    "sha256": "ea4e50c465d70236408cb0bfe0115609fd14db1adcd8bd30d8918e0291f8a75f",
+    "md5": "2aadb0d17215603a82a2a6b0afd9a4cb",
+    "fn": "zlib-ng-2.3.3-hceb46e0_1.conda",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "libgcc >=14",
+      "libstdcxx >=14"
+    ]
+  },
+  {
+    "name": "zstd",
+    "version": "1.5.7",
+    "build": "hb78ec9c_6",
+    "subdir": "linux-64",
+    "sha256": "68f0206ca6e98fea941e5717cec780ed2873ffabc0e1ed34428c061e2c6268c7",
+    "md5": "4a13eeac0b5c8e5b8ab496e6c4ddd829",
+    "fn": "zstd-1.5.7-hb78ec9c_6.conda",
+    "depends": [
+      "__glibc >=2.17,<3.0.a0",
+      "libzlib >=1.3.1,<2.0a0"
+    ]
+  }
+]
