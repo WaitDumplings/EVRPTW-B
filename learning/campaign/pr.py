@@ -21,7 +21,7 @@ PUBLISHED = {
 
 
 class Trainer:
-    def __init__(self, job, seed, train_rows, customers=100, starts=None, train_epochs=30):
+    def __init__(self, job, seed, train_rows, customers=100, starts=None, train_epochs=30, initialization="transfer"):
         model_name, self.view = job.split("-")
         self.job = job
         self.starts = customers if starts is None else starts
@@ -31,10 +31,11 @@ class Trainer:
         self.training_updates = 0
         self.current_stage = "weight_load"
         relative, weight_sha256 = PUBLISHED[model_name]
-        if file_hash(DEPS / "learning" / relative) != weight_sha256:
+        self.initialization = initialization
+        if initialization == "transfer" and file_hash(DEPS / "learning" / relative) != weight_sha256:
             raise ValueError(f"{model_name} differs from the accepted author checkpoint")
         cls = PomoRunner if model_name == "pomo" else RfRunner
-        self.runner = cls(DEPS / "learning", self.view, "cuda", customers=customers, starts=self.starts)
+        self.runner = cls(DEPS / "learning", self.view, "cuda", customers=customers, starts=self.starts, initialization=initialization)
         self.policy = self.runner.model if model_name == "pomo" else self.runner.policy
         self.normalizer = None if model_name == "pomo" else self.runner.model.normalization
         self.source_epochs = 8100 if model_name == "pomo" else 300
@@ -44,12 +45,24 @@ class Trainer:
         elapsed = [m-1 if model_name=="pomo" else m for m in self.source_milestones]
         total_updates = train_epochs * updates_per_epoch
         milestones = [math.ceil(i*total_updates/self.source_epochs) for i in elapsed]
-        self.scheduler = torch.optim.lr_scheduler.MultiStepLR(self.runner.optimizer, milestones=milestones, gamma=0.1)
+        self.schedule_per_update = initialization == "transfer"
+        if self.schedule_per_update:
+            schedule = milestones
+        else:
+            # Stepping at the end of epoch 8000 is equivalent to POMO's pre-epoch-8001 decay.
+            # Lightning RF milestones are end-of-epoch steps.
+            schedule = elapsed
+        self.scheduler = torch.optim.lr_scheduler.MultiStepLR(self.runner.optimizer, milestones=schedule, gamma=0.1)
         self.config = dict(**self.runner.config, author_epochs=self.source_epochs,
-                           author_milestones=self.source_milestones, scheduled_after_updates=milestones,
+                           author_milestones=self.source_milestones,
+                           scheduler_unit="update" if self.schedule_per_update else "completed epoch",
+                           scheduled_after_updates=milestones if self.schedule_per_update else None,
+                           scheduled_after_epochs=None if self.schedule_per_update else schedule,
                            updates_per_epoch=updates_per_epoch, total_updates=total_updates, gamma=0.1,
-                           customer_count=customers, model_sha256=weight_sha256,
-                           author_checkpoint=str(self.runner.checkpoint), seed=seed,
+                           customer_count=customers, initialization=initialization,
+                           reward_definition="negative native directed-road distance / per-instance metre scale; no penalty",
+                           model_sha256=weight_sha256 if initialization=="transfer" else None,
+                           author_checkpoint=str(self.runner.checkpoint) if initialization=="transfer" else None, seed=seed,
                            deterministic_algorithms=torch.are_deterministic_algorithms_enabled(),
                            cublas_workspace=os.environ.get("CUBLAS_WORKSPACE_CONFIG"))
         self.runner.optimizer.register_step_pre_hook(self._before_step)
@@ -85,7 +98,10 @@ class Trainer:
         else:
             actions,rewards,scales,stats=self.runner.batch(tasks,train,parts,part,loss_weight=weight)
         self.stage("road_replay")
-        cases=check_batch(tasks,rows,actions,rewards,scales)
+        if train:
+            # All starts from the same raw instance are a single observation.
+            stats["reward"] = float(rewards.mean(axis=1, dtype="float64").mean())
+        cases=check_batch(tasks,rows,actions,rewards,scales,best_feasible=not train and self.initialization=="scratch")
         return cases,stats
 
     def update(self, rows, epoch, step):
@@ -109,11 +125,18 @@ class Trainer:
         finish=stats[-1]
         if not all(math.isfinite(finish[k]) and finish[k]>0 for k in ("grad_norm","parameter_delta")):
             raise FloatingPointError(f"invalid complete optimizer update {finish}")
-        self.scheduler.step()
+        if self.schedule_per_update:
+            self.scheduler.step()
         self.training_updates+=1
+        loss = math.fsum(x["loss"]*len(g)/len(rows) for x,g in zip(stats,groups))
+        components = {"reinforce_loss": loss}
+        if self.normalizer is not None:
+            components = {k: math.fsum(x[k]*len(g)/len(rows) for x,g in zip(stats,groups))
+                          for k in ("reinforce_loss","bl_loss")}
         return dict(instance_ids=[x["instance_id"] for x in solved],optimizer_steps=1,
-                    grad_norm=finish["grad_norm"],parameter_delta=finish["parameter_delta"],loss=sum(
-                        x["loss"]*len(g)/len(rows) for x,g in zip(stats,groups)),
+                    stage="train", learning_rate=lr, reward=math.fsum(x["reward"]*len(g)/len(rows) for x,g in zip(stats,groups)),
+                    loss_components=components, loss_weight=len(rows),
+                    grad_norm=finish["grad_norm"],parameter_delta=finish["parameter_delta"],loss=loss,
                     truncated=0,trajectories=sum(x["candidates"] for x in solved),lr=lr,
                     microbatch_sizes=[len(g) for g in groups],training_augment=1,
                     replayed_instances=len(solved),feasible_candidates=sum(x["feasible_candidates"] for x in solved),
@@ -138,17 +161,21 @@ class Trainer:
                     seed=seed,augment=8,starts=self.starts)
 
     def end_epoch(self, epoch):
+        if not self.schedule_per_update:
+            self.scheduler.step()
         return dict(epoch=epoch,updates=self.training_updates,lr=self.runner.optimizer.param_groups[0]["lr"])
 
     def state_dict(self):
         result=dict(policy=self.policy.state_dict(),optimizer=self.runner.optimizer.state_dict(),
-                    scheduler=self.scheduler.state_dict(),updates=self.training_updates,config=self.config)
+                    scheduler=self.scheduler.state_dict(),updates=self.training_updates,config=self.config,initialization=self.initialization)
         if self.normalizer is not None:
             result.update(amp_scaler=self.runner.scaler.state_dict(),reward_normalizer=dict(
                 t=self.normalizer.t,alpha=self.normalizer.alpha,norm_vals=dict(vars(self.normalizer.norm_vals))))
         return result
 
     def load_state_dict(self, state):
+        if self.initialization != state.get("initialization","transfer"):
+            raise ValueError("checkpoint initialization differs")
         if {k:v for k,v in state["config"].items() if k!="author_checkpoint"} != {
                 k:v for k,v in self.config.items() if k!="author_checkpoint"}:
             raise ValueError("checkpoint configuration differs")
@@ -167,9 +194,10 @@ class Trainer:
                 setattr(self.normalizer.norm_vals,key,val)
 
 
-def build(job, seed, train_rows):
+def build(job, seed, train_rows, *, initialization="transfer", train_epochs=None):
     if job not in ("pomo-cvrp","rf-cvrp","rf-vrptw"):
         raise ValueError(job)
     os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG",":4096:8")
     torch.use_deterministic_algorithms(True)
-    return Trainer(job,seed,train_rows)
+    budget = train_epochs if train_epochs is not None else (1000 if initialization=="scratch" else 30)
+    return Trainer(job,seed,train_rows,initialization=initialization,train_epochs=budget)

@@ -14,7 +14,7 @@ from learning.rf.run import CheckpointUnpickler
 class RfRunner:
     model_name = "rf"
 
-    def __init__(self, deps, view, device, *, customers=100, starts=None):
+    def __init__(self, deps, view, device, *, customers=100, starts=None, initialization="transfer"):
         self.starts = customers if starts is None else starts
         if not 2 <= self.starts <= customers:
             raise ValueError("RF requires 2..customer_count distinct starts")
@@ -88,10 +88,23 @@ class RfRunner:
         self.env = RoadEnv(check_solution=False, device=device)
         self.policy = RouteFinderPolicy(normalization="rms", encoder_use_prenorm=True,
                         encoder_use_post_layers_norm=True, parallel_gated_kwargs={"mlp_activation":"silu"}).to(device)
-        compat = types.SimpleNamespace(__name__="pickle", Unpickler=CheckpointUnpickler, load=pickle.load)
-        state = torch.load(self.checkpoint, map_location="cpu", pickle_module=compat, weights_only=False)["state_dict"]
-        self.policy.load_state_dict({k.removeprefix("policy."):v for k,v in state.items() if k.startswith("policy.")}, strict=True)
-        self.model = RouteFinderBase(self.env, self.policy, normalize_reward="exponential", norm_operation="div",
+        if initialization == "transfer":
+            compat = types.SimpleNamespace(__name__="pickle", Unpickler=CheckpointUnpickler, load=pickle.load)
+            state = torch.load(self.checkpoint, map_location="cpu", pickle_module=compat, weights_only=False)["state_dict"]
+            self.policy.load_state_dict({k.removeprefix("policy."):v for k,v in state.items() if k.startswith("policy.")}, strict=True)
+        elif initialization != "scratch":
+            raise ValueError(f"unknown initialization {initialization}")
+        else:
+            self.checkpoint = None
+
+        class MeasuredRF(RouteFinderBase):
+            def calculate_loss(self, *args, **kwargs):
+                out = super().calculate_loss(*args, **kwargs)
+                self.loss_components = {k: float(out[k].detach() if torch.is_tensor(out[k]) else out[k])
+                                        for k in ("reinforce_loss", "bl_loss")}
+                return out
+
+        self.model = MeasuredRF(self.env, self.policy, normalize_reward="exponential", norm_operation="div",
                                      alpha=.25, optimizer_kwargs={"lr":3e-4,"weight_decay":1e-6}).to(device)
         self.optimizer = self.model.configure_optimizers()
         self.model.num_starts = self.starts
@@ -139,7 +152,7 @@ class RfRunner:
             loss = out["loss"]
             weighted_loss = loss / accumulation if loss_weight is None else loss * loss_weight
             self.scaler.scale(weighted_loss).backward()
-            stats = dict(loss=loss.item(), optimizer_step=False)
+            stats = dict(loss=loss.item(), optimizer_step=False, **self.model.loss_components)
             if micro_index + 1 == accumulation:
                 probe = next(self.policy.parameters())
                 before = probe.detach().clone()

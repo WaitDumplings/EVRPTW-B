@@ -1,0 +1,370 @@
+{
+  "tag": "cus100-scratch-1k-v2",
+  "initialization": "scratch",
+  "seed": 1234,
+  "epochs": 1000,
+  "train_per_epoch": 10000,
+  "validation_count": 300,
+  "validation_epochs": [
+    50,
+    100,
+    150,
+    200,
+    250,
+    300,
+    350,
+    400,
+    450,
+    500,
+    550,
+    600,
+    650,
+    700,
+    750,
+    800,
+    850,
+    900,
+    950,
+    1000
+  ],
+  "epoch_order": "random.Random(f'evb-v1/1234/{epoch}').shuffle over the frozen training rows, epoch=1..1000",
+  "evaluation_seed": "5678 + zero-based ordinal within split",
+  "manifest": "releases/cus100-test-v1/training/cus100-manifest.json.gz",
+  "manifest_sha256": "286dc86537dccbbbd0fdaf1e12d05dbe74588e46760211a0eef15404916b2cc9",
+  "dataset_index_sha256": "ed068dc130dd3cee92215e621c4c137c307ce66dda204b0d4cc248b8dcea9c37",
+  "test_manifests": {
+    "test1": [
+      "releases/cus100-test-v1/instances-test1.json",
+      "a5f174517edaa0270f639a22284aaad4a43499d4ae6b5579d6f7fafffcc32a1e"
+    ],
+    "test2": [
+      "releases/cus100-test-v1/instances-test2.json",
+      "e8bc4e75fb0e6e4c6bb7f822023d37b6899fb2db5089debdf0ac589ac7e5530e"
+    ]
+  },
+  "historical_initialization": {
+    "chen-evrptw": "legacy scratch, prefix evidence required",
+    "pomo-cvrp": "transfer",
+    "rf-vrptw": "transfer",
+    "rf-cvrp": "transfer",
+    "rrnco-cvrp": "transfer",
+    "rrnco-vrptw": "transfer",
+    "lin-evrptw": "legacy scratch, prefix evidence required",
+    "rrnco-radar-cvrp": "transfer",
+    "rrnco-radar-vrptw": "transfer",
+    "matnet-radar-cvrp": "transfer",
+    "terran-evrptw": "legacy scratch, prefix evidence required"
+  },
+  "jobs": {
+    "chen-evrptw": {
+      "host": "NPG6",
+      "initialization": "scratch",
+      "optimizer": "AdamW",
+      "initial_lr": 0.0001,
+      "microbatch": 32,
+      "effective_batch": 32,
+      "train_starts": 1,
+      "train_augmentations": 1,
+      "precision": "float32",
+      "scheduler": {
+        "name": "constant"
+      },
+      "validation": {
+        "decode": "greedy",
+        "trajectories": 1,
+        "max_steps": 666
+      },
+      "reward": "Negative normalized road length and incomplete penalty; soft stage also charges capacity, time and energy violations",
+      "runtime": "maojie",
+      "stages": {
+        "soft": [
+          1,
+          50
+        ],
+        "hard": [
+          51,
+          1000
+        ],
+        "first_eligible": 100
+      }
+    },
+    "pomo-cvrp": {
+      "host": "NPG6",
+      "initialization": "scratch",
+      "optimizer": "Adam",
+      "initial_lr": 0.0001,
+      "microbatch": 64,
+      "effective_batch": 64,
+      "train_starts": 100,
+      "train_augmentations": 1,
+      "precision": "float32",
+      "scheduler": {
+        "name": "MultiStepLR",
+        "unit": "epoch",
+        "milestones": [
+          8001,
+          8051
+        ],
+        "gamma": 0.1
+      },
+      "validation": {
+        "decode": "greedy",
+        "starts": 100,
+        "augmentations": 8,
+        "candidates": 800
+      },
+      "reward": "Negative normalized road distance, no additional penalties",
+      "runtime": "maojie"
+    },
+    "rf-vrptw": {
+      "host": "NPG6",
+      "initialization": "scratch",
+      "optimizer": "Adam",
+      "initial_lr": 0.0003,
+      "microbatch": 128,
+      "effective_batch": 256,
+      "train_starts": 100,
+      "train_augmentations": 1,
+      "precision": "float16 mixed, GradScaler 128",
+      "scheduler": {
+        "name": "MultiStepLR",
+        "unit": "epoch",
+        "milestones": [
+          270,
+          295
+        ],
+        "gamma": 0.1
+      },
+      "validation": {
+        "decode": "greedy",
+        "starts": 100,
+        "augmentations": 8,
+        "candidates": 800
+      },
+      "reward": "Negative normalized road distance, no additional penalties",
+      "runtime": "rf"
+    },
+    "rf-cvrp": {
+      "host": "NPG6",
+      "initialization": "scratch",
+      "optimizer": "Adam",
+      "initial_lr": 0.0003,
+      "microbatch": 128,
+      "effective_batch": 256,
+      "train_starts": 100,
+      "train_augmentations": 1,
+      "precision": "float16 mixed, GradScaler 128",
+      "scheduler": {
+        "name": "MultiStepLR",
+        "unit": "epoch",
+        "milestones": [
+          270,
+          295
+        ],
+        "gamma": 0.1
+      },
+      "validation": {
+        "decode": "greedy",
+        "starts": 100,
+        "augmentations": 8,
+        "candidates": 800
+      },
+      "reward": "Negative normalized road distance, no additional penalties",
+      "runtime": "rf"
+    },
+    "rrnco-cvrp": {
+      "host": "NPG5",
+      "initialization": "scratch",
+      "optimizer": "Adam",
+      "initial_lr": 0.0004,
+      "microbatch": 16,
+      "effective_batch": 64,
+      "train_starts": 101,
+      "train_augmentations": 1,
+      "precision": "mixed FP16 with frozen recovery path, FP32 from zero-based update 896",
+      "scheduler": {
+        "name": "MultiStepLR",
+        "unit": "epoch",
+        "milestones": [
+          180,
+          195
+        ],
+        "gamma": 0.1
+      },
+      "validation": {
+        "decode": "greedy",
+        "starts": 101,
+        "augmentations": 8,
+        "candidates": 808
+      },
+      "reward": "Negative road distance in metres, no additional penalties",
+      "runtime": "road"
+    },
+    "rrnco-vrptw": {
+      "host": "NPG5",
+      "initialization": "scratch",
+      "optimizer": "Adam",
+      "initial_lr": 0.0004,
+      "microbatch": 16,
+      "effective_batch": 64,
+      "train_starts": 100,
+      "train_augmentations": 1,
+      "precision": "mixed FP16 with frozen recovery path",
+      "scheduler": {
+        "name": "MultiStepLR",
+        "unit": "epoch",
+        "milestones": [
+          180,
+          195
+        ],
+        "gamma": 0.1
+      },
+      "validation": {
+        "decode": "greedy",
+        "starts": 100,
+        "augmentations": 8,
+        "candidates": 800
+      },
+      "reward": "Negative road distance in metres, no additional penalties",
+      "runtime": "road"
+    },
+    "lin-evrptw": {
+      "host": "NPG5",
+      "initialization": "scratch",
+      "optimizer": "AdamW",
+      "initial_lr": 0.001,
+      "microbatch": 32,
+      "effective_batch": 32,
+      "train_starts": 1,
+      "train_augmentations": 1,
+      "precision": "float32",
+      "scheduler": {
+        "name": "constant"
+      },
+      "validation": {
+        "decode": "greedy",
+        "trajectories": 1,
+        "max_steps": 666
+      },
+      "reward": "Negative normalized road length, station visit and incomplete penalties",
+      "runtime": "maojie"
+    },
+    "rrnco-radar-cvrp": {
+      "host": "NPG1",
+      "initialization": "scratch",
+      "optimizer": "Adam",
+      "initial_lr": 0.0004,
+      "microbatch": 32,
+      "effective_batch": 64,
+      "train_starts": 101,
+      "train_augmentations": 1,
+      "precision": "mixed FP16 with frozen recovery path",
+      "scheduler": {
+        "name": "MultiStepLR",
+        "unit": "epoch",
+        "milestones": [
+          180,
+          195
+        ],
+        "gamma": 0.1
+      },
+      "validation": {
+        "decode": "greedy",
+        "starts": 101,
+        "augmentations": 8,
+        "candidates": 808
+      },
+      "reward": "Negative road distance in metres, no additional penalties",
+      "runtime": "road"
+    },
+    "rrnco-radar-vrptw": {
+      "host": "NPG1",
+      "initialization": "scratch",
+      "optimizer": "Adam",
+      "initial_lr": 0.0004,
+      "microbatch": 32,
+      "effective_batch": 64,
+      "train_starts": 100,
+      "train_augmentations": 1,
+      "precision": "mixed FP16 with frozen recovery path",
+      "scheduler": {
+        "name": "MultiStepLR",
+        "unit": "epoch",
+        "milestones": [
+          180,
+          195
+        ],
+        "gamma": 0.1
+      },
+      "validation": {
+        "decode": "greedy",
+        "starts": 100,
+        "augmentations": 8,
+        "candidates": 800
+      },
+      "reward": "Negative road distance in metres, no additional penalties",
+      "runtime": "road"
+    },
+    "matnet-radar-cvrp": {
+      "host": "NPG1",
+      "initialization": "scratch",
+      "optimizer": "Adam",
+      "initial_lr": 0.0004,
+      "microbatch": 32,
+      "effective_batch": 64,
+      "train_starts": 100,
+      "train_augmentations": 1,
+      "precision": "float32",
+      "scheduler": {
+        "name": "MultiStepLR",
+        "unit": "epoch",
+        "milestones": [
+          2001,
+          2101
+        ],
+        "gamma": 0.1
+      },
+      "validation": {
+        "decode": "greedy",
+        "starts": 100,
+        "augmentations": 1,
+        "candidates": 100
+      },
+      "reward": "Negative normalized road distance, no additional penalties",
+      "runtime": "road"
+    },
+    "terran-evrptw": {
+      "host": "A6000",
+      "initialization": "scratch",
+      "optimizer": "AdamW",
+      "initial_lr": 0.0001,
+      "microbatch": 16,
+      "effective_batch": 16,
+      "train_starts": 100,
+      "train_augmentations": 1,
+      "precision": "float32",
+      "scheduler": {
+        "name": "constant"
+      },
+      "validation": {
+        "decode": "sampling",
+        "trajectories": 100,
+        "max_steps": 180
+      },
+      "reward": "Undiscounted sum of raw valid environment rewards, normalized negative distance plus native invalid/no-action penalties",
+      "runtime": "maojie",
+      "ppo": {
+        "collection_batch": 16,
+        "update_candidates": [
+          4,
+          8,
+          16
+        ],
+        "ppo_epochs": 3,
+        "ppo_step_chunk_size": 64,
+        "train_max_steps": 444,
+        "train_trajectories": 100
+      }
+    }
+  }
+}

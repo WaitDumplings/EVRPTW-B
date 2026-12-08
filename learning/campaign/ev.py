@@ -24,8 +24,23 @@ def read_case(row):
 
 
 class EVTrainer:
-    def __init__(self, job, seed, train_rows, *, starts=None, device="cuda"):
+    def __init__(self, job, seed, train_rows, *, starts=None, device="cuda",
+                 initialization="scratch", train_epochs=100, collection_batch=16,
+                 ppo_update_instances=None, ppo_step_chunk_size=64, ppo_epochs=3):
         self.name = job.split("-")[0]
+        if initialization != "scratch":
+            raise ValueError("the EV training recipe requires random initialization")
+        if train_epochs <= 0:
+            raise ValueError("train_epochs must be positive")
+        self.fixed_update_instances = ppo_update_instances is not None
+        if ppo_update_instances is None:
+            ppo_update_instances = 4
+        if (min(collection_batch, ppo_update_instances, ppo_step_chunk_size, ppo_epochs) <= 0
+                or collection_batch % ppo_update_instances):
+            raise ValueError("positive PPO dimensions and equally sized instance minibatches are required")
+        self.collection_batch = collection_batch
+        self.ppo_update_instances = ppo_update_instances
+        self.soft_end_epoch = 50  # explicit in the frozen Cus100 Chen configuration
         self.seed = seed
         self.device = device
         self.train_rows = train_rows
@@ -46,17 +61,17 @@ class EVTrainer:
         self.module = native({"lin": "EVRPTW_RL.train", "chen": "DRL_TS.train", "terran": "TERRAN.trainer"}[self.name])
         self.module.set_seed(seed)
         self.eval_module = native({"lin":"EVRPTW_RL.eval", "chen":"DRL_TS.eval", "terran":"TERRAN.eval_stage2"}[self.name])
-        self.epoch_limit = 100
+        self.epoch_limit = train_epochs
         if self.name == "terran":
             self.cfg = self.module.load_config(TEAM/"EVRPTW_Benchmark/Reinforcement_Learning/TERRAN/configs/cus100_terran.yaml")
             self.cfg["objective"] = OBJ.copy()
             self.cfg["env"].update(matrix_mode="canonical", charging_mode="station_power_full")
             self.horizon = 444 if self.size == 100 else 4 * (1+self.size+self.size//10)
-            self.cfg["training"].update(epochs=100, n_traj=self.starts, rollout_steps=self.horizon, num_minibatches=4,
-                                        ppo_update_epochs=3, ppo_step_chunk_size=64, gradient_accumulation_steps=1)
+            self.cfg["training"].update(epochs=train_epochs, n_traj=self.starts, rollout_steps=self.horizon, num_minibatches=collection_batch // ppo_update_instances,
+                                        ppo_update_epochs=ppo_epochs, ppo_step_chunk_size=ppo_step_chunk_size, gradient_accumulation_steps=1)
             self.cfg["training"].update(self.module.resolve_critic_stability_config(self.cfg["training"]))
             self.cfg["data"].update(num_customers=self.size, num_charging_stations=self.charging_stations, async_instance_prefetch=False)
-            self.cfg["training"]["num_envs_per_gpu"] = 16
+            self.cfg["training"]["num_envs_per_gpu"] = collection_batch
             self.cfg["evaluation"].update(eval_batch_size=1,eval_n_traj=self.starts)
             self.policy = self.module.Agent(**self.cfg["model"],device=device).to(device)
             self.optimizer = self.module.build_adamw_optimizer(self.policy.parameters(),learning_rate=1e-4,weight_decay=0.,eps=1e-5)
@@ -68,7 +83,7 @@ class EVTrainer:
             a.batch_size = 32
             a.scale = f"Cus{self.size}"
             a.objective = OBJ.copy()
-            a.epochs = 100
+            a.epochs = train_epochs
             if self.name == "lin":
                 self.module._configure_station_auxiliary(a)
                 self.policy = self.module.EVRPTWRLPolicy(embedding_dim=a.embedding_dim, structure2vec_rounds=a.structure2vec_rounds,
@@ -88,11 +103,11 @@ class EVTrainer:
         self.scheduler = torch.optim.lr_scheduler.LambdaLR(self.optimizer, lambda _: 1.0)
         self.config = dict(method=self.name, public_distance="customer_routes_v2",
                            validation_horizon=(180 if self.name=="terran" else 666) if self.size==100 else "size-scaled",
-                           chen_stages={"soft":[1,50],"hard":[51,100]} if self.name=="chen" else None,
+                           chen_stages={"soft":[1,self.soft_end_epoch],"hard":[self.soft_end_epoch+1,train_epochs]} if self.name=="chen" else None,
                            baseline_probe_sampler="train-only seeded no-replacement generation, extra exposures reported separately" if self.baseline is not None else None,
                            source="09ffe9dba09f9c21c70be3590e721b0a605ffec4",
                            init="random", optimizer="AdamW", lr=self.optimizer.param_groups[0]["lr"],
-                           weight_decay=self.optimizer.param_groups[0]["weight_decay"], seed=seed, epochs=100,
+                           weight_decay=self.optimizer.param_groups[0]["weight_decay"], seed=seed, epochs=train_epochs,
                            scheduler="constant", train_starts=self.starts, eval_seed_base=5678, objective=OBJ,
                            trainer_config=self.cfg if self.name=="terran" else {k:v for k,v in vars(self.args).items() if isinstance(v,(int,float,str,bool))})
 
@@ -173,7 +188,7 @@ class EVTrainer:
 
     def _reinforce(self, tasks, instances, epoch, step):
         a = self.args
-        soft = self.name=="chen" and epoch<=50
+        soft = self.name=="chen" and epoch<=self.soft_end_epoch
         envs = self._envs(instances,soft)
         kw = dict(soft_constraints=soft,capacity_penalty=a.capacity_penalty,time_penalty=a.time_penalty,
                   energy_penalty=a.energy_penalty,**self.module._soft_violation_kwargs(a)) if self.name=="chen" else dict(station_visit_penalty=a.station_visit_penalty)
@@ -217,7 +232,15 @@ class EVTrainer:
         grad,delta=self._optimizer_step()
         native_trunc=np.stack([env.unwrapped.truncated for env in envs]).astype(bool)
         horizon_trunc=actor.rollout_budget_exhausted.detach().cpu().numpy().astype(bool)
+        # The actor sees the uncentered native cost before the EMA or frozen rollout baseline.
+        actor_cost = float(actor.training_cost.detach().mean(dim=-1).mean())
+        components = {key: float(value.detach().double().mean(dim=-1).mean())
+                      for key, value in actor.training_cost_components.items()}
+        components.update(reinforce_loss=float(loss.detach()), actor_cost=actor_cost,
+                          baseline_cost=float(baseline.detach().mean()), log_likelihood=float(actor.log_likelihood.detach().mean()))
         return dict(optimizer_steps=1,grad_norm=grad,parameter_delta=delta,loss=float(loss.detach()),
+                    loss_weight=len(instances),reward=-actor_cost,reward_weight=len(instances),
+                    loss_components=components,
                     truncated=int((native_trunc|horizon_trunc).sum()),native_truncated=int(native_trunc.sum()),
                     rollout_budget_exhausted=int(horizon_trunc.sum()),truncation_overlap=int((native_trunc&horizon_trunc).sum()),
                     trajectories=int(actor.rollout_budget_exhausted.numel()),
@@ -230,6 +253,9 @@ class EVTrainer:
         if step != self.training_step:
             raise ValueError(f"expected complete update {self.training_step}, received {step}")
         self.stage="input"
+        if self.name == "terran" and len(rows) > self.collection_batch:
+            raise ValueError("TERRAN training input exceeds configured rollout collection batch")
+        learning_rate = self.optimizer.param_groups[0]["lr"]
         self.stationary_probes = []
         ids=[r["instance_id"] for r in rows]
         if len(set(ids))!=len(rows): raise ValueError("duplicate training instance in update")
@@ -248,18 +274,20 @@ class EVTrainer:
                 elif self.training_step>self.args.ema_warmup_steps and self.training_step%self.args.baseline_eval_interval==0:
                     stats.update(self._pair(False))
             if self.name=="chen" and (self.training_step-self.probe_phase_start)%self.args.batches_per_epoch==0:
-                stats.update(self._pair(epoch<=50))
+                stats.update(self._pair(epoch<=self.soft_end_epoch))
         if self.stationary_probes:
             stats["stationary_gradient_probes"] = self.stationary_probes
+        stats["stage"] = stats["train_stage"]
+        stats["learning_rate"] = learning_rate
         stats["instance_ids"]=ids
         return stats
 
     def end_epoch(self,epoch):
         extra={}
-        if self.name=="chen" and epoch in (50,100):
+        if self.name=="chen" and epoch in (self.soft_end_epoch, self.epoch_limit):
             with public_distance_contract():
                 if self.last_pair_step!=self.training_step:
-                    extra=self._pair(epoch==50)
+                    extra=self._pair(epoch==self.soft_end_epoch)
             self.probe_phase_start=self.training_step
         self.scheduler.step()
         return extra
@@ -303,5 +331,5 @@ class EVTrainer:
                     served=case["served"], horizon=horizon)
 
 
-def build(job,seed,train_rows):
-    return EVTrainer(job,seed,train_rows)
+def build(job,seed,train_rows, **options):
+    return EVTrainer(job,seed,train_rows, **options)

@@ -62,13 +62,15 @@ def prepare(task, model, view):
 
 
 class RoadModel:
-    def __init__(self, name, view, amp_scale, lr, fp32_train, stable=False, compare_logits=False):
+    def __init__(self, name, view, amp_scale, lr, fp32_train, stable=False, compare_logits=False, initialization="transfer"):
         self.fp32_train = fp32_train
         self.check_inputs = False
         self.name = name
         self.view = view
         self.mat = name == "matnet-radar"
-        ckpt = checkpoint(name, view)
+        if initialization not in ("scratch", "transfer"):
+            raise ValueError(f"unknown initialization {initialization}")
+        ckpt = checkpoint(name, view) if initialization == "transfer" else None
         if self.mat:
             src = SOURCES / "RADAR/Matnet_radar"
             sys.path[:0] = [str(src / "acvrp"), str(src)]
@@ -80,7 +82,8 @@ class RoadModel:
                         qkv_dim=32,sqrt_qkv_dim=32**.5,head_num=8,logit_clipping=10,
                         ff_hidden_dim=512,ms_hidden_dim=16,ms_layer1_init=.5**.5,ms_layer2_init=.25,
                         eval_type="argmax",one_hot_seed_cnt=100)
-            self.policy.load_state_dict(torch.load(ckpt, map_location="cpu", weights_only=True)["model_state_dict"],strict=True)
+            if ckpt is not None:
+                self.policy.load_state_dict(torch.load(ckpt, map_location="cpu", weights_only=True)["model_state_dict"],strict=True)
             self.policy.cuda()
             self.optimizer = torch.optim.Adam(self.policy.parameters(),lr=4e-4,weight_decay=1e-6)
         else:
@@ -95,11 +98,24 @@ class RoadModel:
             self.augment = StateAugmentation(augment_fn="dihedral8",no_aug_coords=False)
             self.env = (RCVRPEnv if view=="cvrp" else RMTVRPEnv)(generator_params={"num_loc":100},check_solution=False)
             self.starts = 101 if view=="cvrp" else 100
-            self.learner = RRNet.load_from_checkpoint(str(ckpt),map_location="cpu",
-                                            strict=False,load_baseline=False,weights_only=False)
-            self.policy = self.learner.policy
-            state = torch.load(ckpt,map_location="cpu",weights_only=False)["state_dict"]
-            self.policy.load_state_dict({k.removeprefix("policy."):v for k,v in state.items() if k.startswith("policy.")},strict=True)
+            if ckpt is None:
+                # Use the actual upstream experiment YAML, including the RADAR encoder selection.
+                from omegaconf import OmegaConf
+                experiment = "rrnet.yaml" if name == "rrnco" else "rradar_coords_mm.yaml"
+                cfg = OmegaConf.to_container(OmegaConf.load(src / "configs/experiment" / experiment), resolve=False)["model"]
+                policy_kwargs = dict(cfg["policy"])
+                policy_kwargs.pop("_target_")
+                policy_kwargs.pop("env_name")  # RRNet supplies the name of the real problem-view environment.
+                self.learner = RRNet(self.env, policy_kwargs=policy_kwargs, baseline="shared",
+                                     no_aug_coords=cfg["no_aug_coords"], batch_size=cfg["batch_size"],
+                                     optimizer_kwargs=cfg["optimizer_kwargs"])
+                self.policy = self.learner.policy
+            else:
+                self.learner = RRNet.load_from_checkpoint(str(ckpt),map_location="cpu",
+                                                strict=False,load_baseline=False,weights_only=False)
+                self.policy = self.learner.policy
+                state = torch.load(ckpt,map_location="cpu",weights_only=False)["state_dict"]
+                self.policy.load_state_dict({k.removeprefix("policy."):v for k,v in state.items() if k.startswith("policy.")},strict=True)
             self.policy.cuda()
             self.decoder_source = src/"rrnco/models/decoder.py"
             if stable:
@@ -165,6 +181,8 @@ class RoadModel:
         if train:
             self.learner.calculate_loss(state,td,out,unbatchify(out["normalized_reward"],self.starts),
                                         unbatchify(out["log_likelihood"],self.starts))
+            self.last_loss_components = {k: float(out[k].detach() if torch.is_tensor(out[k]) else out[k])
+                                         for k in ("reinforce_loss", "bl_loss")}
         actions = unbatchify(out["actions"],(aug,self.starts)).reshape(n,-1,out["actions"].shape[-1])
         metres = -unbatchify(out["reward"],(aug,self.starts)).reshape(n,-1)
         return actions.detach(),metres.detach(),out.get("loss")
@@ -308,6 +326,8 @@ def verified_adam_step(runner, grad_norm):
 
 def one_update(runner, entries, microbatch, acc, train, all_replays, *, record_actions=False):
     logs=[]
+    losses=[]
+    components=[]
     torch.cuda.reset_peak_memory_stats()
     started=clock()
     data_seconds=0.
@@ -327,6 +347,8 @@ def one_update(runner, entries, microbatch, acc, train, all_replays, *, record_a
         rollout_seconds+=clock()-t0
         if train:
             runner.scaler.scale(loss/acc).backward()
+            losses.append(float(loss.detach()))
+            components.append(dict(reinforce_loss=losses[-1]) if runner.mat else runner.last_loss_components)
         logs.append((tasks,group,actions.cpu(),metres.cpu()))
     stats={}
     if train:
@@ -341,7 +363,9 @@ def one_update(runner, entries, microbatch, acc, train, all_replays, *, record_a
                  if p.grad is not None and not torch.isfinite(p.grad).all()]
             raise GradientOverflow(dict(nonfinite_gradient_tensors=bad,actions_sha256=action_digest(logs),
                                         source_instances=len(entries),trajectories=len(entries)*runner.starts)) from exc
-        stats.update(verified_adam_step(runner,grad),loss=float(loss.detach()))
+        stats.update(verified_adam_step(runner,grad), loss=math.fsum(losses)/acc,
+                     loss_components={k: math.fsum(d[k] for d in components)/acc for k in components[0]},
+                     reward=-sum(float(metres.double().mean(-1).sum()) for _,_,_,metres in logs)/len(entries))
         if "finite_zero_gradient_update" in stats:
             ranges=torch.cat([cost.amax(-1)-cost.amin(-1) for _,_,_,cost in logs])
             stats["finite_zero_gradient_update"].update(instances=len(entries),equal_road_reward_instances=int((ranges==0).sum()),

@@ -27,10 +27,12 @@ def reproducible_cuda():
 
 class Adapter:
     def __init__(self, model, view, size=100, starts=None, batch=None, amp_scale=.5, fp32_train=False,
-                 fp32_from_step=None):
+                 fp32_from_step=None, initialization="transfer", train_epochs=30):
         self.model, self.view, self.size = model, view, size
         self.microbatch = batch or (16 if model == "rrnco" else 32)
-        self.runner = measured.RoadModel(model, view, amp_scale, None, fp32_train, stable=model=="rrnco-radar")
+        self.initialization = initialization
+        self.runner = measured.RoadModel(model, view, amp_scale, None, fp32_train, stable=model=="rrnco-radar",
+                                         initialization=initialization)
         self.starts = starts or (size + int(model!="matnet-radar" and view=="cvrp"))
         self.runner.starts = self.starts
         self.stage = "initialization"
@@ -44,16 +46,21 @@ class Adapter:
         else:
             self.runner.env = type(self.runner.env)(generator_params={"num_loc":size},check_solution=False)
             milestones = [floor(30*180/200+.5),floor(30*195/200+.5)]
+        if initialization == "scratch":
+            milestones = [2001,2101] if self.runner.mat else [180,195]
         self.scheduler = torch.optim.lr_scheduler.MultiStepLR(self.runner.optimizer,milestones=milestones,gamma=.1)
         self.milestones = milestones
-        weight=measured.checkpoint(model,view)
-        self.config=dict(model=model,view=view,customers=size,author_checkpoint=str(weight),
-                         weight_sha256=measured.file_hash(weight),
-                         initialization="published policy weights; fresh Adam",optimizer="Adam",
+        weight=measured.checkpoint(model,view) if initialization == "transfer" else None
+        self.config=dict(model=model,view=view,customers=size,author_checkpoint=str(weight) if weight else None,
+                         weight_sha256=measured.file_hash(weight) if weight else None,
+                         initialization=initialization,optimizer="Adam",
+                         reward_definition=("negative native directed-road distance / instance maximum arc (dimensionless); no penalty"
+                                            if self.runner.mat else "negative directed-road distance (metres); no penalty"),
                          lr=self.runner.optimizer.param_groups[0]["lr"],weight_decay=1e-6,
                          starts=self.starts,validation_augmentations=1 if self.runner.mat else 8,
                          validation_decode="greedy",train_decode="sampling",microbatch=self.microbatch,
-                         full_epoch_count=30,lr_schedule="MultiStepLR end of epoch, gamma=.1; nearest source milestone at 30 epochs",
+                         full_epoch_count=train_epochs,lr_schedule=("MultiStepLR, gamma=.1; absolute author epochs"
+                         if initialization=="scratch" else "MultiStepLR end of epoch, gamma=.1; nearest source milestone at 30 epochs"),
                          milestones=milestones,deterministic_algorithms=torch.are_deterministic_algorithms_enabled(),
                          cublas_workspace=os.environ.get("CUBLAS_WORKSPACE_CONFIG"),amp_scale_initial=None if self.runner.mat else amp_scale,
                          precision="float32" if self.runner.mat or fp32_train else "float16 mixed",
@@ -121,6 +128,7 @@ class Adapter:
                     grad_norm=rec["grad_norm"],parameter_delta=rec["sample_parameter_delta"],
                     truncated=0,trajectories=len(rows)*self.starts,starts=self.starts,
                     microbatch=micro,accumulation=acc,effective_batch=len(rows),
+                    stage="train", loss_weight=len(rows), reward=rec["reward"], loss_components=rec["loss_components"],
                     training_augmentations=1,loss=rec["loss"],update_seconds=rec["seconds"]+rec["replay_seconds"],
                     feasible=sum(r["native_winner_feasible"] for r in details),
                     max_reward_error_m=max(r["max_reward_error_m"] for r in details),
@@ -150,11 +158,13 @@ class Adapter:
     def state_dict(self):
         return dict(policy=self.runner.policy.state_dict(),optimizer=self.runner.optimizer.state_dict(),
                     scheduler=self.scheduler.state_dict(),scaler=self.runner.scaler.state_dict(),
-                    model=self.model,view=self.view,size=self.size,starts=self.starts,
+                    model=self.model,view=self.view,size=self.size,starts=self.starts,initialization=self.initialization,
                     microbatch=self.microbatch,milestones=self.milestones,stable_training=self.stable_training,
                     fp32_training=self.runner.fp32_train)
 
     def load_state_dict(self,state):
+        if state.get("initialization","transfer") != self.initialization:
+            raise ValueError("checkpoint initialization differs")
         expected=(self.model,self.view,self.size,self.starts,self.microbatch,self.milestones)
         actual=tuple(state[k] for k in ("model","view","size","starts","microbatch","milestones"))
         if actual!=expected:
@@ -173,9 +183,11 @@ class Adapter:
         return dict(completed_epoch=epoch,lr_next_epoch=self.runner.optimizer.param_groups[0]["lr"],
                     scheduler_milestones=self.milestones)
 
-def build(job,seed,train_rows):
+def build(job,seed,train_rows,*,initialization="transfer", train_epochs=None):
     model,view=job.rsplit("-",1)
     reproducible_cuda()
     torch.set_num_threads(1)
     torch.set_float32_matmul_precision("medium")
-    return Adapter(model,view,fp32_from_step=896 if job=="rrnco-cvrp" else None)
+    budget = train_epochs if train_epochs is not None else (1000 if initialization=="scratch" else 30)
+    return Adapter(model,view,fp32_from_step=896 if job=="rrnco-cvrp" else None,
+                   initialization=initialization,train_epochs=budget)

@@ -18,11 +18,12 @@ import numpy as np
 import torch
 
 ROOT = Path(__file__).resolve().parents[2]
-TEAM = ROOT / ".deps/learning/EVRPTW_DB_ICLR"
+DEPS = Path(os.environ.get("EVB_DEPS", ROOT / ".deps")).resolve()
+TEAM = DEPS / "learning/EVRPTW_DB_ICLR"
 PACKAGE = "EVRPTW_Benchmark.Reinforcement_Learning"
 OUT = ROOT / "outputs/cus100-2080ti"
 OBJ = {"mode": "distance", "objective_distance_source": "distance_matrix_km"}
-os.environ.setdefault("EVRPTWD_READER", str(ROOT / ".deps/learning/EVRPTW-D-HF"))
+os.environ.setdefault("EVRPTWD_READER", str(DEPS / "learning/EVRPTW-D-HF"))
 sys.path[:0] = [str(ROOT), str(TEAM), str(TEAM / "EVRPTW_Core")]
 from learning.ev.smoke import as_legacy
 from replay import InvalidRoute, evaluate

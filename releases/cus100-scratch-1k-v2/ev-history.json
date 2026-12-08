@@ -1,0 +1,291 @@
+{
+  "jobs": {
+    "lin-evrptw": {
+      "job": "lin-evrptw",
+      "host": "NPG5",
+      "initialization": "random",
+      "last": {
+        "file": "/data/Maojie/EVRPTW_DB/EVRPTW-B-cus100-2080ti/outputs/campaign-v1/jobs/lin-evrptw/last.pt",
+        "sha256": "de13d02858a66f81cd1073d813e1388cda1410297c633e5afade414072e583fc",
+        "cursor": {
+          "epoch": 101,
+          "offset": 0,
+          "step": 31300,
+          "phase": "train"
+        },
+        "state_keys": [
+          "baseline",
+          "baseline_generation",
+          "baseline_ids",
+          "config",
+          "ema",
+          "last_pair_step",
+          "model",
+          "optimizer",
+          "probe_phase_start",
+          "scheduler",
+          "training_step"
+        ],
+        "rng_fields": [
+          "python",
+          "numpy",
+          "torch_cpu",
+          "torch_cuda_all"
+        ]
+      },
+      "saved_validation_checkpoints": 55,
+      "periodic_checkpoints_available": {
+        "50": {
+          "weight_sha256": "45b332b819e0f99a4f2390a0d97b3db095a1e2faba235997600cde16d8c0e118",
+          "inputs": 300,
+          "feasible": 300,
+          "mean_km": 3912.388678838059
+        },
+        "100": {
+          "weight_sha256": "a314bd71450e952207e0d12d487fa4cd86a666f7245dc2b0ab84c3c62cec35de",
+          "inputs": 300,
+          "feasible": 300,
+          "mean_km": 3912.388678838059
+        }
+      },
+      "source_dispatch_commits": [
+        "a6a6a66b1fda2003e2b1b738ad54fb77988aa777"
+      ],
+      "epochs": 100,
+      "exposures": 1000000,
+      "update_cycles": 31300,
+      "logged_loss": 31300,
+      "logged_actor_reward_or_prebaseline_cost": 0,
+      "stages": [
+        "ema",
+        "frozen"
+      ],
+      "logged_update_fields": [
+        "actor_success",
+        "baseline_p",
+        "baseline_probe_ids",
+        "baseline_replaced",
+        "baseline_trajectories",
+        "baseline_truncated",
+        "grad_norm",
+        "instance_ids",
+        "loss",
+        "native_truncated",
+        "optimizer_steps",
+        "parameter_delta",
+        "replay_feasible",
+        "rollout_budget_exhausted",
+        "train_stage",
+        "trajectories",
+        "truncated",
+        "truncation_overlap"
+      ],
+      "resume_eligible": false,
+      "reason": "No stored raw pre-baseline/unnormalized actor reward for the prefix. Scalar loss, gradient norm, success counts and best validation routes do not recover the individual actor rewards. Start a new run from seed 1234.",
+      "archive": {
+        "npg6": "/data/Maojie/EVRPTW_DB/delivery/cus100-scratch-1k-v2/NPG5-Lin-campaign-v1.tar",
+        "bytes": 368998400,
+        "sha256": "4d5161a17e4929f3fe1a9267189ffbba654aee201c257a65177ebfc8746732bd"
+      }
+    },
+    "terran-evrptw": {
+      "job": "terran-evrptw",
+      "host": "A6000",
+      "initialization": "random",
+      "last": {
+        "file": "/data/Maojie/EVRPTW_DB/EVRPTW-B-cus100-2080ti/outputs/campaign-v1/jobs/terran-evrptw/last.pt",
+        "sha256": "58817e5b71486bb403217fc706e397bcb409131104432f454a720751568af023",
+        "cursor": {
+          "epoch": 101,
+          "offset": 0,
+          "step": 62500,
+          "phase": "train"
+        },
+        "state_keys": [
+          "baseline",
+          "baseline_generation",
+          "baseline_ids",
+          "config",
+          "ema",
+          "last_pair_step",
+          "model",
+          "optimizer",
+          "probe_phase_start",
+          "scheduler",
+          "training_step"
+        ],
+        "rng_fields": [
+          "python",
+          "numpy",
+          "torch_cpu",
+          "torch_cuda_all"
+        ]
+      },
+      "saved_validation_checkpoints": 55,
+      "periodic_checkpoints_available": {
+        "50": {
+          "weight_sha256": "cf35c4b9ba7dff16682bacff7a6a7ce8001ab95aaca25be599f4c9ffeccf4a7b",
+          "inputs": 300,
+          "feasible": 300,
+          "mean_km": 97.02540126876444
+        },
+        "100": {
+          "weight_sha256": "08effaaeba20a45bd27eb93135e7fc693a541360f51a1647ee4a702cae0b2b73",
+          "inputs": 300,
+          "feasible": 300,
+          "mean_km": 93.44353402520191
+        }
+      },
+      "source_dispatch_commits": [
+        "a6a6a66b1fda2003e2b1b738ad54fb77988aa777",
+        "a6a6a66b1fda2003e2b1b738ad54fb77988aa777",
+        "6174d57108b1e7f66d2d5b50c7542f4ab97cedb6"
+      ],
+      "epochs": 100,
+      "exposures": 1000000,
+      "update_cycles": 62500,
+      "logged_loss": 62500,
+      "logged_actor_reward_or_prebaseline_cost": 0,
+      "stages": [
+        "ppo"
+      ],
+      "logged_update_fields": [
+        "actor_success",
+        "grad_norm",
+        "grad_norm_min",
+        "instance_ids",
+        "loss",
+        "min_parameter_delta",
+        "native_truncated",
+        "optimizer_steps",
+        "parameter_delta",
+        "ppo_epochs",
+        "ppo_minibatches",
+        "replay_feasible",
+        "rollout_budget_exhausted",
+        "stationary_gradient_probes",
+        "train_stage",
+        "trajectories",
+        "trajectory_steps_max",
+        "truncated",
+        "truncation_overlap",
+        "update_trajectory_reuses"
+      ],
+      "resume_eligible": false,
+      "reason": "No stored raw pre-baseline/unnormalized actor reward for the prefix. Scalar loss, gradient norm, success counts and best validation routes do not recover the individual actor rewards. Start a new run from seed 1234.",
+      "archive": {
+        "npg6": "/data/Maojie/EVRPTW_DB/delivery/cus100-scratch-1k-v2/A6000-TERRAN-campaign-v1.tar",
+        "bytes": 1554544640,
+        "sha256": "4b4dbf4b033e96d4b0570b3a194ef347ff88b4fea663f7fcd66de2e4f39cffa4"
+      }
+    },
+    "chen-evrptw": {
+      "job": "chen-evrptw",
+      "host": "NPG6",
+      "initialization": "random",
+      "last": {
+        "file": "/data/Maojie/EVRPTW_DB/EVRPTW-B-cus100-2080ti/outputs/campaign-v1/jobs/chen-evrptw/last.pt",
+        "sha256": "b8b59381f8c18ce0bd961a658dbd232df3a23524b69ca724703605ecbdfdc85a",
+        "cursor": {
+          "epoch": 101,
+          "offset": 0,
+          "step": 31300,
+          "phase": "train"
+        },
+        "state_keys": [
+          "baseline",
+          "baseline_generation",
+          "baseline_ids",
+          "config",
+          "ema",
+          "last_pair_step",
+          "model",
+          "optimizer",
+          "probe_phase_start",
+          "scheduler",
+          "training_step"
+        ],
+        "rng_fields": [
+          "python",
+          "numpy",
+          "torch_cpu",
+          "torch_cuda_all"
+        ]
+      },
+      "saved_validation_checkpoints": 55,
+      "periodic_checkpoints_available": {
+        "50": {
+          "weight_sha256": "6da5162d830d1d79e2bd94a82ef095dac444f63dac4caefd78de3a018732f293",
+          "inputs": 300,
+          "feasible": 300,
+          "mean_km": 157.91895857305565
+        },
+        "100": {
+          "weight_sha256": "eb069a141c7e0aa9a35c15c48d45706a23a5c47188dedaf16e1f481f75a4cd2a",
+          "inputs": 300,
+          "feasible": 300,
+          "mean_km": 92.23935172521097
+        }
+      },
+      "source_dispatch_commits": [
+        "a6a6a66b1fda2003e2b1b738ad54fb77988aa777"
+      ],
+      "epochs": 100,
+      "exposures": 1000000,
+      "update_cycles": 31300,
+      "logged_loss": 31300,
+      "logged_actor_reward_or_prebaseline_cost": 0,
+      "stages": [
+        "hard",
+        "soft"
+      ],
+      "logged_update_fields": [
+        "actor_success",
+        "baseline_p",
+        "baseline_probe_ids",
+        "baseline_replaced",
+        "baseline_trajectories",
+        "baseline_truncated",
+        "grad_norm",
+        "instance_ids",
+        "loss",
+        "native_truncated",
+        "optimizer_steps",
+        "parameter_delta",
+        "replay_feasible",
+        "rollout_budget_exhausted",
+        "train_stage",
+        "trajectories",
+        "truncated",
+        "truncation_overlap"
+      ],
+      "resume_eligible": false,
+      "reason": "No stored raw pre-baseline/unnormalized actor reward for the prefix. Scalar loss, gradient norm, success counts and best validation routes do not recover the individual actor rewards. Start a new run from seed 1234."
+    }
+  },
+  "native_EV_commit": "09ffe9dba09f9c21c70be3590e721b0a605ffec4",
+  "historical_manifest_sha256": "3a537b957a6968ba7d31299de453baf9d00974635c17c26b85c68505b02bd2c0",
+  "dispatch_sha256": "c0cf83e70ae04ab4224b34b7f4de76a0e867e5d158c3c34f4215241e7c431f96",
+  "chen_frozen_soft_last_epoch": 50,
+  "chen_new_eligible_epochs": [
+    100,
+    150,
+    200,
+    250,
+    300,
+    350,
+    400,
+    450,
+    500,
+    550,
+    600,
+    650,
+    700,
+    750,
+    800,
+    850,
+    900,
+    950,
+    1000
+  ]
+}

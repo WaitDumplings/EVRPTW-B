@@ -13,7 +13,7 @@ from learning.pomo_cvrp_smoke import scaled_coordinates
 class PomoRunner:
     model_name = "pomo"
 
-    def __init__(self, deps, view, device, *, customers=100, starts=None):
+    def __init__(self, deps, view, device, *, customers=100, starts=None, initialization="transfer"):
         starts = customers if starts is None else starts
         if not 2 <= starts <= customers:
             raise ValueError("POMO requires 2..customer_count distinct starts")
@@ -32,9 +32,14 @@ class PomoRunner:
         self.model = CVRPModel(embedding_dim=128, sqrt_embedding_dim=math.sqrt(128),
                                encoder_layer_num=6, qkv_dim=16, head_num=8, logit_clipping=10,
                                ff_hidden_dim=512, eval_type="argmax").to(device)
-        with torch.serialization.safe_globals([set]):
-            weights = torch.load(self.checkpoint, map_location="cpu", weights_only=True)
-        self.model.load_state_dict(weights["model_state_dict"], strict=True)
+        if initialization == "transfer":
+            with torch.serialization.safe_globals([set]):
+                weights = torch.load(self.checkpoint, map_location="cpu", weights_only=True)
+            self.model.load_state_dict(weights["model_state_dict"], strict=True)
+        elif initialization != "scratch":
+            raise ValueError(f"unknown initialization {initialization}")
+        else:
+            self.checkpoint = None
         self.optimizer = torch.optim.Adam(self.model.parameters(), lr=1e-4, weight_decay=1e-6)
         self.config = dict(author_batch=64, lr=1e-4, optimizer="Adam", weight_decay=1e-6,
                            training_precision="float32", starts=starts, validation_augment=8,

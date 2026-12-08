@@ -20,7 +20,7 @@ from replay import evaluate
 from runtime import file_hash, load_view, write_json
 
 
-def check_batch(tasks, entries, sequences, rewards, scales):
+def check_batch(tasks, entries, sequences, rewards, scales, *, best_feasible=False):
     """Independently check every candidate's raw-unit reward and feasibility.
     Replay the model's winner for each instance with the shared CPU evaluator.
     """
@@ -60,7 +60,7 @@ def check_batch(tasks, entries, sequences, rewards, scales):
                 begin = np.maximum(arrival,ready[node])
                 legal &= np.where(depot,arrival<=vehicle["operating_window_s"][1]+1e-8,begin<=due[node]+1e-8)
                 clock = np.where(depot, vehicle["operating_window_s"][0], begin+service[node])
-        best = int(reward.argmax())
+        best = int(np.where(legal, raw_cost, np.inf).argmin()) if best_feasible else int(reward.argmax())
         routes, route = [], [0]
         for node in path[best,1:]:
             if node:

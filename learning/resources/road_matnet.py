@@ -59,6 +59,7 @@ def original_update(runner, entries, microbatch, acc, train, all_replays):
     read_s = 0.
     rollout_s = 0.
     loss_sum = 0.
+    raw_reward_sum = 0.
     for i in range(acc):
         group = entries[i*microbatch:(i+1)*microbatch]
         tick = clock()
@@ -82,6 +83,7 @@ def original_update(runner, entries, microbatch, acc, train, all_replays):
             metres = native_cost * units[:,None]
             assert abs(float(native_cost.min(1).values.mean()) - score) < 1e-5
             loss_sum += loss
+            raw_reward_sum -= float(native_cost.detach().double().mean(1).sum())
         rollout_s += clock()-tick
         logs.append((tasks,group,seq.detach().cpu(),metres.detach().cpu()))
     end = clock()
@@ -92,4 +94,5 @@ def original_update(runner, entries, microbatch, acc, train, all_replays):
     return dict(batch=microbatch,accumulation=acc,instances=len(entries),seconds=end-start,
                 rollout_seconds=rollout_s,read_seconds=read_s,replay_seconds=time.perf_counter()-end,
                 grad_norm=author.optimizer.norm,sample_parameter_delta=author.optimizer.delta,
-                loss=loss_sum/acc,instances_detail=records,**peaks)
+                loss=loss_sum/acc, loss_components={"reinforce_loss": loss_sum/acc},
+                reward=raw_reward_sum/len(entries), instances_detail=records, **peaks)
