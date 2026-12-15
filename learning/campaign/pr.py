@@ -9,6 +9,7 @@ from adapters.paths import DEPS
 from learning.resources.pomo_batch import PomoRunner
 from learning.resources.pomo_rf_measure import check_batch
 from learning.resources.rf_batch import RfRunner
+from learning.campaign.rf_recovery import effective_batch
 from runtime import file_hash, load_view
 
 
@@ -109,19 +110,26 @@ class Trainer:
             raise ValueError(f"invalid optimizer boundary: {len(rows)} rows, step {step}, state {self.training_updates}")
         groups=[rows[i:i+self.microbatch] for i in range(0,len(rows),self.microbatch)]
         lr=self.runner.optimizer.param_groups[0]["lr"]
-        stats=[]
-        solved=[]
-        for part,group in enumerate(groups):
-            cases,update=self._batch(group,True,part,len(groups),len(group)/len(rows))
-            if any(case["feasible_candidates"]!=self.starts for case in cases):
-                raise ValueError("native training produced an infeasible candidate")
-            if not math.isfinite(update["loss"]):
-                raise ValueError("nonfinite training loss")
-            should_step=part+1==len(groups)
-            if update.get("optimizer_step",True)!=should_step:
-                raise RuntimeError("premature optimizer step")
-            solved.extend(cases)
-            stats.append(update)
+        def collect():
+            stats=[]
+            solved=[]
+            for part,group in enumerate(groups):
+                cases,update=self._batch(group,True,part,len(groups),len(group)/len(rows))
+                if any(case["feasible_candidates"]!=self.starts for case in cases):
+                    raise ValueError("native training produced an infeasible candidate")
+                if not math.isfinite(update["loss"]):
+                    raise ValueError("nonfinite training loss")
+                should_step=part+1==len(groups)
+                if update.get("optimizer_step",True)!=should_step:
+                    raise RuntimeError("premature optimizer step")
+                solved.extend(cases)
+                stats.append(update)
+            return stats,solved
+        recovery = None
+        if self.normalizer is None:
+            stats,solved=collect()
+        else:
+            (stats,solved),recovery=effective_batch(self,rows,collect)
         finish=stats[-1]
         if not all(math.isfinite(finish[k]) and finish[k]>0 for k in ("grad_norm","parameter_delta")):
             raise FloatingPointError(f"invalid complete optimizer update {finish}")
@@ -133,7 +141,7 @@ class Trainer:
         if self.normalizer is not None:
             components = {k: math.fsum(x[k]*len(g)/len(rows) for x,g in zip(stats,groups))
                           for k in ("reinforce_loss","bl_loss")}
-        return dict(instance_ids=[x["instance_id"] for x in solved],optimizer_steps=1,
+        receipt = dict(instance_ids=[x["instance_id"] for x in solved],optimizer_steps=1,
                     stage="train", learning_rate=lr, reward=math.fsum(x["reward"]*len(g)/len(rows) for x,g in zip(stats,groups)),
                     loss_components=components, loss_weight=len(rows),
                     grad_norm=finish["grad_norm"],parameter_delta=finish["parameter_delta"],loss=loss,
@@ -142,6 +150,9 @@ class Trainer:
                     replayed_instances=len(solved),feasible_candidates=sum(x["feasible_candidates"] for x in solved),
                     max_reward_error_m=max(x["max_reward_error_m"] for x in solved),
                     distance_sum_m=sum(x["replay"]["distance_m"] for x in solved))
+        if recovery is not None:
+            receipt["precision_retries"] = recovery
+        return receipt
 
     def validate(self, row, seed):
         # Outer driver isolates RNG and applies the prescribed per-instance seed.

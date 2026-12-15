@@ -9,6 +9,7 @@ import torch
 
 from learning.pomo_cvrp_smoke import scaled_coordinates
 from learning.rf.run import CheckpointUnpickler
+from learning.campaign.rf_recovery import record_forward, check_unscaled_gradients
 
 
 class RfRunner:
@@ -151,12 +152,16 @@ class RfRunner:
                 out = self.model.shared_step(td, 0, "train")
             loss = out["loss"]
             weighted_loss = loss / accumulation if loss_weight is None else loss * loss_weight
+            loss_value = record_forward(self, micro_index=micro_index, accumulation=accumulation,
+                                        instances=b, starts=self.starts, actions=env.last_actions,
+                                        rewards=env.last_reward, loss=loss, weighted_loss=weighted_loss)
             self.scaler.scale(weighted_loss).backward()
-            stats = dict(loss=loss.item(), optimizer_step=False, **self.model.loss_components)
+            stats = dict(loss=loss_value, optimizer_step=False, **self.model.loss_components)
             if micro_index + 1 == accumulation:
                 probe = next(self.policy.parameters())
                 before = probe.detach().clone()
                 self.scaler.unscale_(self.optimizer)
+                check_unscaled_gradients(self)
                 norm = torch.nn.utils.clip_grad_norm_(self.policy.parameters(), 1., error_if_nonfinite=True)
                 self.scaler.step(self.optimizer)
                 self.scaler.update()
