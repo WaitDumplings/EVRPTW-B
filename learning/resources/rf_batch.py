@@ -110,9 +110,10 @@ class RfRunner:
         self.optimizer = self.model.configure_optimizers()
         self.model.num_starts = self.starts
         self.amp = str(device).startswith("cuda")
+        self.sync_gradients = None
         self.scaler = torch.amp.GradScaler("cuda", enabled=self.amp, init_scale=128.)
         self.config = dict(author_batch=256, lr=3e-4, optimizer=type(self.optimizer).__name__, weight_decay=1e-6,
-                           training_precision="16-mixed", amp_initial_scale=128., starts=100,
+                           training_precision="16-mixed" if self.amp else "32", amp_initial_scale=128., starts=self.starts,
                            validation_augment=8, training_augment=1, source=self.source, clip_norm=1.,
                            training_fn="RouteFinderBase.shared_step",
                            validation_fn="routefinder.utils.evaluate", normalization="exponential, alpha=.25, div")
@@ -160,6 +161,10 @@ class RfRunner:
             if micro_index + 1 == accumulation:
                 probe = next(self.policy.parameters())
                 before = probe.detach().clone()
+                # Reduce scaled gradients first so all ranks see the same overflow,
+                # back off together and replay the entire effective batch.
+                if self.sync_gradients is not None:
+                    self.sync_gradients(self.policy)
                 self.scaler.unscale_(self.optimizer)
                 check_unscaled_gradients(self)
                 norm = torch.nn.utils.clip_grad_norm_(self.policy.parameters(), 1., error_if_nonfinite=True)
@@ -169,6 +174,10 @@ class RfRunner:
                              parameter_delta=(before - probe.detach()).abs().max().item())
             seq = env.last_actions.reshape(self.starts,b,-1).permute(1,0,2)
             rewards = env.last_reward.reshape(self.starts,b).T
+            if self.starts == 500 and not self.timed:
+                first = seq[:, :, 0].sort(dim=1).values
+                if not torch.all(first == torch.arange(1, 501, device=device)):
+                    raise ValueError("Expected a distinct RF start at every Cus500 customer")
         else:
             out = self.evaluate(self.model, initial, num_augment=8, num_starts=self.starts)
             seq = out["actions"].reshape(b,8*self.starts,-1)

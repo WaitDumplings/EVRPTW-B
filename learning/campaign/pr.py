@@ -22,12 +22,13 @@ PUBLISHED = {
 
 
 class Trainer:
-    def __init__(self, job, seed, train_rows, customers=100, starts=None, train_epochs=30, initialization="transfer"):
+    def __init__(self, job, seed, train_rows, customers=100, starts=None, train_epochs=30, initialization="transfer",
+                 *, device="cuda", microbatch=None, accumulation=None):
         model_name, self.view = job.split("-")
         self.job = job
         self.starts = customers if starts is None else starts
-        self.microbatch = 64 if model_name == "pomo" else 128
-        self.accumulation = 1 if model_name == "pomo" else 2
+        self.microbatch = microbatch if microbatch is not None else (64 if model_name == "pomo" else 128)
+        self.accumulation = accumulation if accumulation is not None else (1 if model_name == "pomo" else 2)
         self.seed = seed
         self.training_updates = 0
         self.current_stage = "weight_load"
@@ -36,7 +37,7 @@ class Trainer:
         if initialization == "transfer" and file_hash(DEPS / "learning" / relative) != weight_sha256:
             raise ValueError(f"{model_name} differs from the accepted author checkpoint")
         cls = PomoRunner if model_name == "pomo" else RfRunner
-        self.runner = cls(DEPS / "learning", self.view, "cuda", customers=customers, starts=self.starts, initialization=initialization)
+        self.runner = cls(DEPS / "learning", self.view, device, customers=customers, starts=self.starts, initialization=initialization)
         self.policy = self.runner.model if model_name == "pomo" else self.runner.policy
         self.normalizer = None if model_name == "pomo" else self.runner.model.normalization
         self.source_epochs = 8100 if model_name == "pomo" else 300
