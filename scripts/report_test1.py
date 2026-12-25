@@ -39,7 +39,7 @@ def read_manifest(root):
     for item in manifest["inputs"]:
         identifier = item["instance_id"]
         if identifier in inputs:
-            raise ValueError(f"重复的清单实例 {identifier}")
+            raise ValueError(f"Duplicate instance in manifest: {identifier}")
         inputs[identifier] = item
     return manifest, inputs
 
@@ -67,31 +67,31 @@ def read_result(folder, identifier, method, view, manifest, item):
             names_match = actual == recorded if recorded.is_absolute() else (
                 len(recorded.parts) > 0 and actual.parts[-len(recorded.parts):] == recorded.parts)
             if not names_match:
-                raise ValueError("input 路径与清单不符")
+                raise ValueError("Input path does not match the manifest")
     mismatches = [k for k, v in expected.items() if result.get(k) != v]
     if mismatches:
-        raise ValueError("运行设置或身份不匹配 " + ", ".join(mismatches))
+        raise ValueError("Run configuration or identity mismatch: " + ", ".join(mismatches))
     if result.get("status") not in {"pass", "setup_error", "incompatible", "license_blocked", "execution_error",
                                    "replay_failed", "no_feasible_within_budget", "station_probe_failed"}:
-        raise ValueError(f"无法识别 bench.py 终态 {result.get('status')!r}")
+        raise ValueError(f"Unrecognized final status from bench.py: {result.get('status')!r}")
     return result
 
 
 def read_checkpoints(path, seconds):
     rows = read_json(path)
     if not isinstance(rows, list):
-        raise ValueError("检查点文件应为数组")
+        raise ValueError("The checkpoint file must contain an array")
     deadlines = set()
     for row in rows:
         at = row["at_s"]
         best = row["best"]
         if not isinstance(at, (float, int)) or not 0 < at <= seconds or at in deadlines:
-            raise ValueError(f"检查点时间错误 {at!r}")
+            raise ValueError(f"Invalid checkpoint time: {at!r}")
         if best is not None:
             if not isinstance(best, dict) or not 0 <= best["elapsed_s"] <= at:
-                raise ValueError(f"检查点 {at} 的路线时间错误")
+                raise ValueError(f"Invalid route timestamp at checkpoint {at}")
             if best.get("distance_m") is None or best.get("vehicles") is None:
-                raise ValueError(f"检查点 {at} 缺少回放结果")
+                raise ValueError(f"Missing replay result at checkpoint {at}")
         deadlines.add(at)
     return sorted(rows, key=lambda row: row["at_s"])
 
@@ -144,7 +144,7 @@ def report(root, writer):
         for method in plan["methods"]:
             pair = method, view
             if pair not in COMBINATIONS:
-                raise ValueError(f"run-plan.json 的 solver/view 无法识别 {pair}")
+                raise ValueError(f"Unrecognized solver/view pair in run-plan.json: {pair}")
             methods[pair] = COMBINATIONS.index(pair) + 1
     attempts = defaultdict(list)
     for folder in sorted(root.glob("*/*")):
@@ -154,7 +154,7 @@ def report(root, writer):
         identifier = folder.parent.name
         ordinal, method, view = match.groups()
         if inputs is not None and (identifier not in inputs or ("view" in manifest and view != manifest["view"])):
-            print(f"清单外目录（已跳过） {folder.relative_to(root)}", file=sys.stderr)
+            print(f"Skipping directory outside the manifest: {folder.relative_to(root)}", file=sys.stderr)
             continue
         methods[method, view] = int(ordinal)
         key = identifier, method, view
@@ -214,8 +214,8 @@ def report(root, writer):
             writer.writerow(dict(common, **metrics, checkpoint_s=checkpoint["at_s"],
                                  incumbent_s=best.get("elapsed_s"), **bounds))
     if not stats:
-        prefix = f"清单实例 {len(inputs)}，" if inputs is not None else ""
-        print(prefix + "尚无可识别的方法运行目录。")
+        prefix = f"Instances in manifest: {len(inputs)}. " if inputs is not None else ""
+        print(prefix + "No recognized solver run directories found.")
         return
     print("method\tview\tcity\tsize\ttotal\tstatus_counts")
     def order(group):
@@ -229,18 +229,18 @@ def report(root, writer):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--out", required=True, type=Path, help="bench.py 运行根目录")
-    parser.add_argument("--csv", type=Path, help="导出明细，每个实际检查点一行；无检查点的运行留空")
+    parser.add_argument("--out", required=True, type=Path, help="Root directory of bench.py runs")
+    parser.add_argument("--csv", type=Path, help="Export one row per recorded checkpoint. Leave checkpoint fields blank for runs without checkpoints.")
     args = parser.parse_args()
     root = args.out.resolve()
     if not root.is_dir():
-        parser.error(f"运行目录不存在 {root}")
+        parser.error(f"Run directory does not exist: {root}")
     try:
         if args.csv:
             target = args.csv.resolve()
             if target in {root / "manifest.json", root / "run-plan.json"} or (target.is_relative_to(root) and
                     any(ATTEMPT_DIR.fullmatch(part) for part in target.relative_to(root).parts)):
-                parser.error("CSV 不能覆盖运行清单或写入 attempt 证据目录")
+                parser.error("The CSV must not overwrite a run manifest or be written inside an attempt directory")
             with NamedTemporaryFile("w", dir=target.parent, encoding="utf-8", newline="",
                                     delete=False) as stream:
                 temp = Path(stream.name)
@@ -255,7 +255,7 @@ def main():
         else:
             report(root, None)
     except (OSError, ValueError, KeyError, TypeError) as err:
-        parser.exit(2, f"报表生成失败 {err}\n")
+        parser.exit(2, f"Could not generate report: {err}\n")
 
 
 if __name__ == "__main__":

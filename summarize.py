@@ -54,11 +54,11 @@ def markdown_row(row):
         version = version[:12]
     milp = "—"
     if row["method"] == "gurobi":
-        scope = "每站 2 副本" if row["view"] == "evrptw" else "完整模型"
-        milp = (f'{row["solver_status"] or "—"}，{scope}，'
+        scope = "2 copies per station" if row["view"] == "evrptw" else "full model"
+        milp = (f'{row["solver_status"] or "—"}, {scope}, '
                 f'{fmt(row["lower_bound_m"])} / {fmt(row["upper_bound_m"])}')
-    links = " ".join(filter(None, [link("结果", row["result"]), link("路线", row["routes"]),
-                                   link("回放", row["replay"]), link("充电探针", row["charge_probe"])]))
+    links = " ".join(filter(None, [link("Result", row["result"]), link("Routes", row["routes"]),
+                                   link("Replay", row["replay"]), link("Charging probe", row["charge_probe"])]))
     fields = [row["order"], row["method"], version, row["view"].upper(), row["status"],
               fmt(row["wall_s"]), fmt(row["first_feasible_s"]), fmt(row["distance_m"]),
               row["vehicles"] if row["vehicles"] is not None else "—",
@@ -85,17 +85,17 @@ def main():
         writer.writerows(records)
     count = sum(r["status"] == "pass" for r in records)
     intro = [
-        "# Chicago Cus100 单例验收", "",
-        f"通过 {count}/{len(records)}。实例 `{base.name}`，SHA-256 `{records[0]['input_sha256']}`。"
-        f"每项 1 个物理核、1 个求解线程、{records[0]['time_limit_s']:g} 秒墙钟上限，seed 为 `{records[0]['seed']}`。", "",
-        "| 序号 | 求解器 | 版本 / 提交 | 视图 | 状态 | 墙钟秒 | 首个可行秒 | 回放距离 m | 车辆 | 访站 | Gurobi 终态、适用模型、下界 / 上界 m | 文件或原因 |",
+        "# Chicago Cus100 single-instance acceptance test", "",
+        f"{count}/{len(records)} runs passed on instance `{base.name}` (SHA-256 `{records[0]['input_sha256']}`). "
+        f"Each run used 1 physical core, 1 solver thread, a {records[0]['time_limit_s']:g}-second wall-clock limit and seed `{records[0]['seed']}`.", "",
+        "| # | Solver | Version / commit | View | Status | Wall time (s) | First feasible (s) | Replay distance (m) | Vehicles | Station visits | Gurobi status, model, lower / upper bounds (m) | Files or reason |",
         "|---:|---|---|---|---|---:|---:|---:|---:|---:|---|---|",
     ]
-    notes = ["", "启发式墙钟包括适配、初始化和搜索。Gurobi 的建模耗时见 CSV 中的 model_build_s。"
-             "有建模耗时记录的运行从建模完成后计时，早期协议将建模计入预算。"
-             "路线距离由公共评测器在预算结束后独立回放，充电探针另行计时。"
-             "Gurobi EV 模型的两个副本由全车队共用，表中 EV 界适用于这个限制。", "",
-             "[完整精度 CSV](summary.csv)"]
+    notes = ["", "Heuristic wall time includes adaptation, initialization and search. The CSV records Gurobi model construction time in `model_build_s`. "
+             "Runs with this field start the solve timer after model construction. Earlier runs included construction in the budget. "
+             "After the time limit, the shared evaluator independently replays routes to measure distance. Charging probes are timed separately. "
+             "Gurobi EV bounds apply to the model in which the entire fleet shares two copies of each physical station.", "",
+             "[Full-precision CSV](summary.csv)"]
     (base / "summary.md").write_text("\n".join([*intro, *map(markdown_row, records), *notes]) + "\n")
     print(base / "summary.csv")
 

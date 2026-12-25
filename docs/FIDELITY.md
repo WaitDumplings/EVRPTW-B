@@ -1,30 +1,30 @@
-# C++ VNS/TS 在 Schneider E-VRPTW 上的保真度
+# Fidelity of C++ VNS/TS on the Schneider E-VRPTW instances
 
-修正仅含充电站的路线和事件标签后，92 个实例各自然完成 1 轮。原生输出的 5,247 条候选全部通过仓库公共回放器，拒绝数为 0。与论文车数相同的 31 例，平均距离差为 **+0.098%**。其余 61 例的车数和距离单列。
+After fixes to station-only routes and event labels, each of the 92 instances completed 1 full round. All 5,247 native candidates passed the shared replay tool with 0 rejections. The mean distance gap was **+0.098%** on the 31 instances that matched the paper's vehicle count. The other 61 instances have a separate table of vehicle counts and distances.
 
-## 比较条件
+## Comparison protocol
 
-采用作者公开的 92 例。对照取 Schneider、Stenger、Goeke（2014）表 5（第 511 页）和表 6（第 513 页）的标准 VNS/TS 栏。论文按车数、距离依次优化，报告十次运行中的最好解。本实现优化距离，每例用同一个种子运行一轮。[作者数据](https://data.mendeley.com/datasets/h3mrm5dhxw/1) · [发表版论文](https://doi.org/10.1287/trsc.2013.0490)
+The comparison uses the authors' 92 public instances and the standard VNS/TS column in Tables 5 (page 511) and 6 (page 513) of Schneider, Stenger and Goeke (2014). The paper prioritizes vehicle count, then distance, and reports the best of ten runs. This implementation optimizes distance and runs one round per instance with the same seed. [Authors' data](https://data.mendeley.com/datasets/h3mrm5dhxw/1) · [Published paper](https://doi.org/10.1287/trsc.2013.0490)
 
-与修正前使用同一批输入和默认搜索参数。每例固定一个物理核，种子 20261103。批量运行最多同时处理 24 例，上一轮为 28 例，单例墙钟会受机器负载影响。一整轮包括可行性阶段及随后 200 次距离阶段 VNS 迭代。仅在原生二进制的轮次入口、出口设外部硬件断点，每例逐一检查是否自然结束及实际迭代数。轮时为单调墙钟，包含边界观测开销，排除解析输入、调试器启动及离线回放。3,600 秒保护时限均未触发。修正后二进制 SHA-256 为 `b91ff3706b14d12dac4a61379f07d0fc8c0dd94d0b3c4f608ed7c478122c01ad`。
+Inputs and default search parameters match the runs before the fix. Each instance used one physical core and seed 20261103. The batch ran up to 24 instances concurrently, down from 28 in the earlier batch. System load can affect per-instance wall time. A full round consists of the feasibility phase followed by 200 distance-phase VNS iterations. External hardware breakpoints at the native round entry and exit verified normal completion and actual iteration counts for each instance. Monotonic wall time includes observation overhead at those boundaries and excludes input parsing, debugger startup and offline replay. No run reached the 3,600-second safety limit. The updated binary's SHA-256 digest is `b91ff3706b14d12dac4a61379f07d0fc8c0dd94d0b3c4f608ed7c478122c01ad`.
 
-从作者原始坐标计算双精度欧氏弧距，时间为距离除以车速、能耗为距离乘以耗能率、满充时间为补能量乘以原始充电时间系数。每条候选先独立核对起终仓、客户覆盖、容量、时间窗、电量、充电及总距离，再交由仓库公共回放器逐条复核。下表把回放距离取到论文的两位小数，减论文距离并除以论文距离得到百分比；平均值对同车数实例逐例等权计算。[公共回放](../replay.py)
+Compute double-precision Euclidean arc distances from the original coordinates. Travel time equals distance divided by speed. Energy consumption equals distance times the consumption rate. Full recharge time equals energy added times the original charging time coefficient. An independent checker first verified start and end depots, customer coverage, capacity, time windows, energy, charging and total distance for each candidate. The shared replay tool then checked every candidate again. The table rounds replay distances to the paper's two decimal places. The percentage gap is the difference from the paper's distance divided by that reference distance, expressed as a percentage. The mean gives each instance with the same vehicle count equal weight. [Shared replay](../replay.py)
 
-## 修正的定向复现
+## Targeted reproduction of the fix
 
-在 c205_21 的第 28 个事件（TS 迭代 38）中，修正前曾写出仓库 → 同址站 S0 → 仓库的空转路线。修正后该事件保留 5 辆实际服务客户的车，距离为 697.402815，公共回放通过。对全部实例的原始事件逐条验证，首个可行事件标记为 `feasibility`，后续严格改进均标记为 `distance`。[原生实现](../adapters/vns_ts_cpp/vns_ts.cpp)
+Before the fix, event 28 on c205_21 (TS iteration 38) included an empty route from the depot to the colocated station S0 and back. The corrected event retains the 5 vehicles serving customers, covers 697.402815 distance units and passes shared replay. A check of every raw event on all instances confirmed that the first feasible event carries `feasibility` and all later strict improvements carry `distance`. [Native implementation](../adapters/vns_ts_cpp/vns_ts.cpp)
 
-## 与原论文比较
+## Comparison with the paper
 
-| 客户数 | 同车数实例 | 平均距离差 | 平均百分比差 | 本次较短 / 相同 / 较长 |
+| Customers | Instances with equal vehicle counts | Mean distance difference | Mean percentage gap | Shorter / equal / longer |
 |---|---:|---:|---:|---:|
-| 5、10、15 | 21 | +0.000 | +0.000% | 0 / 21 / 0 |
+| 5, 10, 15 | 21 | +0.000 | +0.000% | 0 / 21 / 0 |
 | 100 | 10 | +3.366 | +0.304% | 0 / 6 / 4 |
-| 全部 | 31 | +1.086 | +0.098% | 0 / 27 / 4 |
+| All | 31 | +1.086 | +0.098% | 0 / 27 / 4 |
 
-### 车数相同
+### Equal vehicle counts
 
-| 实例 | 客户数 | 车数 | 本次距离 | 论文距离 | 距离差 | 差距 % | 完整轮 | 一轮（秒） |
+| Instance | Customers | Vehicles | Replay distance | Published distance | Difference | Gap (%) | Full rounds | Round time (s) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | c208C5 | 5 | 1 | 158.48 | 158.48 | +0.00 | +0.000 | 1 | 0.5262 |
 | r104C5 | 5 | 2 | 136.69 | 136.69 | +0.00 | +0.000 | 1 | 0.5574 |
@@ -58,11 +58,11 @@
 | c208_21 | 100 | 4 | 638.17 | 638.17 | +0.00 | +0.000 | 1 | 158.1392 |
 | rc107_21 | 100 | 12 | 1300.03 | 1275.89 | +24.14 | +1.892 | 1 | 171.4234 |
 
-### 车数不同
+### Different vehicle counts
 
-与论文相比，本次多用车 61 例，少用车 0 例。
+This implementation used more vehicles than the paper on 61 instances and fewer vehicles on 0 instances.
 
-| 实例 | 客户数 | 本次车数 | 论文车数 | 本次距离 | 论文距离 | 完整轮 | 一轮（秒） |
+| Instance | Customers | Vehicles here | Published vehicles | Replay distance | Published distance | Full rounds | Round time (s) |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | c101C5 | 5 | 3 | 2 | 247.15 | 257.75 | 1 | 0.4110 |
 | c103C5 | 5 | 3 | 1 | 165.67 | 176.05 | 1 | 0.4658 |
@@ -126,11 +126,11 @@
 | rc207_21 | 100 | 6 | 3 | 930.16 | 995.52 | 1 | 117.4786 |
 | rc208_21 | 100 | 6 | 3 | 829.40 | 838.03 | 1 | 137.5126 |
 
-## 和修正前同一轮次实验的比较
+## One-round results before and after the fix
 
-逐例对比两次公共回放接受的最低距离候选。92 例中有 77 例的最终路线发生变化，包括 38 例车数变化和 70 例距离变化。距离比修正前更短 49 例、更长 21 例。判断路线变化时保留每辆车的行驶方向及完整停靠顺序，忽略车辆之间的排列。距离变化的核对容差为 1e−8（作者实例的距离单位）。下表为全部发生变化的最终解。
+For each instance, compare the shortest candidate accepted by shared replay in each run. The final routes changed on 77 of 92 instances. Vehicle counts changed on 38 and distances changed on 70. Of those, 49 were shorter and 21 were longer after the fix. Route comparisons preserve direction and the complete stop sequence for each vehicle and ignore the order of vehicles. The distance tolerance is 1e−8 in the original instance units. The table lists all changed final solutions.
 
-| 实例 | 修前车数 | 修后车数 | 修前距离 | 修后距离 | 修后减修前 |
+| Instance | Vehicles before | Vehicles after | Distance before | Distance after | After minus before |
 |---|---:|---:|---:|---:|---:|
 | c101C5 | 4 | 3 | 250.037968 | 247.149706 | -2.888261 |
 | c206C5 | 3 | 2 | 236.578999 | 236.578999 | +0.000000 |
@@ -210,6 +210,6 @@
 | rc206_21 | 7 | 7 | 1079.141220 | 1078.932881 | -0.208339 |
 | rc208_21 | 6 | 6 | 830.142709 | 829.398726 | -0.743984 |
 
-另有 5 例最终解相同，但至少一个中间事件的路线或事件条数改变：`r203C10`、`c206_21`、`c207_21`、`r207_21`、`rc207_21`。
+Five additional instances had identical final solutions but differed in at least one intermediate route or in the number of events. These were `r203C10`, `c206_21`, `c207_21`, `r207_21` and `rc207_21`.
 
-全部 5,203 条修前候选中有 843 条被公共回放拒绝。修后 5,247 条候选均通过，两次运行中分别通过的最佳候选据此直接比较。每次运行的标签和墙钟耗时单独审计，不作为最终解变化的依据。
+Shared replay rejected 843 of 5,203 candidates before the fix and accepted all 5,247 after it. The comparison uses the best accepted candidate from each run. Event labels and wall times were audited separately and excluded from the criteria for changes in final solutions.
