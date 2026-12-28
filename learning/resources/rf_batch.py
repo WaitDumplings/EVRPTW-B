@@ -1,4 +1,5 @@
 """RF-TE batched directed-road environment and native policy-gradient path."""
+from contextlib import ExitStack, contextmanager
 import json
 import math
 import pickle
@@ -10,6 +11,47 @@ import torch
 from learning.pomo_cvrp_smoke import scaled_coordinates
 from learning.rf.run import CheckpointUnpickler
 from learning.campaign.rf_recovery import record_forward, check_unscaled_gradients
+
+
+@contextmanager
+def _limit_saved_activations(runner):
+    """Move large saved activations to RAM only on exceptionally long multistart decodes."""
+    if not getattr(runner, "spill_limit", None):
+        yield
+        return
+
+    def pack(t):
+        if not t.is_cuda or t.numel() < 65536:
+            return t.detach()
+        # Save only the underlying span of a view. A broadcast attention mask
+        # has zero strides and expanding it would waste memory and change layout.
+        span = 1 + sum((n - 1) * s for n, s in zip(t.shape, t.stride()))
+        if span < 65536:
+            return t.detach()
+        flat = t.detach().as_strided((span,), (1,))
+        runner.spilled_bytes += span * t.element_size()
+        if getattr(runner, "recompute", None):
+            host = torch.empty_like(flat, device="cpu", pin_memory=True)
+            host.copy_(flat, non_blocking=True)
+        else:
+            host = flat.cpu()
+        return (t.device, host, t.shape, t.stride())
+
+    def unpack(saved):
+        if isinstance(saved, tuple):
+            device, tensor, shape, strides = saved
+            return tensor.to(device, non_blocking=tensor.is_pinned()).as_strided(shape, strides)
+        return saved
+
+    with ExitStack() as stack:
+        def check_budget(module, inputs):
+            if torch.cuda.memory_allocated() >= runner.spill_limit:
+                hook.remove()
+                stack.enter_context(torch.autograd.graph.saved_tensors_hooks(pack, unpack))
+
+        hook = runner.policy.decoder.register_forward_pre_hook(check_budget)
+        stack.callback(hook.remove)
+        yield
 
 
 class RfRunner:
@@ -72,13 +114,18 @@ class RfRunner:
                 else:
                     td["current_time"] = td["current_route_length"]
                 td["current_node"] = dest
-                td["visited"].scatter_(1, dest[:,None], True)
-                td["done"] = td["visited"].all(-1)
+                if getattr(self, "visit", None):
+                    self.visit(self, td, idx, dest)
+                else:
+                    td["visited"].scatter_(1, dest[:,None], True)
+                    td["done"] = td["visited"].all(-1)
+                    td["action_mask"] = self.get_action_mask(td)
                 td["reward"] = torch.zeros_like(dest, dtype=torch.float32)
-                td["action_mask"] = self.get_action_mask(td)
                 return td
 
             def _get_reward(self, td, actions):
+                if getattr(self, "invalid", None) is not None and self.invalid.any():
+                    raise ValueError("unserved customer cannot be served from depot")
                 padded = torch.nn.functional.pad(actions, (1, 1))
                 idx = td["road_row"]
                 self.last_actions = actions.detach()
@@ -127,6 +174,9 @@ class RfRunner:
         env.scales = env.roads.amax(dim=(1,2)).clamp_min(1.)
         vehicles = [json.loads(t.info["vehicle_json"]) for t in tasks]
         env.capacities = torch.tensor([v["cargo_capacity_cm3"] for v in vehicles], dtype=torch.float64, device=device)
+        if getattr(env, "visit", None):
+            env.capacity_threshold = env.capacities + 1e-6
+            env.invalid = None
         env.demands = stack([t.nodes["demand_cm3"].to_numpy() for t in tasks])
         fields = dict(locs=stack([scaled_coordinates(t.nodes)[0] for t in tasks]).float(),
                       demand_linehaul=(env.demands[:,1:]/env.capacities[:,None]).float(),
@@ -149,14 +199,21 @@ class RfRunner:
         if train:
             if micro_index == 0:
                 self.optimizer.zero_grad(set_to_none=True)
-            with torch.autocast("cuda", dtype=torch.float16, enabled=self.amp):
-                out = self.model.shared_step(td, 0, "train")
+            with torch.autocast("cuda", dtype=torch.float16, enabled=self.amp), _limit_saved_activations(self):
+                with ExitStack() as stack:
+                    if getattr(self, "recompute", None):
+                        stack.enter_context(self.recompute(self.policy.decoder))
+                    out = self.model.shared_step(td, 0, "train")
             loss = out["loss"]
             weighted_loss = loss / accumulation if loss_weight is None else loss * loss_weight
             loss_value = record_forward(self, micro_index=micro_index, accumulation=accumulation,
                                         instances=b, starts=self.starts, actions=env.last_actions,
                                         rewards=env.last_reward, loss=loss, weighted_loss=weighted_loss)
+            if hasattr(self, "start_replay"):
+                self.start_replay(env.last_actions, env.last_reward, env.scales)
             self.scaler.scale(weighted_loss).backward()
+            if hasattr(self, "finish_replay"):
+                self.finish_replay()
             stats = dict(loss=loss_value, optimizer_step=False, **self.model.loss_components)
             if micro_index + 1 == accumulation:
                 probe = next(self.policy.parameters())
@@ -174,10 +231,10 @@ class RfRunner:
                              parameter_delta=(before - probe.detach()).abs().max().item())
             seq = env.last_actions.reshape(self.starts,b,-1).permute(1,0,2)
             rewards = env.last_reward.reshape(self.starts,b).T
-            if self.starts == 500 and not self.timed:
+            if self.starts in (500, 1000) and not self.timed:
                 first = seq[:, :, 0].sort(dim=1).values
-                if not torch.all(first == torch.arange(1, 501, device=device)):
-                    raise ValueError("Expected a distinct RF start at every Cus500 customer")
+                if not torch.all(first == torch.arange(1, self.starts + 1, device=device)):
+                    raise ValueError("Expected a distinct RF start at every customer")
         else:
             out = self.evaluate(self.model, initial, num_augment=8, num_starts=self.starts)
             seq = out["actions"].reshape(b,8*self.starts,-1)

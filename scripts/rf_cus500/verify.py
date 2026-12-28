@@ -16,7 +16,7 @@ EXPECTED_SOURCES = {
 def verify_sources(name, expected):
     folder = Path(importlib.import_module(name).__file__).resolve().parent
     if not folder.is_relative_to(Path(sys.prefix).resolve()):
-        raise RuntimeError(f"{name} imported from outside the active venv: {folder}")
+        raise RuntimeError(f"{name} imported from outside the active environment: {folder}")
     fingerprint = hashlib.sha256()
     files = sorted(folder.rglob("*.py"))
     for source in files:
@@ -36,14 +36,21 @@ def main():
 
     if torch.__version__ != "2.7.0+cu126" or "sm_75" not in torch._C._cuda_getArchFlags().split():
         raise RuntimeError("Expected a PyTorch 2.7.0+cu126 build with sm_75 support")
+    if importlib.metadata.version("triton") != "3.3.0":
+        raise RuntimeError("Expected Triton 3.3.0 for the Cus1000 CUDA kernels")
     for name, expected in EXPECTED_SOURCES.items():
         verify_sources(name, expected)
     if not (READER / "instance_file.py").is_file():
         raise FileNotFoundError(READER / "instance_file.py")
+    for customers in (500, 1000):
+        verify_model(torch, RfRunner, customers)
+
+
+def verify_model(torch, runner_cls, customers):
     torch.manual_seed(1234)
-    runner = RfRunner(Path("."), "cvrp", "cpu", customers=500, initialization="scratch")
+    runner = runner_cls(Path("."), "cvrp", "cpu", customers=customers, initialization="scratch")
     count = sum(parameter.numel() for parameter in runner.policy.parameters())
-    if (runner.starts != 500 or runner.checkpoint is not None or count != 1_677_824
+    if (runner.starts != customers or runner.checkpoint is not None or count != 1_677_824
             or not isinstance(runner.optimizer, torch.optim.Adam) or runner.optimizer.state
             or runner.optimizer.param_groups[0]["lr"] != 3e-4):
         raise RuntimeError("Unexpected RF model, initialization or optimizer")

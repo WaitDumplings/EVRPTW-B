@@ -10,6 +10,8 @@ EVRPTW-B 在同一份 EVRPTW-D Parquet 上运行 CVRP、VRPTW 和 EVRPTW 求解�
 
 学习型求解器的模型来源、单例训练测试和逐项接入命令见 [Learning baselines](learning/README.md)。
 
+[RF-TE–CVRP 四卡训练与评测](docs/handoff/rf-te.md) 涵盖 Cus500 和 Cus1000 的固定数据、优化配置、断点恢复与独立道路回放。
+
 ## 代码入口
 
 - [求解器实现](adapters/non_learning/)包含经典车辆路径方法、电动车启发式和 Gurobi 模型。环境准备、原生编译和充电探针位于 [adapters/](adapters/)。
