@@ -1,0 +1,164 @@
+{
+  "schema": "evb_matnet_scale_handoff_v1",
+  "audited_on": "2026-12-28",
+  "audit_timezone": "America/Los_Angeles",
+  "host": "NPG1",
+  "purpose": "Completed Cus100 provenance and portable scratch training for Cus500/Cus1000; no checkpoint or dataset uploaded",
+  "baseline": {
+    "tag": "cus100-scratch-1k-v2",
+    "commit": "209da9b29b043a60148549aa4810c13c283a71e0",
+    "initialization": "scratch",
+    "author_checkpoint": null,
+    "matnet_native_patch_applied": false,
+    "native_source": "RADAR",
+    "native_commit": "a259579cd1cb34c786942defd24a36004aa301a6"
+  },
+  "completed_run": {
+    "job": "matnet-radar-cvrp",
+    "run_id": "matnet-radar-cvrp-0fc26429ec2f48e89449ffa6c9af5ca5",
+    "epochs": 1000,
+    "exposures": 10000000,
+    "optimizer_steps": 157000,
+    "gpu_hours": 67.67127784179317,
+    "best_epoch": 900,
+    "best_sha256": "2ec1d14438992bf09bd73c97172e39c5552f3d33d81457092478dbf0b43ba8c3",
+    "last_sha256": "81a5832fcc97b60e3615ad3aea21e28088ffbae8d5b7cb8f90f364cfe1c51aa1",
+    "validation_epochs": [
+      50,
+      100,
+      150,
+      200,
+      250,
+      300,
+      350,
+      400,
+      450,
+      500,
+      550,
+      600,
+      650,
+      700,
+      750,
+      800,
+      850,
+      900,
+      950,
+      1000
+    ]
+  },
+  "best_validation": {
+    "epoch": 900,
+    "feasible": 300,
+    "count": 300,
+    "mean_distance_km": 85.00122183909401
+  },
+  "final_validation": {
+    "epoch": 1000,
+    "feasible": 300,
+    "count": 300,
+    "mean_distance_km": 85.23663310862455
+  },
+  "training_config": {
+    "seed": 1234,
+    "effective_batch": 64,
+    "micro_batch": 32,
+    "accumulation": 2,
+    "starts": 100,
+    "coordinate_views": 1,
+    "precision": "float32",
+    "optimizer": "Adam",
+    "initial_lr": 0.0004,
+    "weight_decay": 1e-06,
+    "native_scheduler_epoch_milestones": [
+      2001,
+      2101
+    ],
+    "validation_every_epochs": 50,
+    "validation_seed_base": 5678,
+    "selection": "maximize replay-feasible count; minimize mean distance on common feasible IDs; earlier epoch on tie/empty intersection"
+  },
+  "dataset": {
+    "repository": "MJayTang/EVRPTW-D",
+    "revision": "4f76cb71fc8f922ee60809424663e0a9ffe0b664",
+    "index_sha256": "ed068dc130dd3cee92215e621c4c137c307ce66dda204b0d4cc248b8dcea9c37"
+  },
+  "original_evidence": {
+    "delivery_relative_run_directory": "runs/NPG1/jobs/matnet-radar-cvrp",
+    "delivery_relative_index": "indices/matnet-radar-cvrp.json",
+    "index_sha256": "66f493fbd9bf15775458a908d34c8fd5f275d5f2de0857c8f9c08e471d8241d9",
+    "files": {
+      "complete.json": "b25419519a015615d19736d804fec29744641f4c84d6f3c21109f5e6b2b2cce8",
+      "run.json": "4f21545dc00fb6f97d774b54617a50692991133aca53252afa26fdb54453baae",
+      "train_curve.csv": "cea8da6a384682a0dc7f3c9d3f04683ce8b6cc17cf2ceba51993cb7826e09491",
+      "val_curve.csv": "4f46505d7d0cd02e9ab3d284f5d7d45176ec81a4fd5958c7caffc7e92ced24f8"
+    },
+    "config_sha256": "72db04261172972bc7de5b132d57ade60a00ed273f872910673c5ddc90057bb3",
+    "run_config_sha256": "6a90845e8120c3fcfc394cef7b7e279aec638d23c3c59eee2feccd0873549b90"
+  },
+  "native_matnet_file_hashes": {
+    "Matnet_radar/ACVRProblemDef.py": "84ccdf24e368ecc5171c10d5c2cc5c7e85de7a33bde003f6e5deff3209621ae5",
+    "Matnet_radar/ATSProblemDef.py": "2fee329b88834bba8c6d7ea4187b2acb59b8e85a7587705c8663b0d25bb3e57e",
+    "Matnet_radar/acvrp/ACVRPEnv.py": "c1a8a8e1f22be2cd7249302dfd7afcdd3ba4ccc80c36850bee394f0a2a9278b5",
+    "Matnet_radar/acvrp/ACVRPModel.py": "69a54eaff6cc705712e1f64c4ac31d4c0f25459e5f2756bfeb56bccaf46acddb",
+    "Matnet_radar/acvrp/ACVRPModel_LIB.py": "ffa29c26d006e6210a23d7f7edd740d4b5571672676f0b8ce78b701af041598d",
+    "Matnet_radar/acvrp/ACVRPTester.py": "cf69fc9d201a5d8ffca18057fe0a2d5e00134e73eae7eac6fda79ec9a627e621",
+    "Matnet_radar/acvrp/ACVRPTrainer.py": "652bb5c8cb7e196194e3af8376a0192d1638a55d813251172b94725824f1e694",
+    "Matnet_radar/acvrp/test.py": "b78be5e67b9d435dd8f3836998eddd9271d1d7b9e967796573a3147cc547afef",
+    "Matnet_radar/acvrp/train.py": "2b9abf0109071755feff25ed9b1a57c9567ab3f17f6b15c378f7d03c7ec4a180",
+    "Matnet_radar/utils/log_image_style/style.json": "24d87de6824a102b2a0b0985e06bd6529e9e5ad7d9e8e98e249d9919e044826e",
+    "Matnet_radar/utils/log_image_style/style_loss.json": "eb67399538571d2cbd507bcd62c98f2c939cc7510a58640aa1a33a52fc1e6d30",
+    "Matnet_radar/utils/utils.py": "174d529cf1a665e5c38a4d24dd3401d32a5ddfb7f90e3763052a2e5505431e5f"
+  },
+  "verification": {
+    "all_1000_epoch_records_present": true,
+    "train_exposures_and_update_totals_match": true,
+    "all_20_validation_records_and_checkpoint_hashes_match_index": true,
+    "all_20_validations_feasible": 300,
+    "all_12_native_matnet_files_match_frozen_index": true,
+    "matnet_specific_recovery_or_numerical_patch": false,
+    "cus500_and_cus1000_gpu_execution_tested_on_npg1": false
+  },
+  "handoff_checks": {
+    "cpu_unit_tests_passed": 23,
+    "cpu_test_seconds": 5.537,
+    "full_frozen_matnet_files_verified": 12,
+    "full_frozen_reader_files_verified": 28,
+    "actual_cpu_inputs": {
+      "100": {
+        "distance_shape": [
+          1,
+          101,
+          101
+        ],
+        "demand_shape": [
+          1,
+          100
+        ]
+      },
+      "500": {
+        "distance_shape": [
+          1,
+          501,
+          501
+        ],
+        "demand_shape": [
+          1,
+          500
+        ]
+      },
+      "1000": {
+        "distance_shape": [
+          1,
+          1001,
+          1001
+        ],
+        "demand_shape": [
+          1,
+          1000
+        ]
+      }
+    },
+    "cuda_initialized": false,
+    "gpu_training_or_memory_probe_for_scale500_1000": false
+  }
+}
